@@ -11,6 +11,9 @@ signal time_updated(remaining: float)
 
 @export var event_id: String = ""
 @export var time_limit: float = 50.0
+## Si es false, el evento no usa cuenta atrás: el jugador explora sin presión
+## de reloj y el HUD oculta el contador (Nivel 1: "Rescate en la Plaza").
+@export var use_timer: bool = true
 
 var time_remaining: float = 0.0
 var is_active: bool = false
@@ -46,7 +49,9 @@ func start_event() -> void:
 		return
 	is_active = true
 	time_remaining = time_limit
-	_timer_running = true
+	_timer_running = use_timer
+	if _hud != null:
+		_hud.set_timer_visible(use_timer)
 	_emit_time()
 	event_started.emit()
 

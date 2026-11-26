@@ -10,7 +10,13 @@ func _ready() -> void:
 	_result_label.visible = false
 
 func set_time(remaining: float) -> void:
+	if not _time_label.visible:
+		return
 	_time_label.text = "Tiempo: " + str(ceili(maxf(remaining, 0.0))) + "s"
+
+## Muestra/oculta el contador (eventos sin temporizador, use_timer = false).
+func set_timer_visible(visible: bool) -> void:
+	_time_label.visible = visible
 
 func show_result(text: String) -> void:
 	_result_label.text = text

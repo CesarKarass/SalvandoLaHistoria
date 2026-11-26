@@ -24,7 +24,7 @@ region = Rect2(14, 14, 18, 34)
 
 [node name="Event1" type="Node2D"]
 script = ExtResource("1_e1")
-time_limit = 60.0
+use_timer = false
 
 [node name="Spawns" type="Node2D" parent="."]
 

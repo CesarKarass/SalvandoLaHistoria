@@ -9,6 +9,19 @@ extends Node2D
 func _ready() -> void:
 	_run()
 
+## ¿Hay una etiqueta VISIBLE con el texto de salida colgando de `nodo`,
+## sin entrar en el panel `evitado` (la lista de alternativas)?
+func _hay_salir_visible_fuera_de(nodo: Node, evitado: Node) -> bool:
+	if nodo == evitado:
+		return false
+	if nodo is Label and (nodo as Label).is_visible_in_tree() \
+			and (nodo as Label).text == DialogueBox.TEXTO_SALIR:
+		return true
+	for hijo in nodo.get_children():
+		if _hay_salir_visible_fuera_de(hijo, evitado):
+			return true
+	return false
+
 func _tap(action: String) -> void:
 	# Alinea el press con el inicio de un frame (si se presiona justo después
 	# de un `create_timer`, el borde just_pressed no lo llegaría a ver _process).
@@ -67,9 +80,14 @@ func _run() -> void:
 		elif box._choice_labels[i].text != DialogueBox.TEXTO_SALIR:
 			sin_numeros = false
 	results.append("sin_numeros=" + str(sin_numeros))
-	# La opción de salida está en la lista y la de la franja inferior se oculta.
+	# La opción de salida está en la lista y NO existe ninguna etiqueta de
+	# salida fuera del panel de alternativas (antes había una franja inferior).
+	var sin_salir_fuera := true
+	for nodo in box.get_children():
+		if _hay_salir_visible_fuera_de(nodo, box._choices_box):
+			sin_salir_fuera = false
 	results.append("salir_en_lista=" + str(box._salir_index == n_reales))
-	results.append("sin_salir_en_franja=" + str(not box._salir_label.visible))
+	results.append("sin_salir_en_franja=" + str(sin_salir_fuera))
 	# Misma forma del cuadro con o sin alternativas: el tamaño no cambia y
 	# solo se ven las opciones.
 	results.append("texto_oculto=" + str(not box._text_label.visible))

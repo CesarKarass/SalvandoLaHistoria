@@ -1,7 +1,8 @@
 extends Node2D
 ## Cierre del diálogo bajo demanda:
-## - la opción "Gracias, nos vemos" sale en cualquier momento (sin esperar
-##   las líneas) y ya no hay botones "Continuar"/"Cerrar";
+## - "Gracias, nos vemos" NO es botón ni franja: en las líneas normales no
+##   se ve nada (sin botones "Continuar"/"Cerrar"), y la salida vive SOLO
+##   como una alternativa más al final de la lista (como en Sally Face);
 ## - Esc cierra el diálogo y NO abre la pausa en ese mismo frame;
 ## - Esc sin diálogo sí abre la pausa;
 ## - abrir un diálogo libera el input táctil (nadie queda "caminando solo").
@@ -20,6 +21,17 @@ func _hay_texto(nodo: Node, buscado: String) -> bool:
 			return true
 	return false
 
+## ¿Hay una etiqueta VISIBLE en pantalla con el texto de salida? (en la
+## línea normal no debe haber ninguna; en la lista, la última alternativa).
+func _hay_salir_visible(nodo: Node) -> bool:
+	if nodo is Label and (nodo as Label).is_visible_in_tree() \
+			and (nodo as Label).text == DialogueBox.TEXTO_SALIR:
+		return true
+	for hijo in nodo.get_children():
+		if _hay_salir_visible(hijo):
+			return true
+	return false
+
 func _run() -> void:
 	var results: Array[String] = []
 	var dlg: Dialogue = load("res://resources/dialogues/viajero_plaza.tres")
@@ -31,47 +43,30 @@ func _run() -> void:
 	add_child(pause)
 	await get_tree().process_frame
 
-	# --- 1) El diálogo abre con la opción de salida y SIN botones ---
+	# --- 1) La línea normal NO muestra ninguna salida (ni botones) ---
 	DialogueManager.start(dlg)
 	await get_tree().process_frame
 	var box := DialogueManager._box
 	results.append("abierto=" + str(DialogueManager.state != DialogueManager.State.IDLE))
-	results.append("opcion_salir=" + str(
-			box._salir_label != null
-			and box._salir_label.text == DialogueBox.TEXTO_SALIR))
+	results.append("sin_salir_en_linea=" + str(not _hay_salir_visible(box)))
 	results.append("sin_boton_continuar=" + str(not _hay_texto(box, "Continuar")))
 	results.append("sin_boton_cerrar=" + str(not _hay_texto(box, "Cerrar")))
 
-	# --- 2) Clic en "Gracias, nos vemos": sale al instante ---
+	# --- 2) La salida vive SOLO en la lista de alternativas (última opción)
+	# y al tocarla cierra el diálogo al instante. ---
 	var ev := InputEventMouseButton.new()
 	ev.button_index = MOUSE_BUTTON_LEFT
 	ev.pressed = true
-	box._on_salir_input(ev)
-	results.append("salir_al_instante=" + str(DialogueManager.state == DialogueManager.State.IDLE))
-	results.append("caja_oculta=" + str(not box.visible))
-	results.append("pausa_intacta=" + str(not pause.visible))
-
-	# --- 2b) La opción de salida también va DENTRO de la lista de
-	# alternativas (como una opción más, al final) y al tocarla cierra. ---
-	DialogueManager.start(dlg)
-	await get_tree().process_frame
 	box.show_choices(["Primera opción", "Segunda opción"], 0)
 	results.append("salir_en_lista=" + str(
 			box._salir_index == 2
 			and box._choice_labels[2].visible
 			and box._choice_labels[2].text == DialogueBox.TEXTO_SALIR))
-	results.append("sin_salir_en_franja=" + str(not box._salir_label.visible))
 	box._on_choice_gui_input(ev, 2)   # clic sobre "Gracias, nos vemos"
 	results.append("salir_por_lista=" + str(DialogueManager.state == DialogueManager.State.IDLE))
-	results.append("franja_vuelve=" + str(box._salir_label.visible))
-	# En las líneas sin alternativas la opción de salida va DEBAJO del texto,
-	# alineada a la izquierda con el MISMO margen que las alternativas (como
-	# una opción de diálogo, nunca en una esquina).
-	var e := box._e
-	var margen_alts := box._bg.position.x + box.ZONA_PISTA.position.x * e
-	results.append("salir_debajo_izq=" + str(
-			box._salir_label.horizontal_alignment == HORIZONTAL_ALIGNMENT_LEFT
-			and absf(box._salir_label.position.x - margen_alts) < 1.0))
+	results.append("caja_oculta=" + str(not box.visible))
+	results.append("pausa_intacta=" + str(not pause.visible))
+	results.append("sin_salir_tras_cerrar=" + str(not _hay_salir_visible(box)))
 
 	# --- 3) Esc cierra el diálogo y consume el cancel (no abre pausa) ---
 	DialogueManager.start(dlg)

@@ -5,8 +5,10 @@ extends CanvasLayer
 ##
 ## El asset ya dibuja el marco del retrato (izquierda) y el panel de texto
 ## (derecha); aquí solo se colocan encima el retrato, el nombre, el texto con
-## máquina de escribir, las alternativas y la opción de salida
-## "Gracias, nos vemos" (que sustituye a los botones "Continuar" y "Cerrar").
+## máquina de escribir y las alternativas. La opción de salida
+## "Gracias, nos vemos" NO es un botón: es una alternativa más que aparece
+## SOLO al final de la lista cuando la línea tiene opciones (como en Sally
+## Face), así que en las líneas normales no hay ningún botón de salida.
 ## Todo se dimensiona a partir del ancho de la caja con la proporción
 ## 512x139 del asset, así que la caja se adapta a cualquier pantalla sin
 ## deformarse (móvil incluido).
@@ -14,9 +16,8 @@ extends CanvasLayer
 ## Sin flechas, sin números ni ayuda de teclado: las alternativas se muestran
 ## solo con su texto (la marcada en rojo y las ya usadas en gris), y
 ## "Gracias, nos vemos" aparece como una alternativa más al final de la lista
-## para salir del cuadro cuando queramos (en las líneas sin alternativas se
-## ve en la franja inferior). Tocar cualquier parte de la caja avanza la
-## línea. Mantiene la API de siempre (show_line / show_choices /
+## para salir del cuadro cuando queramos. Tocar cualquier parte de la caja
+## avanza la línea. Mantiene la API de siempre (show_line / show_choices /
 ## hide_choices / open / close y la señal line_typed), así que
 ## DialogueManager no cambia.
 
@@ -29,12 +30,10 @@ const ANCHO_ASSET := 512.0
 const ALTO_ASSET := 139.0
 
 ## Regiones medidas sobre el PNG de 512x139 (píxeles del asset):
-## marco del retrato (interior), zona del nombre, zona del texto y franja
-## inferior para la opción de salida "Gracias, nos vemos".
+## marco del retrato (interior), zona del nombre y zona del texto.
 const MARCO_RETRATO := Rect2(33, 27, 85, 86)
 const ZONA_NOMBRE := Rect2(136, 19, 348, 17)
 const ZONA_TEXTO := Rect2(136, 37, 348, 70)
-const ZONA_PISTA := Rect2(136, 107, 348, 14)
 
 ## Colores sobre el panel crema del asset.
 const COL_TEXT := Color(0.27, 0.15, 0.10)         # texto marrón
@@ -65,12 +64,6 @@ var _portrait_frame: Panel
 var _portrait: TextureRect
 var _name_label: Label
 var _text_label: RichTextLabel
-## Opción de salida "Gracias, nos vemos" en la franja inferior (abajo a la
-## derecha): se ve en las líneas SIN alternativas. Durante la elección la
-## opción de salida va como una alternativa más al final de la lista
-## (`_choice_labels`). Se coloca DESPUÉS del captador para quedar encima y
-## recibir el toque (no avanza el diálogo, lo cierra).
-var _salir_label: Label
 var _choices_box: VBoxContainer
 var _choice_labels: Array[Label] = []
 var _choice_texts: Array[String] = []
@@ -149,8 +142,6 @@ func show_choices(texts: Array[String], selected: int, used: Array[bool] = []) -
 	_text_label.visible = false
 	_choices_box.visible = true
 	_catcher.visible = false
-	# La opción de salida ya está en la lista: la de la franja inferior no.
-	_salir_label.visible = false
 	set_selected_choice(clampi(selected, 0, maxi(texts.size() - 1, 0)))
 
 
@@ -182,8 +173,6 @@ func hide_choices() -> void:
 	_salir_index = -1
 	_catcher.visible = true
 	_text_label.visible = true
-	# Sin lista: la opción de salida vuelve a la franja inferior.
-	_salir_label.visible = true
 
 
 func open() -> void:
@@ -264,27 +253,6 @@ func _build_ui() -> void:
 	_catcher.gui_input.connect(_on_catcher_input)
 	add_child(_catcher)
 
-	# --- Opción de salida "Gracias, nos vemos" (franja inferior): sustituye
-	# a los botones "Continuar" y "Cerrar" en las líneas sin alternativas.
-	# Va DEBAJO del texto, con el mismo margen izquierdo que las alternativas
-	# (como una opción de diálogo, nunca en una esquina). Se añade DESPUÉS
-	# del captador, así queda encima y recibe el toque (cerrar en vez de
-	# avanzar). Cuando hay alternativas se oculta aquí y aparece como una
-	# alternativa más al final de la lista.
-	_salir_label = Label.new()
-	_salir_label.text = TEXTO_SALIR
-	_salir_label.add_theme_color_override("font_color", COL_TEXT)
-	_salir_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-	_salir_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_salir_label.mouse_filter = Control.MOUSE_FILTER_STOP
-	_salir_label.gui_input.connect(_on_salir_input)
-	# Al pasar el ratón se marca en rojo, igual que una alternativa marcada.
-	_salir_label.mouse_entered.connect(func() -> void:
-		_salir_label.add_theme_color_override("font_color", COL_SELECTED))
-	_salir_label.mouse_exited.connect(func() -> void:
-		_salir_label.add_theme_color_override("font_color", COL_TEXT))
-	add_child(_salir_label)
-
 
 ## Coloca la caja en pantalla y reescala todos sus elementos al tamaño real.
 ## Se ejecuta al abrir y cada vez que cambia el tamaño de la ventana.
@@ -334,24 +302,12 @@ func _ajustar_layout() -> void:
 
 	_name_label.add_theme_font_size_override("font_size", f_nombre)
 	_text_label.add_theme_font_size_override("normal_font_size", f_texto)
-	# Interlineado compacto: un párrafo de 4 líneas debe caber en la zona de
-	# texto y dejar hueco claro a "Gracias, nos vemos" de abajo.
+	# Interlineado compacto: un párrafo largo debe caber en la zona de texto.
 	_text_label.add_theme_constant_override("line_spacing", 0)
-	_salir_label.add_theme_font_size_override("font_size", f_opcion)
 
 	for choice_label in _choice_labels:
 		choice_label.add_theme_font_size_override("font_size", f_opcion)
 		choice_label.custom_minimum_size = Vector2(0.0, alto_opcion)
-
-	# Opción de salida de las líneas sin alternativas: DEBAJO del texto, con
-	# el MISMO margen izquierdo y la misma fila que las alternativas (como
-	# una opción de diálogo, no en una esquina). Coordenadas de pantalla
-	# porque vive fuera del plato de la caja.
-	_salir_label.position = Vector2(
-		_bg.position.x + ZONA_PISTA.position.x * e,
-		_bg.position.y + ZONA_PISTA.position.y * e - (alto_opcion - ZONA_PISTA.size.y * e) * 0.5
-	)
-	_salir_label.size = Vector2(ZONA_PISTA.size.x * e, alto_opcion)
 
 
 func _on_catcher_input(event: InputEvent) -> void:
@@ -364,20 +320,6 @@ func _on_catcher_input(event: InputEvent) -> void:
 		pressed = event.pressed
 	if pressed:
 		DialogueManager.advance()
-
-
-## Clic/tap sobre "Gracias, nos vemos": sale del cuadro de diálogo al
-## instante, sin esperar a que terminen las líneas pendientes.
-func _on_salir_input(event: InputEvent) -> void:
-	if not visible:
-		return
-	var pressed := false
-	if event is InputEventMouseButton:
-		pressed = event.pressed and event.button_index == MOUSE_BUTTON_LEFT
-	elif event is InputEventScreenTouch:
-		pressed = event.pressed
-	if pressed:
-		DialogueManager.close_now()
 
 
 ## Clic/tap directo sobre una alternativa: la elige al instante (en escritorio

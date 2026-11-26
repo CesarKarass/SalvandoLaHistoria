@@ -29,11 +29,18 @@ var facing: String = "down"
 var _nearby: Array[Area2D] = []
 var _nearest: Area2D = null
 
+## ¿Está el personaje sentado en una banca? (lo activa BenchZone).
+var is_sitting: bool = false
+
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var interaction_area: Area2D = $InteractionArea
 
+var _sprite_base_y: float = 0.0
+var _sit_tween: Tween = null
+
 func _ready() -> void:
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
+	_sprite_base_y = sprite.position.y
 	# Los frames vienen asignados desde player.tscn (resources/player/player_frames.tres).
 	# Solo se generan en código si la escena no los trae.
 	if sprite.sprite_frames == null:
@@ -109,6 +116,32 @@ func _update_nearest() -> void:
 func _try_interact() -> void:
 	if _nearest != null and _nearest.has_method("interact"):
 		_nearest.call("interact")
+
+## Se sienta en una banca: el sprite baja unos píxeles con un tween breve
+## (animación de sentarse sin frames propios) y mira en `new_facing`.
+func sit_on(_anchor: Vector2, new_facing: String = "down") -> void:
+	if is_sitting:
+		return
+	is_sitting = true
+	velocity = Vector2.ZERO
+	facing = new_facing
+	_update_animation(false)
+	if _sit_tween != null and _sit_tween.is_valid():
+		_sit_tween.kill()
+	_sit_tween = create_tween()
+	_sit_tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	_sit_tween.tween_property(sprite, "position:y", _sprite_base_y + 8.0, 0.3)
+
+## Se levanta de la banca: el sprite vuelve a su altura original.
+func stand_up() -> void:
+	if not is_sitting:
+		return
+	is_sitting = false
+	if _sit_tween != null and _sit_tween.is_valid():
+		_sit_tween.kill()
+	_sit_tween = create_tween()
+	_sit_tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_sit_tween.tween_property(sprite, "position:y", _sprite_base_y, 0.25)
 
 func _update_facing(dir: Vector2) -> void:
 	if absf(dir.x) > absf(dir.y):

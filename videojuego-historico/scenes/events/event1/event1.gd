@@ -9,7 +9,7 @@ extends EventBase
 func _ready() -> void:
 	super._ready()
 	clamp_camera_to_map()
-	var target := get_node_or_null("Antagonista") as InteractTarget
+	var target := find_child("Antagonista", true, false) as InteractTarget
 	if target != null:
 		target.activated.connect(_on_target_activated)
 

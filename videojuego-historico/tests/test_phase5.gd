@@ -44,7 +44,7 @@ func _run() -> void:
 	var e1: Event1 = load("res://scenes/events/event1/event1.tscn").instantiate() as Event1
 	add_child(e1)
 	await get_tree().process_frame
-	var target: InteractTarget = e1.get_node_or_null("Antagonista") as InteractTarget
+	var target: InteractTarget = e1.find_child("Antagonista", true, false) as InteractTarget
 	if target != null:
 		target.interact()
 	results.append("sin_item_bandera=" + str(GameManager.get_flag("is_hidalgo_saved")))

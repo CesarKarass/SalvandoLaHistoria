@@ -22,6 +22,21 @@ func show_result(text: String) -> void:
 	_result_label.text = text
 	_result_label.visible = true
 
+## Oculta el mensaje de resultado actual.
+func hide_result() -> void:
+	_result_label.visible = false
+
+## Mensaje temporal (pistas, puertas, NPC): se oculta solo a los `seconds`.
+func show_message(text: String, seconds: float = 3.0) -> void:
+	show_result(text)
+	var timer := get_tree().create_timer(seconds)
+	timer.timeout.connect(_on_message_timeout.bind(text))
+
+func _on_message_timeout(text: String) -> void:
+	# Solo lo oculta si nadie ha escrito otro mensaje encima.
+	if _result_label.text == text:
+		_result_label.visible = false
+
 func _build_ui() -> void:
 	_time_label = UISkin.label("Tiempo: 0s", "HudLabel")
 	_time_label.position = Vector2(20, 16)

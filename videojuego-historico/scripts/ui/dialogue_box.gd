@@ -264,15 +264,17 @@ func _build_ui() -> void:
 	_catcher.gui_input.connect(_on_catcher_input)
 	add_child(_catcher)
 
-	# --- Opción de salida "Gracias, nos vemos" (franja inferior, abajo a la
-	# derecha): sustituye a los botones "Continuar" y "Cerrar" en las líneas
-	# sin alternativas. Se añade DESPUÉS del captador, así queda encima y
-	# recibe el toque (cerrar en vez de avanzar). Cuando hay alternativas se
-	# oculta aquí y aparece como una alternativa más al final de la lista.
+	# --- Opción de salida "Gracias, nos vemos" (franja inferior): sustituye
+	# a los botones "Continuar" y "Cerrar" en las líneas sin alternativas.
+	# Va DEBAJO del texto, con el mismo margen izquierdo que las alternativas
+	# (como una opción de diálogo, nunca en una esquina). Se añade DESPUÉS
+	# del captador, así queda encima y recibe el toque (cerrar en vez de
+	# avanzar). Cuando hay alternativas se oculta aquí y aparece como una
+	# alternativa más al final de la lista.
 	_salir_label = Label.new()
 	_salir_label.text = TEXTO_SALIR
 	_salir_label.add_theme_color_override("font_color", COL_TEXT)
-	_salir_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_salir_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	_salir_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_salir_label.mouse_filter = Control.MOUSE_FILTER_STOP
 	_salir_label.gui_input.connect(_on_salir_input)
@@ -320,32 +322,36 @@ func _ajustar_layout() -> void:
 	_recolocar(_text_label, ZONA_TEXTO, e)
 	_recolocar(_choices_box, ZONA_TEXTO, e)
 
-	# Opción de salida de la franja inferior (líneas sin alternativas): al
-	# final de la franja, alineada a la derecha (donde estaba "Continuar"),
-	# en coordenadas de pantalla porque vive fuera del plato de la caja.
-	var f_pista := maxi(10, roundf(e * 10.0))
-	var alto_btn := ZONA_PISTA.size.y * e * 1.3
-	var ancho_salir := maxf(ZONA_PISTA.size.x * e * 0.6, 150.0 * e)
-	_salir_label.position = Vector2(
-		_bg.position.x + (ZONA_PISTA.position.x + ZONA_PISTA.size.x) * e - ancho_salir,
-		_bg.position.y + ZONA_PISTA.position.y * e - (alto_btn - ZONA_PISTA.size.y * e) * 0.5
-	)
-	_salir_label.size = Vector2(ancho_salir, alto_btn)
-
 	# Tipografía proporcional a la caja: legible en PC y en móvil.
 	var f_nombre := maxi(12, roundf(e * 15.0))
-	var f_texto := maxi(11, roundf(e * 13.0))
+	# El texto va algo más compacto para que un párrafo largo (4 líneas) no
+	# quede pegado a la opción de salida de abajo.
+	var f_texto := maxi(11, roundf(e * 11.0))
 	var f_opcion := maxi(10, roundf(e * 11.0))
+	# Cada opción (alternativas y "Gracias, nos vemos") es una fila holgada:
+	# sirve de objetivo de toque.
+	var alto_opcion := maxf(f_opcion * 1.7, vp.y * 0.055)
 
 	_name_label.add_theme_font_size_override("font_size", f_nombre)
 	_text_label.add_theme_font_size_override("normal_font_size", f_texto)
-	_salir_label.add_theme_font_size_override("font_size", f_pista)
+	# Interlineado compacto: un párrafo de 4 líneas debe caber en la zona de
+	# texto y dejar hueco claro a "Gracias, nos vemos" de abajo.
+	_text_label.add_theme_constant_override("line_spacing", 0)
+	_salir_label.add_theme_font_size_override("font_size", f_opcion)
 
-	# Cada alternativa es una fila holgada: sirve de objetivo de toque.
-	var alto_opcion := maxf(f_opcion * 1.7, vp.y * 0.055)
 	for choice_label in _choice_labels:
 		choice_label.add_theme_font_size_override("font_size", f_opcion)
 		choice_label.custom_minimum_size = Vector2(0.0, alto_opcion)
+
+	# Opción de salida de las líneas sin alternativas: DEBAJO del texto, con
+	# el MISMO margen izquierdo y la misma fila que las alternativas (como
+	# una opción de diálogo, no en una esquina). Coordenadas de pantalla
+	# porque vive fuera del plato de la caja.
+	_salir_label.position = Vector2(
+		_bg.position.x + ZONA_PISTA.position.x * e,
+		_bg.position.y + ZONA_PISTA.position.y * e - (alto_opcion - ZONA_PISTA.size.y * e) * 0.5
+	)
+	_salir_label.size = Vector2(ZONA_PISTA.size.x * e, alto_opcion)
 
 
 func _on_catcher_input(event: InputEvent) -> void:

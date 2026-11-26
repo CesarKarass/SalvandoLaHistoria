@@ -64,6 +64,14 @@ func _run() -> void:
 	box._on_choice_gui_input(ev, 2)   # clic sobre "Gracias, nos vemos"
 	results.append("salir_por_lista=" + str(DialogueManager.state == DialogueManager.State.IDLE))
 	results.append("franja_vuelve=" + str(box._salir_label.visible))
+	# En las líneas sin alternativas la opción de salida va DEBAJO del texto,
+	# alineada a la izquierda con el MISMO margen que las alternativas (como
+	# una opción de diálogo, nunca en una esquina).
+	var e := box._e
+	var margen_alts := box._bg.position.x + box.ZONA_PISTA.position.x * e
+	results.append("salir_debajo_izq=" + str(
+			box._salir_label.horizontal_alignment == HORIZONTAL_ALIGNMENT_LEFT
+			and absf(box._salir_label.position.x - margen_alts) < 1.0))
 
 	# --- 3) Esc cierra el diálogo y consume el cancel (no abre pausa) ---
 	DialogueManager.start(dlg)

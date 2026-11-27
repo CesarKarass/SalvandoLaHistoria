@@ -1,9 +1,9 @@
-[gd_scene load_steps=40 format=3]
+[gd_scene load_steps=81 format=3]
 
 [ext_resource type="Script" path="res://scenes/events/event1/event1.gd" id="1_e1"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
 [ext_resource type="PackedScene" path="res://scenes/npc/npc.tscn" id="3_npc"]
-[ext_resource type="Resource" path="res://resources/dialogues/hidalgo_nivel1.tres" id="4_dlg"]
+[ext_resource type="Resource" path="res://resources/dialogues/hidalgo_nivel1.tres" id="4_dlg_hidalgo"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="5_hud"]
 [ext_resource type="Script" path="res://scripts/events/interact_target.gd" id="6_target"]
 [ext_resource type="PackedScene" path="res://scenes/items/pickup.tscn" id="7_pickup"]
@@ -11,524 +11,867 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/inventory_ui.tscn" id="9_invui"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="10_pause"]
 [ext_resource type="PackedScene" path="res://scenes/ui/touch_controls.tscn" id="11_touch"]
-[ext_resource type="Texture2D" path="res://assets/sprites/NPC'S/B-J Caminando para abajo.png" id="12_antag"]
-[ext_resource type="PackedScene" path="res://scenes/events/event1/event1_map.tscn" id="13_map"]
-[ext_resource type="Texture2D" path="res://inventario/art/icons/bolsa_monedas.png" id="14_bolsa"]
-[ext_resource type="Texture2D" path="res://assets/sprites/casas_lugar.png" id="15_casas"]
-[ext_resource type="Texture2D" path="res://assets/sprites/props/door.png" id="16_door"]
-[ext_resource type="Texture2D" path="res://assets/sprites/props/tree.png" id="17_tree"]
-[ext_resource type="Texture2D" path="res://assets/Acces_N1/PNG/x4/props/fountain.png" id="18_fountain"]
-[ext_resource type="Texture2D" path="res://assets/Acces_N1/PNG/x4/props/lamp_post.png" id="19_lamp"]
-[ext_resource type="Texture2D" path="res://assets/Acces_N1/PNG/x4/props/clay_pot_blue.png" id="20_pot"]
-[ext_resource type="Texture2D" path="res://assets/Acces_N1/PNG/x4/props/crate.png" id="21_crate"]
-[ext_resource type="Texture2D" path="res://assets/Acces_N1/PNG/x4/props/bench.png" id="22_bench"]
-[ext_resource type="Texture2D" path="res://assets/Acces_N1/PNG/x4/props/well.png" id="23_well"]
-[ext_resource type="Script" path="res://scripts/objects/house_door.gd" id="24_puerta"]
-[ext_resource type="Script" path="res://scripts/objects/bench_zone.gd" id="25_banca"]
+[ext_resource type="Script" path="res://scripts/objects/house_door.gd" id="12_puerta"]
+[ext_resource type="Script" path="res://scripts/objects/bench_zone.gd" id="13_banca"]
+[ext_resource type="Resource" path="res://resources/items/cubeta_agua.tres" id="14_cubeta_item"]
+[ext_resource type="Texture2D" path="res://assets/N1salvando_la_historia_plaza/png/fondo/fondo_izquierda_320x512.png" id="15_fondo_izq"]
+[ext_resource type="Texture2D" path="res://assets/N1salvando_la_historia_plaza/png/fondo/fondo_centro_repetible_276x512.png" id="16_fondo_centro"]
+[ext_resource type="Texture2D" path="res://assets/N1salvando_la_historia_plaza/png/fondo/fondo_derecha_321x512.png" id="17_fondo_der"]
+[ext_resource type="Texture2D" path="res://assets/N1salvando_la_historia_plaza/png/casas/casa_norte_izq.png" id="18_casaN1"]
+[ext_resource type="Texture2D" path="res://assets/N1salvando_la_historia_plaza/png/casas/taller.png" id="19_taller"]
+[ext_resource type="Texture2D" path="res://assets/N1salvando_la_historia_plaza/png/casas/edificio_dos_pisos.png" id="20_posada"]
+[ext_resource type="Texture2D" path="res://assets/N1salvando_la_historia_plaza/png/casas/iglesia.png" id="21_iglesia"]
+[ext_resource type="Texture2D" path="res://assets/N1salvando_la_historia_plaza/png/casas/casa_oeste_media.png" id="22_casaS1"]
+[ext_resource type="Texture2D" path="res://assets/N1salvando_la_historia_plaza/png/casas/casa_oeste_baja.png" id="23_almacen"]
+[ext_resource type="Texture2D" path="res://assets/N1salvando_la_historia_plaza/png/casas/casa_este_L.png" id="24_casaS2"]
+[ext_resource type="Texture2D" path="res://assets/N1salvando_la_historia_plaza/png/casas/casa_este_baja.png" id="25_casaS2B"]
+[ext_resource type="Texture2D" path="res://assets/N1salvando_la_historia_plaza/png/objetos/farola.png" id="26_farola"]
+[ext_resource type="Texture2D" path="res://assets/N1salvando_la_historia_plaza/png/objetos/banca.png" id="27_banca"]
+[ext_resource type="Texture2D" path="res://assets/N1salvando_la_historia_plaza/png/objetos/maceta_grande.png" id="28_macetaG"]
+[ext_resource type="Texture2D" path="res://assets/N1salvando_la_historia_plaza/png/objetos/maceta_chica.png" id="29_macetaC"]
+[ext_resource type="Texture2D" path="res://assets/N1salvando_la_historia_plaza/png/decoraciones/cajas_barriles.png" id="30_cajas"]
+[ext_resource type="Texture2D" path="res://assets/N1salvando_la_historia_plaza/png/objetos/barril.png" id="31_barril"]
+[ext_resource type="Texture2D" path="res://assets/N1salvando_la_historia_plaza/png/objetos/costal.png" id="32_costal"]
+[ext_resource type="Texture2D" path="res://assets/N1salvando_la_historia_plaza/png/decoraciones/fuente.png" id="33_fuente"]
+[ext_resource type="Texture2D" path="res://assets/N1salvando_la_historia_plaza/png/decoraciones/cactus_grande.png" id="34_cactus"]
+[ext_resource type="Texture2D" path="res://assets/N1salvando_la_historia_plaza/png/objetos/cubeta.png" id="35_cubeta"]
+[ext_resource type="Texture2D" path="res://assets/Accest_Dialago_Prueba1/png/arbol_128x128.png" id="36_arbol"]
+[ext_resource type="Texture2D" path="res://assets/Accest_Dialago_Prueba1/png/arbusto_64x64.png" id="37_arbusto"]
+[ext_resource type="Texture2D" path="res://assets/N1salvando_la_historia_plaza/png/personajes/capitan_morales.png" id="38_morales"]
+[ext_resource type="Texture2D" path="res://assets/N1salvando_la_historia_plaza/png/personajes/hidalgo.png" id="39_hidalgo"]
+[ext_resource type="Texture2D" path="res://assets/N1salvando_la_historia_plaza/png/personajes/teniente_vargas.png" id="40_vargas"]
+[ext_resource type="Texture2D" path="res://assets/N1salvando_la_historia_plaza/png/personajes/dona_clara.png" id="41_clara"]
+[ext_resource type="Texture2D" path="res://assets/N1salvando_la_historia_plaza/png/personajes/mujer_morada.png" id="42_mujer"]
+[ext_resource type="Texture2D" path="res://assets/N1salvando_la_historia_plaza/png/personajes/sacristan.png" id="43_sacristan"]
+[ext_resource type="Texture2D" path="res://assets/N1salvando_la_historia_plaza/png/personajes/mateo.png" id="44_mateo"]
+[ext_resource type="Texture2D" path="res://assets/N1salvando_la_historia_plaza/png/personajes/vecino_asustado.png" id="45_vecino"]
+[ext_resource type="Texture2D" path="res://assets/N1salvando_la_historia_plaza/png/personajes/testigo.png" id="46_testigo"]
+[ext_resource type="Resource" path="res://resources/dialogues/npc_vecino_pre.tres" id="47_v_pre"]
+[ext_resource type="Resource" path="res://resources/dialogues/npc_vecino_post.tres" id="48_v_post"]
+[ext_resource type="Resource" path="res://resources/dialogues/npc_testigo_pre.tres" id="49_t_pre"]
+[ext_resource type="Resource" path="res://resources/dialogues/npc_testigo_post.tres" id="50_t_post"]
+[ext_resource type="Resource" path="res://resources/dialogues/npc_dona_clara_pre.tres" id="51_c_pre"]
+[ext_resource type="Resource" path="res://resources/dialogues/npc_dona_clara_post.tres" id="52_c_post"]
+[ext_resource type="Resource" path="res://resources/dialogues/npc_mujer_morada_pre.tres" id="53_m_pre"]
+[ext_resource type="Resource" path="res://resources/dialogues/npc_mujer_morada_post.tres" id="54_m_post"]
+[ext_resource type="Resource" path="res://resources/dialogues/npc_mateo_pre.tres" id="55_ma_pre"]
+[ext_resource type="Resource" path="res://resources/dialogues/npc_mateo_post.tres" id="56_ma_post"]
+[ext_resource type="Resource" path="res://resources/dialogues/npc_sacristan_pre.tres" id="57_s_pre"]
+[ext_resource type="Resource" path="res://resources/dialogues/npc_sacristan_post.tres" id="58_s_post"]
+[ext_resource type="Resource" path="res://resources/dialogues/event1_persuasion_a.tres" id="59_pers_a"]
+[ext_resource type="Resource" path="res://resources/dialogues/event1_persuasion_b.tres" id="60_pers_b"]
+[ext_resource type="Resource" path="res://resources/dialogues/event1_sorpresa.tres" id="61_sorpresa"]
+[ext_resource type="Resource" path="res://resources/dialogues/event1_resolution.tres" id="62_resolucion"]
 
-[sub_resource type="RectangleShape2D" id="RectCasaA"]
-size = Vector2(110, 86)
-
-[sub_resource type="RectangleShape2D" id="RectCasaB"]
-size = Vector2(80, 80)
+[sub_resource type="RectangleShape2D" id="RectBase"]
+size = Vector2(76, 16)
 
 [sub_resource type="RectangleShape2D" id="RectPuerta"]
-size = Vector2(32, 56)
+size = Vector2(30, 46)
 
 [sub_resource type="CircleShape2D" id="CircFarol"]
-radius = 14.0
-
-[sub_resource type="CircleShape2D" id="CircFuente"]
-radius = 24.0
-
-[sub_resource type="CircleShape2D" id="CircJarron"]
-radius = 14.0
-
-[sub_resource type="RectangleShape2D" id="RectCaja"]
-size = Vector2(56, 44)
-
-[sub_resource type="CircleShape2D" id="CircPozo"]
-radius = 30.0
+radius = 10.0
 
 [sub_resource type="CircleShape2D" id="CircBanca"]
-radius = 26.0
+radius = 24.0
 
-[sub_resource type="CircleShape2D" id="CircArbol"]
-radius = 20.0
+[sub_resource type="CircleShape2D" id="CircMaceta"]
+radius = 10.0
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_target"]
+[sub_resource type="CircleShape2D" id="CircVegetal"]
+radius = 14.0
+
+[sub_resource type="RectangleShape2D" id="RectCajas"]
+size = Vector2(74, 14)
+
+[sub_resource type="CircleShape2D" id="CircBarril"]
+radius = 12.0
+
+[sub_resource type="CircleShape2D" id="CircObjetivo"]
 radius = 16.0
 
-[sub_resource type="AtlasTexture" id="Atlas_casaA"]
-atlas = ExtResource("15_casas")
-region = Rect2(14, 18, 110, 90)
+[sub_resource type="RectangleShape2D" id="RectPeligro"]
+size = Vector2(76, 92)
 
-[sub_resource type="AtlasTexture" id="Atlas_casaB"]
-atlas = ExtResource("15_casas")
-region = Rect2(148, 18, 80, 87)
+[sub_resource type="RectangleShape2D" id="RectMuroNA"]
+size = Vector2(582, 44)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_antag"]
-atlas = ExtResource("12_antag")
-region = Rect2(14, 14, 18, 34)
+[sub_resource type="RectangleShape2D" id="RectMuroNB"]
+size = Vector2(298, 44)
+
+[sub_resource type="RectangleShape2D" id="RectMuroSA"]
+size = Vector2(97, 30)
+
+[sub_resource type="RectangleShape2D" id="RectMuroSB"]
+size = Vector2(396, 30)
+
+[sub_resource type="RectangleShape2D" id="RectMuroSC"]
+size = Vector2(299, 30)
+
+[sub_resource type="RectangleShape2D" id="RectBordeV"]
+size = Vector2(8, 512)
+
+[sub_resource type="RectangleShape2D" id="RectBordeH"]
+size = Vector2(917, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasCampana"]
+atlas = ExtResource("21_iglesia")
+region = Rect2(12, 58, 16, 16)
 
 [node name="Event1" type="Node2D"]
-script = ExtResource("1_e1")
-use_timer = false
+	script = ExtResource("1_e1")
+	use_timer = false
+	persuasion_a = ExtResource("59_pers_a")
+	persuasion_b = ExtResource("60_pers_b")
+	surprise_dialogue = ExtResource("61_sorpresa")
+	resolution_dialogue = ExtResource("62_resolucion")
 
 [node name="Spawns" type="Node2D" parent="."]
 
 [node name="SpawnDefault" type="Marker2D" parent="Spawns"]
-position = Vector2(640, 640)
+	position = Vector2(599, 466)
 
-[node name="Mapa" parent="." instance=ExtResource("13_map")]
+[node name="Fondo" type="Node2D" parent="."]
+
+[node name="Izquierda" type="Sprite2D" parent="Fondo"]
+	centered = false
+	position = Vector2(0, 0)
+	texture = ExtResource("15_fondo_izq")
+
+[node name="Centro" type="Sprite2D" parent="Fondo"]
+	centered = false
+	position = Vector2(320, 0)
+	texture = ExtResource("16_fondo_centro")
+
+[node name="Derecha" type="Sprite2D" parent="Fondo"]
+	centered = false
+	position = Vector2(596, 0)
+	texture = ExtResource("17_fondo_der")
+
+[node name="Perimetro" type="StaticBody2D" parent="."]
+	collision_layer = 2
+	collision_mask = 0
+
+[node name="MuroNorteA" type="CollisionShape2D" parent="Perimetro"]
+	position = Vector2(291.0, 22.0)
+	shape = SubResource("RectMuroNA")
+
+[node name="MuroNorteB" type="CollisionShape2D" parent="Perimetro"]
+	position = Vector2(768.0, 22.0)
+	shape = SubResource("RectMuroNB")
+
+[node name="MuroSurA" type="CollisionShape2D" parent="Perimetro"]
+	position = Vector2(48.5, 497.0)
+	shape = SubResource("RectMuroSA")
+
+[node name="MuroSurB" type="CollisionShape2D" parent="Perimetro"]
+	position = Vector2(383.0, 497.0)
+	shape = SubResource("RectMuroSB")
+
+[node name="MuroSurC" type="CollisionShape2D" parent="Perimetro"]
+	position = Vector2(767.5, 497.0)
+	shape = SubResource("RectMuroSC")
+
+[node name="BordeIzq" type="CollisionShape2D" parent="Perimetro"]
+	position = Vector2(4.0, 256.0)
+	shape = SubResource("RectBordeV")
+
+[node name="BordeDer" type="CollisionShape2D" parent="Perimetro"]
+	position = Vector2(913.0, 256.0)
+	shape = SubResource("RectBordeV")
+
+[node name="BordeSup" type="CollisionShape2D" parent="Perimetro"]
+	position = Vector2(458.5, 4.0)
+	shape = SubResource("RectBordeH")
+
+[node name="BordeInf" type="CollisionShape2D" parent="Perimetro"]
+	position = Vector2(458.5, 508.0)
+	shape = SubResource("RectBordeH")
 
 [node name="Escena" type="Node2D" parent="."]
-y_sort_enabled = true
+	y_sort_enabled = true
 
 [node name="CasaN1" type="StaticBody2D" parent="Escena"]
-position = Vector2(119, 300)
-collision_layer = 2
-collision_mask = 0
+	position = Vector2(106.6, 159.4)
+	collision_layer = 2
+	collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Escena/CasaN1"]
-position = Vector2(0, -43)
-shape = SubResource("RectCasaA")
+	position = Vector2(0, -8)
+	shape = SubResource("RectBase")
 
 [node name="Sprite2D" type="Sprite2D" parent="Escena/CasaN1"]
-position = Vector2(0, -45)
-texture = SubResource("Atlas_casaA")
+	position = Vector2(0, -37.7)
+	scale = Vector2(0.65, 0.65)
+	texture = ExtResource("18_casaN1")
 
-[node name="CasaN2" type="StaticBody2D" parent="Escena"]
-position = Vector2(216, 300)
-collision_layer = 2
-collision_mask = 0
+[node name="Puerta" type="Area2D" parent="Escena/CasaN1"]
+	position = Vector2(0, -6)
+	collision_layer = 4
+	collision_mask = 0
+	monitoring = false
+	monitorable = true
+	script = ExtResource("12_puerta")
+	prompt_text = "Entrar"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Escena/CasaN2"]
-position = Vector2(0, -40)
-shape = SubResource("RectCasaB")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Escena/CasaN1/Puerta"]
+	shape = SubResource("RectPuerta")
 
-[node name="Sprite2D" type="Sprite2D" parent="Escena/CasaN2"]
-position = Vector2(0, -43)
-texture = SubResource("Atlas_casaB")
+[node name="Taller" type="StaticBody2D" parent="Escena"]
+	position = Vector2(326.6, 109.95)
+	collision_layer = 2
+	collision_mask = 0
 
-[node name="CasaN3" type="StaticBody2D" parent="Escena"]
-position = Vector2(1079, 300)
-collision_layer = 2
-collision_mask = 0
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Escena/Taller"]
+	position = Vector2(0, -8)
+	shape = SubResource("RectBase")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Escena/CasaN3"]
-position = Vector2(0, -43)
-shape = SubResource("RectCasaA")
+[node name="Sprite2D" type="Sprite2D" parent="Escena/Taller"]
+	position = Vector2(0, -33.475)
+	scale = Vector2(0.65, 0.65)
+	texture = ExtResource("19_taller")
 
-[node name="Sprite2D" type="Sprite2D" parent="Escena/CasaN3"]
-position = Vector2(0, -45)
-texture = SubResource("Atlas_casaA")
+[node name="Posada" type="StaticBody2D" parent="Escena"]
+	position = Vector2(546.6, 102.05)
+	collision_layer = 2
+	collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Escena/Posada"]
+	position = Vector2(0, -8)
+	shape = SubResource("RectBase")
+
+[node name="Sprite2D" type="Sprite2D" parent="Escena/Posada"]
+	position = Vector2(0, -44.525)
+	scale = Vector2(0.65, 0.65)
+	texture = ExtResource("20_posada")
+
+[node name="Puerta" type="Area2D" parent="Escena/Posada"]
+	position = Vector2(0, -6)
+	collision_layer = 4
+	collision_mask = 0
+	monitoring = false
+	monitorable = true
+	script = ExtResource("12_puerta")
+	prompt_text = "Entrar"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Escena/Posada/Puerta"]
+	shape = SubResource("RectPuerta")
 
 [node name="Parroquia" type="StaticBody2D" parent="Escena"]
-position = Vector2(1176, 300)
-collision_layer = 2
-collision_mask = 0
+	position = Vector2(765.6, 137.4)
+	collision_layer = 2
+	collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Escena/Parroquia"]
-position = Vector2(0, -40)
-shape = SubResource("RectCasaB")
+	position = Vector2(0, -8)
+	shape = SubResource("RectBase")
 
 [node name="Sprite2D" type="Sprite2D" parent="Escena/Parroquia"]
-position = Vector2(0, -43)
-texture = SubResource("Atlas_casaB")
+	position = Vector2(0, -57.2)
+	scale = Vector2(0.65, 0.65)
+	texture = ExtResource("21_iglesia")
+
+[node name="Puerta" type="Area2D" parent="Escena/Parroquia"]
+	position = Vector2(0, -6)
+	collision_layer = 4
+	collision_mask = 0
+	monitoring = false
+	monitorable = true
+	script = ExtResource("12_puerta")
+	prompt_text = "Entrar"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Escena/Parroquia/Puerta"]
+	shape = SubResource("RectPuerta")
 
 [node name="CasaS1" type="StaticBody2D" parent="Escena"]
-position = Vector2(119, 680)
-collision_layer = 2
-collision_mask = 0
+	position = Vector2(106.6, 340.1)
+	collision_layer = 2
+	collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Escena/CasaS1"]
-position = Vector2(0, -43)
-shape = SubResource("RectCasaA")
+	position = Vector2(0, -8)
+	shape = SubResource("RectBase")
 
 [node name="Sprite2D" type="Sprite2D" parent="Escena/CasaS1"]
-position = Vector2(0, -45)
-texture = SubResource("Atlas_casaA")
+	position = Vector2(0, -30.55)
+	scale = Vector2(0.65, 0.65)
+	texture = ExtResource("22_casaS1")
+
+[node name="Puerta" type="Area2D" parent="Escena/CasaS1"]
+	position = Vector2(0, -6)
+	collision_layer = 4
+	collision_mask = 0
+	monitoring = false
+	monitorable = true
+	script = ExtResource("12_puerta")
+	prompt_text = "Entrar"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Escena/CasaS1/Puerta"]
+	shape = SubResource("RectPuerta")
 
 [node name="Almacen" type="StaticBody2D" parent="Escena"]
-position = Vector2(216, 680)
-collision_layer = 2
-collision_mask = 0
+	position = Vector2(106.6, 433.6)
+	collision_layer = 2
+	collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Escena/Almacen"]
-position = Vector2(0, -40)
-shape = SubResource("RectCasaB")
+	position = Vector2(0, -8)
+	shape = SubResource("RectBase")
 
 [node name="Sprite2D" type="Sprite2D" parent="Escena/Almacen"]
-position = Vector2(0, -43)
-texture = SubResource("Atlas_casaB")
+	position = Vector2(0, -27.3)
+	scale = Vector2(0.65, 0.65)
+	texture = ExtResource("23_almacen")
+
+[node name="Puerta" type="Area2D" parent="Escena/Almacen"]
+	position = Vector2(0, -6)
+	collision_layer = 4
+	collision_mask = 0
+	monitoring = false
+	monitorable = true
+	script = ExtResource("12_puerta")
+	prompt_text = "Entrar"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Escena/Almacen/Puerta"]
+	shape = SubResource("RectPuerta")
 
 [node name="CasaS2" type="StaticBody2D" parent="Escena"]
-position = Vector2(1079, 680)
-collision_layer = 2
-collision_mask = 0
+	position = Vector2(766.6, 339.05)
+	collision_layer = 2
+	collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Escena/CasaS2"]
-position = Vector2(0, -43)
-shape = SubResource("RectCasaA")
+	position = Vector2(0, -8)
+	shape = SubResource("RectBase")
 
 [node name="Sprite2D" type="Sprite2D" parent="Escena/CasaS2"]
-position = Vector2(0, -45)
-texture = SubResource("Atlas_casaA")
+	position = Vector2(0, -25.025)
+	scale = Vector2(0.65, 0.65)
+	texture = ExtResource("24_casaS2")
 
-[node name="FuentePozo" type="StaticBody2D" parent="Escena"]
-position = Vector2(1176, 680)
-collision_layer = 2
-collision_mask = 0
+[node name="Puerta" type="Area2D" parent="Escena/CasaS2"]
+	position = Vector2(0, -6)
+	collision_layer = 4
+	collision_mask = 0
+	monitoring = false
+	monitorable = true
+	script = ExtResource("12_puerta")
+	prompt_text = "Entrar"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Escena/FuentePozo"]
-position = Vector2(0, -40)
-shape = SubResource("RectCasaB")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Escena/CasaS2/Puerta"]
+	shape = SubResource("RectPuerta")
 
-[node name="Sprite2D" type="Sprite2D" parent="Escena/FuentePozo"]
-position = Vector2(0, -43)
-texture = SubResource("Atlas_casaB")
+[node name="CasaS2B" type="StaticBody2D" parent="Escena"]
+	position = Vector2(766.6, 429.45)
+	collision_layer = 2
+	collision_mask = 0
 
-[node name="PuertaN1" type="Area2D" parent="Escena"]
-position = Vector2(119, 306)
-collision_layer = 4
-collision_mask = 0
-monitoring = false
-monitorable = true
-script = ExtResource("24_puerta")
-prompt_text = "Entrar"
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Escena/CasaS2B"]
+	position = Vector2(0, -8)
+	shape = SubResource("RectBase")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Escena/PuertaN1"]
-shape = SubResource("RectPuerta")
+[node name="Sprite2D" type="Sprite2D" parent="Escena/CasaS2B"]
+	position = Vector2(0, -30.225)
+	scale = Vector2(0.65, 0.65)
+	texture = ExtResource("25_casaS2B")
 
-[node name="Sprite2D" type="Sprite2D" parent="Escena/PuertaN1"]
-position = Vector2(0, -31)
-texture = ExtResource("16_door")
+[node name="Puerta" type="Area2D" parent="Escena/CasaS2B"]
+	position = Vector2(0, -6)
+	collision_layer = 4
+	collision_mask = 0
+	monitoring = false
+	monitorable = true
+	script = ExtResource("12_puerta")
+	prompt_text = "Entrar"
 
-[node name="PuertaN2" type="Area2D" parent="Escena"]
-position = Vector2(216, 306)
-collision_layer = 4
-collision_mask = 0
-monitoring = false
-monitorable = true
-script = ExtResource("24_puerta")
-prompt_text = "Entrar"
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Escena/CasaS2B/Puerta"]
+	shape = SubResource("RectPuerta")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Escena/PuertaN2"]
-shape = SubResource("RectPuerta")
+[node name="CajasAlmacen" type="StaticBody2D" parent="Escena"]
+	position = Vector2(237.6, 458.1)
+	collision_layer = 2
+	collision_mask = 0
 
-[node name="Sprite2D" type="Sprite2D" parent="Escena/PuertaN2"]
-position = Vector2(0, -31)
-texture = ExtResource("16_door")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Escena/CajasAlmacen"]
+	position = Vector2(0, -7)
+	shape = SubResource("RectCajas")
 
-[node name="PuertaN3" type="Area2D" parent="Escena"]
-position = Vector2(1079, 306)
-collision_layer = 4
-collision_mask = 0
-monitoring = false
-monitorable = true
-script = ExtResource("24_puerta")
-prompt_text = "Entrar"
+[node name="Sprite2D" type="Sprite2D" parent="Escena/CajasAlmacen"]
+	position = Vector2(0, -17.55)
+	scale = Vector2(0.65, 0.65)
+	texture = ExtResource("30_cajas")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Escena/PuertaN3"]
-shape = SubResource("RectPuerta")
+[node name="BarrilCallejon" type="StaticBody2D" parent="Escena"]
+	position = Vector2(300, 452)
+	collision_layer = 2
+	collision_mask = 0
 
-[node name="Sprite2D" type="Sprite2D" parent="Escena/PuertaN3"]
-position = Vector2(0, -31)
-texture = ExtResource("16_door")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Escena/BarrilCallejon"]
+	position = Vector2(0, -7)
+	shape = SubResource("CircBarril")
 
-[node name="PuertaS1" type="Area2D" parent="Escena"]
-position = Vector2(119, 686)
-collision_layer = 4
-collision_mask = 0
-monitoring = false
-monitorable = true
-script = ExtResource("24_puerta")
-prompt_text = "Entrar"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Escena/PuertaS1"]
-shape = SubResource("RectPuerta")
-
-[node name="Sprite2D" type="Sprite2D" parent="Escena/PuertaS1"]
-position = Vector2(0, -31)
-texture = ExtResource("16_door")
-
-[node name="PuertaAlmacen" type="Area2D" parent="Escena"]
-position = Vector2(216, 686)
-collision_layer = 4
-collision_mask = 0
-monitoring = false
-monitorable = true
-script = ExtResource("24_puerta")
-prompt_text = "Entrar"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Escena/PuertaAlmacen"]
-shape = SubResource("RectPuerta")
-
-[node name="Sprite2D" type="Sprite2D" parent="Escena/PuertaAlmacen"]
-position = Vector2(0, -31)
-texture = ExtResource("16_door")
-
-[node name="PuertaS2" type="Area2D" parent="Escena"]
-position = Vector2(1079, 686)
-collision_layer = 4
-collision_mask = 0
-monitoring = false
-monitorable = true
-script = ExtResource("24_puerta")
-prompt_text = "Entrar"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Escena/PuertaS2"]
-shape = SubResource("RectPuerta")
-
-[node name="Sprite2D" type="Sprite2D" parent="Escena/PuertaS2"]
-position = Vector2(0, -31)
-texture = ExtResource("16_door")
-
-[node name="FarolOeste" type="StaticBody2D" parent="Escena"]
-position = Vector2(600, 300)
-collision_layer = 2
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Escena/FarolOeste"]
-position = Vector2(0, -14)
-shape = SubResource("CircFarol")
-
-[node name="Sprite2D" type="Sprite2D" parent="Escena/FarolOeste"]
-position = Vector2(0, -32)
-texture = ExtResource("19_lamp")
-
-[node name="FarolEste" type="StaticBody2D" parent="Escena"]
-position = Vector2(680, 420)
-collision_layer = 2
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Escena/FarolEste"]
-position = Vector2(0, -14)
-shape = SubResource("CircFarol")
-
-[node name="Sprite2D" type="Sprite2D" parent="Escena/FarolEste"]
-position = Vector2(0, -32)
-texture = ExtResource("19_lamp")
+[node name="Sprite2D" type="Sprite2D" parent="Escena/BarrilCallejon"]
+	position = Vector2(0, -6.8)
+	scale = Vector2(0.65, 0.65)
+	texture = ExtResource("31_barril")
 
 [node name="Fuente" type="StaticBody2D" parent="Escena"]
-position = Vector2(640, 384)
-collision_layer = 2
-collision_mask = 0
+	position = Vector2(685.6, 404)
+	collision_layer = 2
+	collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Escena/Fuente"]
-position = Vector2(0, -24)
-shape = SubResource("CircFuente")
+	position = Vector2(0, -8)
+	shape = SubResource("RectBase")
 
 [node name="Sprite2D" type="Sprite2D" parent="Escena/Fuente"]
-position = Vector2(0, -32)
-texture = ExtResource("18_fountain")
+	position = Vector2(0, -18.55)
+	scale = Vector2(0.65, 0.65)
+	texture = ExtResource("33_fuente")
 
-[node name="JarronOeste" type="StaticBody2D" parent="Escena"]
-position = Vector2(300, 300)
-collision_layer = 2
-collision_mask = 0
+[node name="FarolNO" type="StaticBody2D" parent="Escena"]
+	position = Vector2(345, 158)
+	collision_layer = 2
+	collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Escena/JarronOeste"]
-position = Vector2(0, -14)
-shape = SubResource("CircJarron")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Escena/FarolNO"]
+	position = Vector2(0, -10)
+	shape = SubResource("CircFarol")
 
-[node name="Sprite2D" type="Sprite2D" parent="Escena/JarronOeste"]
-position = Vector2(0, -32)
-texture = ExtResource("20_pot")
+[node name="Sprite2D" type="Sprite2D" parent="Escena/FarolNO"]
+	position = Vector2(0, -20.48)
+	scale = Vector2(0.65, 0.65)
+	texture = ExtResource("26_farola")
 
-[node name="JarronEste" type="StaticBody2D" parent="Escena"]
-position = Vector2(980, 300)
-collision_layer = 2
-collision_mask = 0
+[node name="FarolNE" type="StaticBody2D" parent="Escena"]
+	position = Vector2(535, 158)
+	collision_layer = 2
+	collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Escena/JarronEste"]
-position = Vector2(0, -14)
-shape = SubResource("CircJarron")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Escena/FarolNE"]
+	position = Vector2(0, -10)
+	shape = SubResource("CircFarol")
 
-[node name="Sprite2D" type="Sprite2D" parent="Escena/JarronEste"]
-position = Vector2(0, -32)
-texture = ExtResource("20_pot")
+[node name="Sprite2D" type="Sprite2D" parent="Escena/FarolNE"]
+	position = Vector2(0, -20.48)
+	scale = Vector2(0.65, 0.65)
+	texture = ExtResource("26_farola")
 
-[node name="CajaOeste" type="StaticBody2D" parent="Escena"]
-position = Vector2(336, 462)
-collision_layer = 2
-collision_mask = 0
+[node name="FarolSO" type="StaticBody2D" parent="Escena"]
+	position = Vector2(345, 357)
+	collision_layer = 2
+	collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Escena/CajaOeste"]
-position = Vector2(0, -22)
-shape = SubResource("RectCaja")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Escena/FarolSO"]
+	position = Vector2(0, -10)
+	shape = SubResource("CircFarol")
 
-[node name="Sprite2D" type="Sprite2D" parent="Escena/CajaOeste"]
-position = Vector2(0, -32)
-texture = ExtResource("21_crate")
+[node name="Sprite2D" type="Sprite2D" parent="Escena/FarolSO"]
+	position = Vector2(0, -20.48)
+	scale = Vector2(0.65, 0.65)
+	texture = ExtResource("26_farola")
 
-[node name="CajaEste" type="StaticBody2D" parent="Escena"]
-position = Vector2(944, 462)
-collision_layer = 2
-collision_mask = 0
+[node name="FarolSE" type="StaticBody2D" parent="Escena"]
+	position = Vector2(535, 357)
+	collision_layer = 2
+	collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Escena/CajaEste"]
-position = Vector2(0, -22)
-shape = SubResource("RectCaja")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Escena/FarolSE"]
+	position = Vector2(0, -10)
+	shape = SubResource("CircFarol")
 
-[node name="Sprite2D" type="Sprite2D" parent="Escena/CajaEste"]
-position = Vector2(0, -32)
-texture = ExtResource("21_crate")
-
-[node name="Pozo" type="StaticBody2D" parent="Escena"]
-position = Vector2(430, 500)
-collision_layer = 2
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Escena/Pozo"]
-position = Vector2(0, -30)
-shape = SubResource("CircPozo")
-
-[node name="Sprite2D" type="Sprite2D" parent="Escena/Pozo"]
-position = Vector2(0, -32)
-texture = ExtResource("23_well")
-
-[node name="ArbolNO" type="StaticBody2D" parent="Escena"]
-position = Vector2(240, 200)
-collision_layer = 2
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Escena/ArbolNO"]
-position = Vector2(0, -20)
-shape = SubResource("CircArbol")
-
-[node name="Sprite2D" type="Sprite2D" parent="Escena/ArbolNO"]
-position = Vector2(0, -44)
-texture = ExtResource("17_tree")
-
-[node name="ArbolNE" type="StaticBody2D" parent="Escena"]
-position = Vector2(760, 200)
-collision_layer = 2
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Escena/ArbolNE"]
-position = Vector2(0, -20)
-shape = SubResource("CircArbol")
-
-[node name="Sprite2D" type="Sprite2D" parent="Escena/ArbolNE"]
-position = Vector2(0, -44)
-texture = ExtResource("17_tree")
-
-[node name="ArbolSO" type="StaticBody2D" parent="Escena"]
-position = Vector2(240, 560)
-collision_layer = 2
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Escena/ArbolSO"]
-position = Vector2(0, -20)
-shape = SubResource("CircArbol")
-
-[node name="Sprite2D" type="Sprite2D" parent="Escena/ArbolSO"]
-position = Vector2(0, -44)
-texture = ExtResource("17_tree")
-
-[node name="ArbolSE" type="StaticBody2D" parent="Escena"]
-position = Vector2(760, 560)
-collision_layer = 2
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Escena/ArbolSE"]
-position = Vector2(0, -20)
-shape = SubResource("CircArbol")
-
-[node name="Sprite2D" type="Sprite2D" parent="Escena/ArbolSE"]
-position = Vector2(0, -44)
-texture = ExtResource("17_tree")
+[node name="Sprite2D" type="Sprite2D" parent="Escena/FarolSE"]
+	position = Vector2(0, -20.48)
+	scale = Vector2(0.65, 0.65)
+	texture = ExtResource("26_farola")
 
 [node name="BancoNorte" type="Area2D" parent="Escena"]
-position = Vector2(640, 284)
-rotation = 3.14159
-script = ExtResource("25_banca")
-facing = "down"
+	position = Vector2(415, 158)
+	script = ExtResource("13_banca")
+	facing = "down"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Escena/BancoNorte"]
-shape = SubResource("CircBanca")
+	shape = SubResource("CircBanca")
 
 [node name="Sprite2D" type="Sprite2D" parent="Escena/BancoNorte"]
-position = Vector2(0, -17)
-texture = ExtResource("22_bench")
+	position = Vector2(0, -9.42)
+	scale = Vector2(0.65, 0.65)
+	texture = ExtResource("27_banca")
+
+[node name="BancoNorte2" type="Area2D" parent="Escena"]
+	position = Vector2(485, 158)
+	script = ExtResource("13_banca")
+	facing = "down"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Escena/BancoNorte2"]
+	shape = SubResource("CircBanca")
+
+[node name="Sprite2D" type="Sprite2D" parent="Escena/BancoNorte2"]
+	position = Vector2(0, -9.42)
+	scale = Vector2(0.65, 0.65)
+	texture = ExtResource("27_banca")
 
 [node name="BancoSur" type="Area2D" parent="Escena"]
-position = Vector2(640, 424)
-script = ExtResource("25_banca")
-facing = "up"
+	position = Vector2(415, 357)
+	script = ExtResource("13_banca")
+	facing = "up"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Escena/BancoSur"]
-shape = SubResource("CircBanca")
+	shape = SubResource("CircBanca")
 
 [node name="Sprite2D" type="Sprite2D" parent="Escena/BancoSur"]
-position = Vector2(0, -17)
-texture = ExtResource("22_bench")
+	position = Vector2(0, -9.42)
+	scale = Vector2(0.65, 0.65)
+	texture = ExtResource("27_banca")
 
-[node name="BancoOeste" type="Area2D" parent="Escena"]
-position = Vector2(544, 352)
-rotation = 1.5708
-script = ExtResource("25_banca")
-facing = "right"
+[node name="BancoSur2" type="Area2D" parent="Escena"]
+	position = Vector2(485, 357)
+	script = ExtResource("13_banca")
+	facing = "up"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Escena/BancoOeste"]
-shape = SubResource("CircBanca")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Escena/BancoSur2"]
+	shape = SubResource("CircBanca")
 
-[node name="Sprite2D" type="Sprite2D" parent="Escena/BancoOeste"]
-position = Vector2(0, -17)
-texture = ExtResource("22_bench")
+[node name="Sprite2D" type="Sprite2D" parent="Escena/BancoSur2"]
+	position = Vector2(0, -9.42)
+	scale = Vector2(0.65, 0.65)
+	texture = ExtResource("27_banca")
 
-[node name="BancoEste" type="Area2D" parent="Escena"]
-position = Vector2(736, 352)
-rotation = -1.5708
-script = ExtResource("25_banca")
-facing = "left"
+[node name="MacetaNO" type="StaticBody2D" parent="Escena"]
+	position = Vector2(400, 180)
+	collision_layer = 2
+	collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Escena/BancoEste"]
-shape = SubResource("CircBanca")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Escena/MacetaNO"]
+	position = Vector2(0, -6)
+	shape = SubResource("CircMaceta")
 
-[node name="Sprite2D" type="Sprite2D" parent="Escena/BancoEste"]
-position = Vector2(0, -17)
-texture = ExtResource("22_bench")
+[node name="Sprite2D" type="Sprite2D" parent="Escena/MacetaNO"]
+	position = Vector2(0, -5.85)
+	scale = Vector2(0.65, 0.65)
+	texture = ExtResource("28_macetaG")
 
-[node name="Player" parent="Escena" instance=ExtResource("2_player")]
-position = Vector2(640, 640)
+[node name="MacetaNE" type="StaticBody2D" parent="Escena"]
+	position = Vector2(500, 180)
+	collision_layer = 2
+	collision_mask = 0
 
-[node name="Hidalgo" parent="Escena" instance=ExtResource("3_npc")]
-position = Vector2(584, 400)
-dialogue = ExtResource("4_dlg")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Escena/MacetaNE"]
+	position = Vector2(0, -6)
+	shape = SubResource("CircMaceta")
 
-[node name="Antagonista" type="Area2D" parent="Escena"]
-position = Vector2(696, 400)
-collision_layer = 4
-collision_mask = 0
-monitoring = false
-monitorable = true
-script = ExtResource("6_target")
-prompt_text = "Entregar"
-sprite_texture = SubResource("AtlasTexture_antag")
+[node name="Sprite2D" type="Sprite2D" parent="Escena/MacetaNE"]
+	position = Vector2(0, -5.85)
+	scale = Vector2(0.65, 0.65)
+	texture = ExtResource("28_macetaG")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Escena/Antagonista"]
-shape = SubResource("CircleShape2D_target")
+[node name="MacetaSO" type="StaticBody2D" parent="Escena"]
+	position = Vector2(400, 340)
+	collision_layer = 2
+	collision_mask = 0
 
-[node name="Sprite2D" type="Sprite2D" parent="Escena/Antagonista"]
-position = Vector2(0, -34)
-scale = Vector2(2, 2)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Escena/MacetaSO"]
+	position = Vector2(0, -6)
+	shape = SubResource("CircMaceta")
 
-[node name="Prompt" type="Label" parent="Escena/Antagonista"]
-offset_left = -48.0
-offset_top = -52.0
-offset_right = 48.0
-offset_bottom = -28.0
-horizontal_alignment = 1
-text = "Entregar"
-visible = false
+[node name="Sprite2D" type="Sprite2D" parent="Escena/MacetaSO"]
+	position = Vector2(0, -8.78)
+	scale = Vector2(0.65, 0.65)
+	texture = ExtResource("29_macetaC")
+
+[node name="MacetaSE" type="StaticBody2D" parent="Escena"]
+	position = Vector2(500, 340)
+	collision_layer = 2
+	collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Escena/MacetaSE"]
+	position = Vector2(0, -6)
+	shape = SubResource("CircMaceta")
+
+[node name="Sprite2D" type="Sprite2D" parent="Escena/MacetaSE"]
+	position = Vector2(0, -8.78)
+	scale = Vector2(0.65, 0.65)
+	texture = ExtResource("29_macetaC")
+
+[node name="CactusNO" type="StaticBody2D" parent="Escena"]
+	position = Vector2(108.6, 42)
+	collision_layer = 2
+	collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Escena/CactusNO"]
+	position = Vector2(0, -14)
+	shape = SubResource("CircVegetal")
+
+[node name="Sprite2D" type="Sprite2D" parent="Escena/CactusNO"]
+	position = Vector2(0, -19.5)
+	scale = Vector2(0.65, 0.65)
+	texture = ExtResource("34_cactus")
+
+[node name="ArbolNO" type="StaticBody2D" parent="Escena"]
+	position = Vector2(48, 70)
+	collision_layer = 2
+	collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Escena/ArbolNO"]
+	position = Vector2(0, -14)
+	shape = SubResource("CircVegetal")
+
+[node name="Sprite2D" type="Sprite2D" parent="Escena/ArbolNO"]
+	position = Vector2(0, -41.6)
+	scale = Vector2(0.65, 0.65)
+	texture = ExtResource("36_arbol")
+
+[node name="ArbolNE" type="StaticBody2D" parent="Escena"]
+	position = Vector2(872, 70)
+	collision_layer = 2
+	collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Escena/ArbolNE"]
+	position = Vector2(0, -14)
+	shape = SubResource("CircVegetal")
+
+[node name="Sprite2D" type="Sprite2D" parent="Escena/ArbolNE"]
+	position = Vector2(0, -41.6)
+	scale = Vector2(0.65, 0.65)
+	texture = ExtResource("36_arbol")
+
+[node name="ArbolSO" type="StaticBody2D" parent="Escena"]
+	position = Vector2(48, 462)
+	collision_layer = 2
+	collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Escena/ArbolSO"]
+	position = Vector2(0, -14)
+	shape = SubResource("CircVegetal")
+
+[node name="Sprite2D" type="Sprite2D" parent="Escena/ArbolSO"]
+	position = Vector2(0, -41.6)
+	scale = Vector2(0.65, 0.65)
+	texture = ExtResource("36_arbol")
+
+[node name="ArbolSE" type="StaticBody2D" parent="Escena"]
+	position = Vector2(872, 462)
+	collision_layer = 2
+	collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Escena/ArbolSE"]
+	position = Vector2(0, -14)
+	shape = SubResource("CircVegetal")
+
+[node name="Sprite2D" type="Sprite2D" parent="Escena/ArbolSE"]
+	position = Vector2(0, -41.6)
+	scale = Vector2(0.65, 0.65)
+	texture = ExtResource("36_arbol")
+
+[node name="ArbustoN1" type="Sprite2D" parent="Escena"]
+	position = Vector2(240, 52)
+	scale = Vector2(0.65, 0.65)
+	texture = ExtResource("37_arbusto")
+
+[node name="ArbustoN2" type="Sprite2D" parent="Escena"]
+	position = Vector2(455, 52)
+	scale = Vector2(0.65, 0.65)
+	texture = ExtResource("37_arbusto")
+
+[node name="ArbustoS1" type="Sprite2D" parent="Escena"]
+	position = Vector2(330, 468)
+	scale = Vector2(0.65, 0.65)
+	texture = ExtResource("37_arbusto")
+
+[node name="ArbustoS2" type="Sprite2D" parent="Escena"]
+	position = Vector2(470, 468)
+	scale = Vector2(0.65, 0.65)
+	texture = ExtResource("37_arbusto")
 
 [node name="PickupBolsa" parent="Escena" instance=ExtResource("7_pickup")]
-position = Vector2(300, 560)
-item = ExtResource("8_bolsa")
-sprite_texture = ExtResource("14_bolsa")
+	position = Vector2(285, 462)
+	item = ExtResource("8_bolsa")
+	sprite_texture = ExtResource("32_costal")
+	sprite_scale = Vector2(0.65, 0.65)
+
+[node name="PickupCubeta" parent="Escena" instance=ExtResource("7_pickup")]
+	position = Vector2(620, 430)
+	item = ExtResource("14_cubeta_item")
+	sprite_texture = ExtResource("35_cubeta")
+	sprite_scale = Vector2(0.65, 0.65)
+
+[node name="Campana" type="Area2D" parent="Escena"]
+	position = Vector2(740, 102)
+	collision_layer = 4
+	collision_mask = 0
+	monitoring = false
+	monitorable = true
+	script = ExtResource("6_target")
+	prompt_text = "Tocar campana"
+	sprite_texture = SubResource("AtlasCampana")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Escena/Campana"]
+	shape = SubResource("CircObjetivo")
+
+[node name="Sprite2D" type="Sprite2D" parent="Escena/Campana"]
+	position = Vector2(0, -34)
+	scale = Vector2(0.65, 0.65)
+
+[node name="Prompt" type="Label" parent="Escena/Campana"]
+	offset_left = -64.0
+	offset_top = -60.0
+	offset_right = 64.0
+	offset_bottom = -36.0
+	horizontal_alignment = 1
+	text = "Tocar campana"
+	visible = false
+
+[node name="Ciudadanos" type="Node2D" parent="Escena"]
+	y_sort_enabled = true
+
+[node name="VecinoAsustado" parent="Escena/Ciudadanos" instance=ExtResource("3_npc")]
+	position = Vector2(556, 464)
+	dialogue = ExtResource("47_v_pre")
+	dialogue_post = ExtResource("48_v_post")
+	sprite_texture = ExtResource("45_vecino")
+	label_text = "Vecino Asustado"
+
+[node name="Testigo" parent="Escena/Ciudadanos" instance=ExtResource("3_npc")]
+	position = Vector2(644, 464)
+	dialogue = ExtResource("49_t_pre")
+	dialogue_post = ExtResource("50_t_post")
+	sprite_texture = ExtResource("46_testigo")
+	label_text = "Testigo"
+
+[node name="DonaClara" parent="Escena/Ciudadanos" instance=ExtResource("3_npc")]
+	position = Vector2(110, 190)
+	dialogue = ExtResource("51_c_pre")
+	dialogue_post = ExtResource("52_c_post")
+	sprite_texture = ExtResource("41_clara")
+	label_text = "Doña Clara"
+
+[node name="MujerMorada" parent="Escena/Ciudadanos" instance=ExtResource("3_npc")]
+	position = Vector2(185, 375)
+	dialogue = ExtResource("53_m_pre")
+	dialogue_post = ExtResource("54_m_post")
+	sprite_texture = ExtResource("42_mujer")
+	label_text = "Mujer Morada"
+
+[node name="Mateo" parent="Escena/Ciudadanos" instance=ExtResource("3_npc")]
+	position = Vector2(685, 350)
+	dialogue = ExtResource("55_ma_pre")
+	dialogue_post = ExtResource("56_ma_post")
+	sprite_texture = ExtResource("44_mateo")
+	label_text = "Mateo"
+
+[node name="Sacristan" parent="Escena/Ciudadanos" instance=ExtResource("3_npc")]
+	position = Vector2(766, 165)
+	dialogue = ExtResource("57_s_pre")
+	dialogue_post = ExtResource("58_s_post")
+	sprite_texture = ExtResource("43_sacristan")
+	label_text = "Sacristán"
+
+[node name="Duelo" type="Node2D" parent="Escena"]
+	y_sort_enabled = true
+
+[node name="DuelistA" type="Area2D" parent="Escena/Duelo"]
+	position = Vector2(410, 256)
+	collision_layer = 4
+	collision_mask = 0
+	monitoring = false
+	monitorable = true
+	script = ExtResource("6_target")
+	prompt_text = "Hablar"
+	sprite_texture = ExtResource("38_morales")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Escena/Duelo/DuelistA"]
+	position = Vector2(-16, -24)
+	shape = SubResource("CircObjetivo")
+
+[node name="Sprite2D" type="Sprite2D" parent="Escena/Duelo/DuelistA"]
+	position = Vector2(0, -32)
+
+[node name="Prompt" type="Label" parent="Escena/Duelo/DuelistA"]
+	offset_left = -48.0
+	offset_top = -80.0
+	offset_right = 48.0
+	offset_bottom = -56.0
+	horizontal_alignment = 1
+	text = "Hablar"
+	visible = false
+
+[node name="Nombre" type="Label" parent="Escena/Duelo/DuelistA"]
+	offset_left = -150.0
+	offset_top = -110.0
+	offset_right = -20.0
+	offset_bottom = -92.0
+	horizontal_alignment = 2
+	theme_override_font_sizes/font_size = 10
+	theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+	theme_override_constants/outline_size = 4
+	text = "Capitán Morales"
+
+[node name="Hidalgo" parent="Escena/Duelo" instance=ExtResource("3_npc")]
+	position = Vector2(458, 256)
+	dialogue = ExtResource("4_dlg_hidalgo")
+	sprite_texture = ExtResource("39_hidalgo")
+	label_text = "Hidalgo"
+
+[node name="DuelistB" type="Area2D" parent="Escena/Duelo"]
+	position = Vector2(506, 256)
+	collision_layer = 4
+	collision_mask = 0
+	monitoring = false
+	monitorable = true
+	script = ExtResource("6_target")
+	prompt_text = "Hablar"
+	sprite_texture = ExtResource("40_vargas")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Escena/Duelo/DuelistB"]
+	position = Vector2(16, -24)
+	shape = SubResource("CircObjetivo")
+
+[node name="Sprite2D" type="Sprite2D" parent="Escena/Duelo/DuelistB"]
+	position = Vector2(0, -32)
+
+[node name="Prompt" type="Label" parent="Escena/Duelo/DuelistB"]
+	offset_left = -48.0
+	offset_top = -80.0
+	offset_right = 48.0
+	offset_bottom = -56.0
+	horizontal_alignment = 1
+	text = "Hablar"
+	visible = false
+
+[node name="Nombre" type="Label" parent="Escena/Duelo/DuelistB"]
+	offset_left = 20.0
+	offset_top = -110.0
+	offset_right = 150.0
+	offset_bottom = -92.0
+	horizontal_alignment = 0
+	theme_override_font_sizes/font_size = 10
+	theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+	theme_override_constants/outline_size = 4
+	text = "Teniente Vargas"
+
+[node name="Player" parent="Escena" instance=ExtResource("2_player")]
+	position = Vector2(599, 466)
+
+[node name="DuelHazardZone" type="Area2D" parent="."]
+	position = Vector2(458, 256)
+	collision_layer = 0
+	collision_mask = 1
+	monitoring = true
+	monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DuelHazardZone"]
+	shape = SubResource("RectPeligro")
+
+[node name="Destello" type="ColorRect" parent="."]
+	offset_left = 447.0
+	offset_top = 215.0
+	offset_right = 469.0
+	offset_bottom = 237.0
+	rotation = 0.785398
+	pivot_offset = Vector2(11, 11)
+	color = Color(1, 0.92, 0.25, 0.85)
+	z_index = 50
+	visible = false
 
 [node name="HUD" parent="." instance=ExtResource("5_hud")]
 

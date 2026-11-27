@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Dialogue" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/npc/dialogue_line.gd" id="1_line"]
+[ext_resource type="Script" path="res://scripts/npc/dialogue_choice.gd" id="2_choice"]
+[ext_resource type="Script" path="res://scripts/npc/dialogue.gd" id="3_dlg"]
+[ext_resource type="Texture2D" path="res://assets/N1salvando_la_historia_plaza/png/personajes/dona_clara.png" id="4_tex"]
+
+[sub_resource type="Resource" id="Resource_l0"]
+script = ExtResource("1_line")
+text = "¡Bendito sea! El orgullo cedió al entendimiento y nadie salió herido."
+
+[sub_resource type="Resource" id="Resource_l1"]
+script = ExtResource("1_line")
+text = "Enseñaste a estos muchachos que se dialoga antes de esgrimir."
+
+[resource]
+script = ExtResource("3_dlg")
+npc_name = "Doña Clara"
+portrait = ExtResource("4_tex")
+lines = Array[ExtResource("1_line")]([SubResource("Resource_l0"), SubResource("Resource_l1")])

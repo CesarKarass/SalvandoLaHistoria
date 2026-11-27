@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="Dialogue" load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/npc/dialogue_line.gd" id="1_line"]
+[ext_resource type="Script" path="res://scripts/npc/dialogue_choice.gd" id="2_choice"]
+[ext_resource type="Script" path="res://scripts/npc/dialogue.gd" id="3_dlg"]
+[ext_resource type="Texture2D" path="res://assets/N1salvando_la_historia_plaza/png/personajes/capitan_morales.png" id="4_tex"]
+
+[sub_resource type="Resource" id="Resource_c0_0"]
+script = ExtResource("2_choice")
+text = "¡Mire en medio, Capitán! Está poniendo en peligro la vida de Miguel Hidalgo por un simple pleito."
+next_line = 1
+set_flag = "duel_a_calmed"
+
+[sub_resource type="Resource" id="Resource_c0_1"]
+script = ExtResource("2_choice")
+text = "Pues demuestre quién manda aquí y termine rápido."
+next_line = 2
+
+[sub_resource type="Resource" id="Resource_l0"]
+script = ExtResource("1_line")
+text = "¿Qué hace usted aquí, civil? Retírate antes de que mi hoja lo alcance."
+choices = Array[ExtResource("2_choice")]([SubResource("Resource_c0_0"), SubResource("Resource_c0_1")])
+
+[sub_resource type="Resource" id="Resource_l1"]
+script = ExtResource("1_line")
+text = "Miguel Hidalgo... en medio de nuestras espadas. Bajo la guardia, entonces. ¡Basta!"
+next_line = -2
+
+[sub_resource type="Resource" id="Resource_l2"]
+script = ExtResource("1_line")
+text = "Ja, así me gusta. Nadie me dice cómo debo limpiar mi honor."
+next_line = -2
+
+[resource]
+script = ExtResource("3_dlg")
+npc_name = "Capitán Morales"
+portrait = ExtResource("4_tex")
+lines = Array[ExtResource("1_line")]([SubResource("Resource_l0"), SubResource("Resource_l1"), SubResource("Resource_l2")])

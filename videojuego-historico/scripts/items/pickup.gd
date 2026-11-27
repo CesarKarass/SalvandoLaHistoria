@@ -7,6 +7,8 @@ extends Area2D
 @export var qty: int = 1
 ## Textura visible en el mapa (se puede asignar desde la escena/editor).
 @export var sprite_texture: Texture2D
+## Escala del sprite en el mapa (para encajar props con el resto de la escena).
+@export var sprite_scale: Vector2 = Vector2.ONE
 
 @onready var _prompt: Label = $Prompt
 @onready var _sprite: Sprite2D = $Sprite2D
@@ -37,3 +39,5 @@ func _build_placeholder_sprite() -> void:
 		_sprite.texture = PlaceholderArt.circle(12, Color(1.0, 0.85, 0.2))
 	if _sprite.texture != null and _sprite.texture.get_height() < 32:
 		_sprite.scale = Vector2(1.6, 1.6)
+	if sprite_scale != Vector2.ONE:
+		_sprite.scale = sprite_scale

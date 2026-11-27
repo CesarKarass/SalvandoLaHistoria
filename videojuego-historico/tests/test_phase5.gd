@@ -39,23 +39,29 @@ func _run() -> void:
 	results.append("pickup_recogido=" + str(Inventory.has_item(&"mapa")))
 	results.append("pickup_liberado=" + str(not is_instance_valid(pickup)))
 
-	# --- 4) Integración con Evento 1: sin ítem no gana; con ítem gana ---
+	# --- 4) Integración con Evento 1: sin objeto no hay ruta B; con bolsa sí ---
 	Inventory.clear()
 	var e1: Event1 = load("res://scenes/events/event1/event1.tscn").instantiate() as Event1
 	add_child(e1)
 	await get_tree().process_frame
-	var target: InteractTarget = e1.find_child("Antagonista", true, false) as InteractTarget
+	var target: InteractTarget = e1.find_child("DuelistB", true, false) as InteractTarget
 	if target != null:
 		target.interact()
-	results.append("sin_item_bandera=" + str(GameManager.get_flag("is_hidalgo_saved")))
-	results.append("sin_item_activo=" + str(e1.is_active))
+	results.append("sin_item_duelo_activo=" + str(e1.duel_active))
+	results.append("sin_item_dialogo=" + str(DialogueManager.state != DialogueManager.State.IDLE))
+	DialogueManager.close_now()
+	await get_tree().process_frame
 
 	Inventory.add_item(_make_item(&"bolsa_monedas", "Bolsa de monedas"))
 	Inventory.select(0)
 	if target != null:
 		target.interact()
-	results.append("con_item_bandera=" + str(GameManager.get_flag("is_hidalgo_saved")))
-	results.append("con_item_activo=" + str(e1.is_active))
+	results.append("con_item_duelo_parado=" + str(not e1.duel_active))
+	# Cierra la sorpresa y la resolución: la última dispara win().
+	DialogueManager.close_now()
+	DialogueManager.close_now()
+	await get_tree().process_frame
+	results.append("bandera_hidalgo=" + str(GameManager.get_flag("is_hidalgo_saved")))
 
 	for line: String in results:
 		print("TEST: ", line)

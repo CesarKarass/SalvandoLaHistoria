@@ -36,21 +36,18 @@ func _run() -> void:
 	results.append("gano=" + str(probe2.won))
 	results.append("temporizador_detenido=" + str(probe2.time_remaining == t_before))
 
-	# --- 3) Evento 1: con el ítem correcto seleccionado, ganar activa la bandera ---
-	var test_item := Item.new()
-	test_item.id = &"bolsa_monedas"
-	test_item.display_name = "Bolsa de monedas"
+	# --- 3) Evento 1: interrumpir el duelo desactiva la zona peligrosa ---
 	Inventory.clear()
-	Inventory.add_item(test_item)
-	Inventory.select(0)
 	var e1: Event1 = load("res://scenes/events/event1/event1.tscn").instantiate()
 	add_child(e1)
 	await get_tree().process_frame
-	var target: InteractTarget = e1.find_child("Antagonista", true, false) as InteractTarget
-	if target != null:
-		target.interact()
-	results.append("flag_hidalgo=" + str(GameManager.get_flag("is_hidalgo_saved")))
-	results.append("evento1_activo=" + str(e1.is_active))
+	var hazard: Area2D = e1.find_child("DuelHazardZone", true, false) as Area2D
+	results.append("duelo_activo=" + str(e1.duel_active))
+	e1.interrupt_duel()
+	await get_tree().process_frame
+	results.append("duelo_interrumpido=" + str(not e1.duel_active))
+	results.append("hazard_desactivada=" + str(hazard != null and not hazard.monitoring))
+	results.append("evento1_sigue_activo=" + str(e1.is_active))
 
 	for line: String in results:
 		print("TEST: ", line)

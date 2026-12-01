@@ -6,3 +6,7 @@
 # Ojo: project.godot tiene una entrada local [editor_plugins] que lo activa;
 # esa línea NO se commitea para no romper el editor del resto del equipo.
 videojuego-historico/addons/godot_ai/
+
+# Reglas personales para la IA (DeepSeek Harness / Claude Code); no se versionan.
+AGENTS.local.md
+CLAUDE.local.md

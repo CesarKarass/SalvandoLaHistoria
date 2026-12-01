@@ -119,22 +119,18 @@ La escala vieja (personajes de ~61 px, tiles de 64×64) ya se retiró del proyec
 
 ## 3. Configuración de Godot
 
-Lo que ya está bien en `project.godot`:
+Revisado el 1-dic-2026: `project.godot` ya cumple todo lo de esta sección.
 
 - `default_texture_filter = Nearest`
-- `snap_2d_transforms_to_pixel` activado
-- Viewport de 960×540
-- `stretch/mode = canvas_items`
+- `snap_2d_transforms_to_pixel` y `snap_2d_vertices_to_pixel` activados
+- Viewport de 960×540 y **sin `window_width_override`**: la ventana abre a 960×540 y se puede maximizar
+- `stretch/mode = canvas_items`, `stretch/aspect = expand`
+- `stretch/scale_mode = integer`: la ventana sólo se agranda ×1, ×2, ×4…
+- Zoom de la cámara del mundo en **2.0** (`CAM_ZOOM` del Nivel 1 y `camera_zoom` de `codigo/niveles/nivel_base.gd`)
 
-Lo que falta o hay que cambiar:
+Por qué importa la escala entera: 1280×720 no es múltiplo de 960×540 (es ×1.33), así que unos pixeles medían 2 de pantalla y otros 1 y el arte «temblaba» al caminar. Con zoom 2 se ven 480×270 pixeles del arte; `integer` garantiza que cada pixel del arte mida lo mismo en pantalla.
 
-| Ajuste | Hoy | Debe ser | Por qué |
-|---|---|---|---|
-| Zoom de la cámara del mundo (`CAM_ZOOM` del Nivel 1, `camera_zoom` de `codigo/niveles/nivel_base.gd`) | ✔ Ya es **2.0** (antes 1.85) | **2.0** | Con 1.85 unos pixeles medían 2 de pantalla y otros 1: el arte «temblaba» al caminar |
-| `display/window/stretch/scale_mode` | (fraccional) | `integer` | 1280×720 no es múltiplo entero de 960×540 (es ×1.33): se deforman los pixeles |
-| `display/window/size/window_width_override` / `height` | 1280×720 | 1920×1080, o sin override y ventana maximizada | Escala ×2 exacta en monitores Full HD |
-| `rendering/2d/snap/snap_2d_vertices_to_pixel` | — | activado | Complementa el snap de transformaciones |
-| `display/window/stretch/aspect` | `expand` | se queda en `expand` | En celulares de 19.5:9 llena la pantalla. La cámara ya tiene límites |
+Si alguien cambia algo de esto, se anota aquí y se avisa al equipo.
 
 **Monitores de 1366×768** (laptops escolares): con la escala `integer` el juego sale a ×1 (960×540) con un borde. Es preferible a deformar los pixeles. Si molesta, se puede ofrecer en Opciones «pantalla completa estirada» como elección del jugador.
 
@@ -178,11 +174,11 @@ videojuego-historico/
 
 ### 5.1 Estilo (ya se cumple: mantenerlo)
 
-Revisión del 1-dic-2026:
+Revisión del 1-dic-2026, después del renombrado:
 
-- 60 scripts y 6,075 líneas.
-- 368/368 funciones con tipo de retorno y 750/750 variables tipadas.
-- Todo con tabs y 28 `class_name`.
+- 53 scripts y 6,004 líneas (sin contar `addons/`).
+- 354/354 funciones con tipo de retorno; 250 variables, 238 con tipo explícito y 12 con `:=`.
+- Todo con tabs y 26 `class_name`.
 - Sólo 3 `get_parent()` y ninguna ruta a `/root/`.
 
 | Elemento | Convención | Ejemplo |
@@ -254,11 +250,10 @@ El GDD describe la técnica con nombres de Unity. El proyecto ya usa los de Godo
 - **Commits** en español, que digan qué cambió: `feat(nivel1): …`, `fix(maletin): …`, `arte(npc): …`. Ya escriben buenos mensajes; sólo agregar el prefijo.
 - **Pull Request de `desarollo` a `main`** con qué cambia y cómo se probó, revisado por otro integrante.
 - **Escenas `.tscn`:** una persona por escena; se avisa en el grupo.
-- **No versionar:**
-  - `.godot/` (ya está).
-  - `/android/` (ya está).
-  - `builds/`, `*.apk`, `*.apk.idsig` (hoy `VideojuegoHistorico.apk.idsig` está en el repo).
-  - `__pycache__/` y `*.pyc` (hoy hay un `.pyc` versionado).
+- **No versionar** (todo esto ya está fuera del repo y cubierto por `.gitignore`):
+  - `.godot/` y `/android/`.
+  - `builds/`, `*.apk`, `*.aab`, `*.idsig`.
+  - `__pycache__/` y `*.pyc`.
   - `*.pkl` salvo que el juego lo use.
 - **Git LFS** para `*.png`, `*.pxo`, `*.wav`, `*.ogg` y `*.mp3`, si el repo empieza a crecer. Hoy no lo usan; activarlo después requiere que todos instalen LFS, así que se decide en equipo.
 - El plugin de IA (`addons/godot_ai/`) se queda local, como ya está documentado en `.gitignore`.
@@ -329,13 +324,12 @@ El GDD describe la técnica con nombres de Unity. El proyecto ya usa los de Godo
 
 ### En el proyecto (por prioridad)
 
-1. `scale_mode = integer` en `project.godot`. (La cámara ya usa zoom 2.)
-2. Quitar los `scale` que quedan en el mapa general (terreno a 0.78×1.15, casas y props a 0.8–0.9) y redibujar lo que haga falta. (El Nivel 1 ya no tiene.)
-3. Bajar al estudiante a la altura de la tabla (hoy es más alto que los adultos).
-4. Íconos del maletín de la época y con tamaño por celda.
-5. Construcciones del Nivel 1 dibujadas (hoy son bloques de tiles) y edificios más grandes para la proporción del plano.
+1. Quitar los `scale` que quedan en el mapa general (terreno a 0.78×1.15, macetas a 0.78×1.15 y 0.64×1.3, arbustos y helechos a 0.9, cactus a 0.8) y redibujar lo que haga falta. (El Nivel 1 ya no tiene.)
+2. Bajar al estudiante a la altura de la tabla (hoy es más alto que los adultos).
+3. Íconos del maletín de la época y con tamaño por celda.
+4. Construcciones del Nivel 1 dibujadas (hoy son bloques de tiles) y edificios más grandes para la proporción del plano.
 
-Ya hechos (diciembre de 2026): zoom entero 2; sin `scale` en el Nivel 1; escala vieja de 61 px y tileset de 64 retirados; archivos, carpetas y nodos renombrados en español; `.apk.idsig`, `.pyc`, respaldos y demos fuera del repo y `.gitignore` ampliado.
+Ya hechos (diciembre de 2026): zoom entero 2; `scale_mode = integer` y snap de vértices, con la ventana a 960×540 sin override; sin `scale` en el Nivel 1; escala vieja de 61 px y tileset de 64 retirados; archivos, carpetas y nodos renombrados en español; `.apk.idsig`, `.pyc`, respaldos y demos fuera del repo y `.gitignore` ampliado.
 
 ---
 

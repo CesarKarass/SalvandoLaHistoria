@@ -15,8 +15,8 @@ extends EventBase
 const DUEL_INTERVAL := 1.4          ## segundos entre estocadas
 const DUEL_LUNGE_PX := 14.0         ## avance de cada espadachín hacia el centro
 const KNOCKBACK_PX := 30.0          ## retroceso al tocar la zona peligrosa
-const MAP_LIMITS := Rect2(0, 0, 917, 512)  ## tamaño del fondo ensamblado
-const CAM_ZOOM := Vector2(1.4, 1.4)
+const MAP_LIMITS := Rect2(0, 0, 960, 544)  ## tamaño del fondo ensamblado (camera 960x544)
+const CAM_ZOOM := Vector2(1.85, 1.85)  ## zoom móvil: personajes grandes y cercanos
 const RUTA_B_ITEM_IDS: Array[String] = ["bolsa_monedas", "cubeta_agua"]
 
 @export var persuasion_a: Dialogue   ## diálogo con opciones (Capitán Morales)
@@ -41,7 +41,7 @@ var _with_surprise: bool = false
 var _duelist_a: InteractTarget = null
 var _duelist_b: InteractTarget = null
 var _hazard: Area2D = null
-var _destello: ColorRect = null
+var _destello: Sprite2D = null
 var _campana: InteractTarget = null
 var _base_a_x: float = 0.0
 var _base_b_x: float = 0.0
@@ -49,11 +49,11 @@ var _base_b_x: float = 0.0
 func _ready() -> void:
 	super._ready()
 	_configurar_camara()
-	_duelist_a = get_node_or_null("Escena/Duelo/DuelistA") as InteractTarget
-	_duelist_b = get_node_or_null("Escena/Duelo/DuelistB") as InteractTarget
+	_duelist_a = get_node_or_null("BuildingsLayer/Duelo/DuelistA") as InteractTarget
+	_duelist_b = get_node_or_null("BuildingsLayer/Duelo/DuelistB") as InteractTarget
 	_hazard = get_node_or_null("DuelHazardZone") as Area2D
-	_destello = get_node_or_null("Destello") as ColorRect
-	_campana = get_node_or_null("Escena/Campana") as InteractTarget
+	_destello = get_node_or_null("Destello") as Sprite2D
+	_campana = get_node_or_null("BuildingsLayer/Campana") as InteractTarget
 	if _duelist_a != null:
 		_base_a_x = _duelist_a.position.x
 		_duelist_a.activated.connect(_on_duelist_a_activated)
@@ -117,10 +117,10 @@ func _flash_swords() -> void:
 		return
 	if _flash_tw != null and _flash_tw.is_running():
 		_flash_tw.kill()
-	_destello.color = Color(1.0, 0.92, 0.25, 0.85)
+	_destello.modulate = Color(1.0, 0.92, 0.25, 0.85)
 	_destello.visible = true
 	_flash_tw = create_tween()
-	_flash_tw.tween_property(_destello, "color:a", 0.0, 0.2)
+	_flash_tw.tween_property(_destello, "modulate:a", 0.0, 0.2)
 	_flash_tw.tween_callback(_destello.hide)
 
 ## Zona peligrosa: retroceso + aviso mientras el duelo sigue activo.
@@ -155,13 +155,19 @@ func _on_duelist_a_activated() -> void:
 func _on_duelist_b_activated() -> void:
 	_hablar_con_duelista(false)
 
-## Interactuar con un duelistas: Ruta B1 si hay un objeto de la Ruta B
-## seleccionado; si no, Ruta A (diálogo con opciones).
+## Interactuar con un duelista: Ruta B1 si lleva cualquier objeto de la Ruta B
+## en el inventario (aunque no esté seleccionado); si no, Ruta A (diálogo con
+## opciones). El objeto se consume al usarlo.
 func _hablar_con_duelista(es_morales: bool) -> void:
 	if not duel_active:
 		return
-	var sel: Item = Inventory.get_selected()
-	if sel != null and String(sel.id) in RUTA_B_ITEM_IDS:
+	var usado: StringName = &""
+	for id: String in RUTA_B_ITEM_IDS:
+		if Inventory.has_item(StringName(id)):
+			usado = StringName(id)
+			break
+	if usado != &"":
+		Inventory.remove_item(usado)
 		interrupt_duel(true)   # B1 → diálogo de sorpresa + resolución
 		return
 	var dlg: Dialogue = persuasion_a if es_morales else persuasion_b
@@ -202,7 +208,7 @@ func interrupt_duel(con_sorpresa: bool = false) -> void:
 		_hazard.set_deferred("monitoring", false)
 		_hazard.set_deferred("monitorable", false)
 	# 3) Todos los ciudadanos pasan a su diálogo post_rescate.
-	var ciudadanos := get_node_or_null("Escena/Ciudadanos")
+	var ciudadanos := get_node_or_null("BuildingsLayer/Ciudadanos")
 	if ciudadanos != null:
 		for child: Node in ciudadanos.get_children():
 			var npc := child as NPC

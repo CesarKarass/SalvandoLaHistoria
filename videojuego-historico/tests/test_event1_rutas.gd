@@ -49,7 +49,7 @@ func _run() -> void:
 	results.append("campana=" + str(campana != null))
 	results.append("sin_temporizador=" + str(not e1.use_timer))
 
-	var ciudadanos: Node = e1.get_node("Escena/Ciudadanos")
+	var ciudadanos: Node = e1.get_node("BuildingsLayer/Ciudadanos")
 	var con_dos: int = 0
 	for child: Node in ciudadanos.get_children():
 		var npc := child as NPC
@@ -59,10 +59,10 @@ func _run() -> void:
 	results.append("etiqueta_hidalgo=" + str(
 			hidalgo != null and hidalgo.display_name() == "Hidalgo"))
 
-	# Cámara recortada al fondo 917x512 y zoom de móvil.
+	# Cámara recortada al mapa 960x544 y zoom de móvil 1.45.
 	var cam: Camera2D = player.get_node("Camera2D") as Camera2D
 	results.append("camara_limites=" + str(cam.limit_left == 0 and cam.limit_top == 0
-			and cam.limit_right == 917 and cam.limit_bottom == 512))
+			and cam.limit_right == 960 and cam.limit_bottom == 544))
 	results.append("camara_zoom=" + str(cam.zoom))
 
 	# El duelo se anima cada 1.4 s (el tween existe tras el primer golpe).

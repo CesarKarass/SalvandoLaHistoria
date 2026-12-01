@@ -22,13 +22,14 @@ extends Resource
 @export var portrait_frame: Texture2D
 
 # Colores/medidas de los placeholders (cuando la textura es null).
-@export var panel_color: Color = Color(0.08, 0.07, 0.06, 0.96)
-@export var panel_border: Color = Color(0.55, 0.42, 0.22)
-@export var button_color: Color = Color(0.5, 0.3, 0.16)
-@export var button_hover_color: Color = Color(0.66, 0.42, 0.22)
-@export var button_pressed_color: Color = Color(0.38, 0.22, 0.11)
-@export var accent: Color = Color(1.0, 0.85, 0.4)
-@export var text_color: Color = Color(0.95, 0.92, 0.85)
-@export var muted: Color = Color(0.72, 0.66, 0.58)
-@export var corner_radius: int = 6
+# Paleta histórica mexicana del GDD: obsidiana, terracota, mostaza y oro.
+@export var panel_color: Color = Color(0.094, 0.071, 0.047, 0.96)  # #18120C
+@export var panel_border: Color = Color(0.831, 0.627, 0.141)      # #D4A024
+@export var button_color: Color = Color(0.384, 0.243, 0.161)      # #623E29
+@export var button_hover_color: Color = Color(0.784, 0.541, 0.333) # #C88A55
+@export var button_pressed_color: Color = Color(0.294, 0.184, 0.118)
+@export var accent: Color = Color(0.949, 0.808, 0.267)            # #F2CE44
+@export var text_color: Color = Color(0.949, 0.914, 0.847)
+@export var muted: Color = Color(0.710, 0.675, 0.627)             # #B5ACA0
+@export var corner_radius: int = 4
 @export var border_width: int = 2

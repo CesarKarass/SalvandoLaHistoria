@@ -1,0 +1,110 @@
+{
+ "casa_norte_izq": [
+  128,
+  116
+ ],
+ "taller": [
+  128,
+  103
+ ],
+ "edificio_dos_pisos": [
+  128,
+  137
+ ],
+ "casa_oeste_media": [
+  128,
+  94
+ ],
+ "casa_oeste_baja": [
+  128,
+  84
+ ],
+ "casa_este_L": [
+  128,
+  77
+ ],
+ "casa_este_baja": [
+  128,
+  93
+ ],
+ "iglesia": [
+  128,
+  176
+ ],
+ "fuente": [
+  128,
+  57
+ ],
+ "cajas_barriles": [
+  128,
+  54
+ ],
+ "cactus_grande": [
+  128,
+  60
+ ],
+ "farola": [
+  64,
+  63
+ ],
+ "banca": [
+  64,
+  29
+ ],
+ "maceta_grande": [
+  64,
+  18
+ ],
+ "maceta_chica": [
+  64,
+  27
+ ],
+ "costal": [
+  64,
+  23
+ ],
+ "barril": [
+  64,
+  21
+ ],
+ "cubeta": [
+  64,
+  25
+ ],
+ "dona_clara": [
+  64,
+  64
+ ],
+ "mujer_morada": [
+  64,
+  64
+ ],
+ "sacristan": [
+  64,
+  64
+ ],
+ "mateo": [
+  64,
+  64
+ ],
+ "capitan_morales": [
+  64,
+  64
+ ],
+ "hidalgo": [
+  64,
+  64
+ ],
+ "teniente_vargas": [
+  64,
+  64
+ ],
+ "vecino_asustado": [
+  64,
+  64
+ ],
+ "testigo": [
+  64,
+  64
+ ]
+}

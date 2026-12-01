@@ -1,9 +1,9 @@
-[gd_resource type="Resource" script_class="Dialogue" load_steps=10 format=3]
+[gd_resource type="Resource" script_class="Dialogue" format=3 uid="uid://cq4hudix3pepo"]
 
-[ext_resource type="Script" path="res://scripts/npc/dialogue_line.gd" id="1_line"]
-[ext_resource type="Script" path="res://scripts/npc/dialogue_choice.gd" id="2_choice"]
-[ext_resource type="Script" path="res://scripts/npc/dialogue.gd" id="3_dlg"]
-[ext_resource type="Texture2D" path="res://assets/N1salvando_la_historia_plaza/png/personajes/teniente_vargas.png" id="4_tex"]
+[ext_resource type="Script" uid="uid://dhasp7gyxa10k" path="res://scripts/npc/dialogue_line.gd" id="1_line"]
+[ext_resource type="Script" uid="uid://b852sw20jnfng" path="res://scripts/npc/dialogue_choice.gd" id="2_choice"]
+[ext_resource type="Script" uid="uid://dio70ogmp00rj" path="res://scripts/npc/dialogue.gd" id="3_dlg"]
+[ext_resource type="Texture2D" uid="uid://cgsqf07x01ktl" path="res://assets/portraits/vargas.png" id="4_tex"]
 
 [sub_resource type="Resource" id="Resource_c0_0"]
 script = ExtResource("2_choice")
@@ -23,12 +23,12 @@ choices = Array[ExtResource("2_choice")]([SubResource("Resource_c0_0"), SubResou
 
 [sub_resource type="Resource" id="Resource_l1"]
 script = ExtResource("1_line")
-text = "Tiene usted razón... El valor no está en vencer, sino en proteger. Bajo mi guardia."
+text = "Palabras sensatas... No hay honor en herir a un hombre desarmado. Si Morales se detiene, yo también lo haré."
 next_line = -2
 
 [sub_resource type="Resource" id="Resource_l2"]
 script = ExtResource("1_line")
-text = "¡Justo! Que vea el pueblo quién manda aquí."
+text = "¡Ni un paso atrás!"
 next_line = -2
 
 [resource]

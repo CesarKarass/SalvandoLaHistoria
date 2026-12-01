@@ -4,7 +4,13 @@ extends Node2D
 ## la cámara al tamaño del mapa.
 ## Convención: los Marker2D de spawn viven bajo "Spawns"; el spawn por defecto
 ## es "Spawns/SpawnDefault" y GameManager.pending_spawn selecciona otro por nombre.
-## El mapa es la escena instanciada como "Mapa" (con un TileMapLayer "Room").
+## El mapa es la escena instanciada como "Mapa" con un TileMapLayer de suelo
+## ("Mapa/GroundLayer"; se acepta "Mapa/Room" como compatibilidad).
+
+## Zoom de cámara por defecto. Los niveles móviles (Nivel 1) lo sobrescriben.
+@export var camera_zoom: Vector2 = Vector2(1.85, 1.85)
+## Suavizado de cámara (0 lo desactiva).
+@export var camera_smoothing: bool = true
 
 func place_player_at_spawn() -> void:
 	var player := get_tree().get_first_node_in_group("player")
@@ -30,7 +36,9 @@ func clamp_camera_to_map() -> void:
 	var cam := player.get_node_or_null("Camera2D") as Camera2D
 	if cam == null:
 		return
-	var room := get_node_or_null("Mapa/Room") as TileMapLayer
+	var room := get_node_or_null("Mapa/GroundLayer") as TileMapLayer
+	if room == null:
+		room = get_node_or_null("Mapa/Room") as TileMapLayer
 	if room == null or room.tile_set == null:
 		return
 	var used := room.get_used_rect()
@@ -39,3 +47,7 @@ func clamp_camera_to_map() -> void:
 	cam.limit_top = used.position.y * tile.y
 	cam.limit_right = used.end.x * tile.x
 	cam.limit_bottom = used.end.y * tile.y
+	cam.zoom = camera_zoom
+	cam.position_smoothing_enabled = camera_smoothing
+	if camera_smoothing:
+		cam.position_smoothing_speed = 8.0

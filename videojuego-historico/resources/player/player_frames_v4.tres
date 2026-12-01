@@ -1,12 +1,24 @@
-[gd_resource type="SpriteFrames" format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://dx7vlsv18g0ag"]
 
-[ext_resource type="Texture2D" path="res://v4/S.png" id="1_s"]
-[ext_resource type="Texture2D" path="res://v4/N.png" id="2_n"]
-[ext_resource type="Texture2D" path="res://v4/W.png" id="3_w"]
-[ext_resource type="Texture2D" path="res://v4/E.png" id="4_e"]
+[ext_resource type="Texture2D" uid="uid://bvhwm4r1addxs" path="res://v4/S.png" id="1_s"]
+[ext_resource type="Texture2D" uid="uid://3w58y2x3ryw2" path="res://v4/N.png" id="2_n"]
+[ext_resource type="Texture2D" uid="uid://b87104ymx56c1" path="res://v4/W.png" id="3_w"]
+[ext_resource type="Texture2D" uid="uid://qqlx5dp1sx3o" path="res://v4/E.png" id="4_e"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_idle_down"]
 atlas = ExtResource("1_s")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idle_left"]
+atlas = ExtResource("3_w")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idle_right"]
+atlas = ExtResource("4_e")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idle_up"]
+atlas = ExtResource("2_n")
 region = Rect2(0, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_walk_down_0"]
@@ -41,46 +53,6 @@ region = Rect2(384, 0, 64, 64)
 atlas = ExtResource("1_s")
 region = Rect2(448, 0, 64, 64)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_idle_up"]
-atlas = ExtResource("2_n")
-region = Rect2(0, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_walk_up_0"]
-atlas = ExtResource("2_n")
-region = Rect2(0, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_walk_up_1"]
-atlas = ExtResource("2_n")
-region = Rect2(64, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_walk_up_2"]
-atlas = ExtResource("2_n")
-region = Rect2(128, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_walk_up_3"]
-atlas = ExtResource("2_n")
-region = Rect2(192, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_walk_up_4"]
-atlas = ExtResource("2_n")
-region = Rect2(256, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_walk_up_5"]
-atlas = ExtResource("2_n")
-region = Rect2(320, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_walk_up_6"]
-atlas = ExtResource("2_n")
-region = Rect2(384, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_walk_up_7"]
-atlas = ExtResource("2_n")
-region = Rect2(448, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_idle_left"]
-atlas = ExtResource("3_w")
-region = Rect2(0, 0, 64, 64)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_walk_left_0"]
 atlas = ExtResource("3_w")
 region = Rect2(0, 0, 64, 64)
@@ -113,10 +85,6 @@ region = Rect2(384, 0, 64, 64)
 atlas = ExtResource("3_w")
 region = Rect2(448, 0, 64, 64)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_idle_right"]
-atlas = ExtResource("4_e")
-region = Rect2(0, 0, 64, 64)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_walk_right_0"]
 atlas = ExtResource("4_e")
 region = Rect2(0, 0, 64, 64)
@@ -147,6 +115,38 @@ region = Rect2(384, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_walk_right_7"]
 atlas = ExtResource("4_e")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_walk_up_0"]
+atlas = ExtResource("2_n")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_walk_up_1"]
+atlas = ExtResource("2_n")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_walk_up_2"]
+atlas = ExtResource("2_n")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_walk_up_3"]
+atlas = ExtResource("2_n")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_walk_up_4"]
+atlas = ExtResource("2_n")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_walk_up_5"]
+atlas = ExtResource("2_n")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_walk_up_6"]
+atlas = ExtResource("2_n")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_walk_up_7"]
+atlas = ExtResource("2_n")
 region = Rect2(448, 0, 64, 64)
 
 [resource]

@@ -1,25 +1,20 @@
-[gd_resource type="Resource" script_class="Dialogue" load_steps=8 format=3]
+[gd_resource type="Resource" script_class="Dialogue" format=3 uid="uid://cu4vuyaeo7n05"]
 
-[ext_resource type="Script" path="res://scripts/npc/dialogue_line.gd" id="1_line"]
-[ext_resource type="Script" path="res://scripts/npc/dialogue_choice.gd" id="2_choice"]
-[ext_resource type="Script" path="res://scripts/npc/dialogue.gd" id="3_dlg"]
-[ext_resource type="Texture2D" path="res://assets/N1salvando_la_historia_plaza/png/personajes/mateo.png" id="4_tex"]
+[ext_resource type="Script" uid="uid://dhasp7gyxa10k" path="res://scripts/npc/dialogue_line.gd" id="1_line"]
+[ext_resource type="Script" uid="uid://b852sw20jnfng" path="res://scripts/npc/dialogue_choice.gd" id="2_choice"]
+[ext_resource type="Script" uid="uid://dio70ogmp00rj" path="res://scripts/npc/dialogue.gd" id="3_dlg"]
+[ext_resource type="Texture2D" uid="uid://caf63ia2syyk" path="res://assets/portraits/mateo.png" id="4_tex"]
 
 [sub_resource type="Resource" id="Resource_l0"]
 script = ExtResource("1_line")
-text = "¡Yo lo vi todo desde aquí! Corrí hasta el callejón del suroeste."
+text = "¡Yo vi todo! En el callejón detrás de la casa del suroeste se cayó una bolsa pesada."
 
 [sub_resource type="Resource" id="Resource_l1"]
 script = ExtResource("1_line")
-text = "Vi una bolsa de monedas caída entre las cajas, y junto al pozo hay una cubeta con agua helada."
-
-[sub_resource type="Resource" id="Resource_l2"]
-script = ExtResource("1_line")
-text = "Y en la parroquia cuelga una campana... si el Sacristán te deja tocar su cuerda."
-set_flag = "pista_objetos"
+text = "Y si no quieres buscarla, ¡también puedes agarrar esta cubeta llena de agua helada del pozo o tocar la campana de la parroquia!"
 
 [resource]
 script = ExtResource("3_dlg")
 npc_name = "Mateo"
 portrait = ExtResource("4_tex")
-lines = Array[ExtResource("1_line")]([SubResource("Resource_l0"), SubResource("Resource_l1"), SubResource("Resource_l2")])
+lines = Array[ExtResource("1_line")]([SubResource("Resource_l0"), SubResource("Resource_l1")])

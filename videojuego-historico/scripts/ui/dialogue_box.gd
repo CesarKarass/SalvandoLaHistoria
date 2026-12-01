@@ -6,7 +6,7 @@ extends CanvasLayer
 ## El asset ya dibuja el marco del retrato (izquierda) y el panel de texto
 ## (derecha); aquí solo se colocan encima el retrato, el nombre, el texto con
 ## máquina de escribir y las alternativas. La opción de salida
-## "Gracias, nos vemos" NO es un botón: es una alternativa más que aparece
+## "Adiós, nos vemos" NO es un botón: es una alternativa más que aparece
 ## SOLO al final de la lista cuando la línea tiene opciones (como en Sally
 ## Face), así que en las líneas normales no hay ningún botón de salida.
 ## Todo se dimensiona a partir del ancho de la caja con la proporción
@@ -15,7 +15,7 @@ extends CanvasLayer
 ##
 ## Sin flechas, sin números ni ayuda de teclado: las alternativas se muestran
 ## solo con su texto (la marcada en rojo y las ya usadas en gris), y
-## "Gracias, nos vemos" aparece como una alternativa más al final de la lista
+## "Adiós, nos vemos" aparece como una alternativa más al final de la lista
 ## para salir del cuadro cuando queramos. Tocar cualquier parte de la caja
 ## avanza la línea. Mantiene la API de siempre (show_line / show_choices /
 ## hide_choices / open / close y la señal line_typed), así que
@@ -35,14 +35,15 @@ const MARCO_RETRATO := Rect2(33, 27, 85, 86)
 const ZONA_NOMBRE := Rect2(136, 19, 348, 17)
 const ZONA_TEXTO := Rect2(136, 37, 348, 70)
 
-## Colores sobre el panel crema del asset.
-const COL_TEXT := Color(0.27, 0.15, 0.10)         # texto marrón
-const COL_NOMBRE := Color(0.44, 0.23, 0.13)       # nombre marrón cálido
-const COL_SELECTED := Color(0.62, 0.24, 0.10)     # alternativa marcada (rojo)
-const COL_USED := Color(0.47, 0.38, 0.34)         # alternativa ya usada (gris)
+## Colores sobre el panel crema del asset. El texto y el nombre van en negro
+## puro (#000000) para máximo contraste y legibilidad en PC y móvil.
+const COL_TEXT := Color(0, 0, 0)                 # texto negro
+const COL_NOMBRE := Color(0, 0, 0)               # nombre negro
+const COL_SELECTED := Color(0.45, 0.05, 0.02)    # alternativa marcada (rojo oscuro)
+const COL_USED := Color(0.45, 0.45, 0.45)        # alternativa ya usada (gris)
 
 ## Texto de la opción que sale del cuadro de diálogo.
-const TEXTO_SALIR := "Gracias, nos vemos"
+const TEXTO_SALIR := "Adiós, nos vemos"
 
 ## Ocupación de la pantalla (la caja casi toca los bordes laterales).
 const ANCHO_PANTALLA := 0.94
@@ -89,13 +90,12 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if not _typing:
-		return
-	_visible_chars = mini(_full_text.length(), _visible_chars + int(_type_speed * delta))
-	_text_label.visible_characters = _visible_chars
-	if _visible_chars >= _full_text.length():
-		_typing = false
-		line_typed.emit()
+	if _typing:
+		_visible_chars = mini(_full_text.length(), _visible_chars + int(_type_speed * delta))
+		_text_label.visible_characters = _visible_chars
+		if _visible_chars >= _full_text.length():
+			_typing = false
+			line_typed.emit()
 
 
 func show_line(speaker: String, portrait: Texture2D, text: String) -> void:
@@ -104,11 +104,17 @@ func show_line(speaker: String, portrait: Texture2D, text: String) -> void:
 	_portrait.visible = portrait != null
 	_portrait_frame.visible = portrait != null
 	_full_text = text
+	# --- Mostrar el texto de inmediato, sin frames en blanco al cambiar de línea.
+	# Fijamos visible_characters a la longitud total así el texto es visible
+	# desde el primer milisegundo, pero mantenemos _typing = true para que el
+	# DialogueManager (que pone state = TYPING después de llamar a show_line())
+	# pueda emitir line_typed en el próximo _process y avanzar al estado WAITING/CHOOSING.
 	_text_label.text = text
 	_text_label.visible = true
-	_text_label.visible_characters = 0
-	_visible_chars = 0
-	_typing = true
+	_text_label.visible_characters = _full_text.length()
+	_visible_chars = _full_text.length()
+	_typing = true  # Permite que _process ejecute el typing y emita line_typed
+	# Una línea normal nunca arrastra las alternativas de la anterior.
 	hide_choices()
 
 
@@ -124,7 +130,7 @@ func complete_line() -> void:
 
 ## Muestra las alternativas DENTRO del bocadillo (misma forma siempre):
 ## se oculta el texto anterior y solo se ven las opciones de respuesta (más
-## "Gracias, nos vemos" como última opción para salir), con la opción
+## "Adiós, nos vemos" como última opción para salir), con la opción
 ## `selected` en rojo y las ya usadas en gris. Sin flechas, sin números ni
 ## ayuda de teclado: solo el texto de cada alternativa.
 func show_choices(texts: Array[String], selected: int, used: Array[bool] = []) -> void:
@@ -177,6 +183,8 @@ func hide_choices() -> void:
 
 func open() -> void:
 	visible = true
+	# Recalcular al abrir por si el viewport cambió (móvil, rotación, resize).
+	_ajustar_layout()
 
 
 func close() -> void:
@@ -228,7 +236,7 @@ func _build_ui() -> void:
 	_bg.add_child(_text_label)
 
 	# --- Alternativas: misma zona que el texto (el bocadillo no cambia).
-	# MAX_CHOICES reales + 1 para la opción de salida "Gracias, nos vemos"
+	# MAX_CHOICES reales + 1 para la opción de salida "Adiós, nos vemos"
 	# que se muestra como una alternativa más al final de la lista.
 	_choices_box = VBoxContainer.new()
 	_choices_box.add_theme_constant_override("separation", 2)
@@ -296,7 +304,7 @@ func _ajustar_layout() -> void:
 	# quede pegado a la opción de salida de abajo.
 	var f_texto := maxi(11, roundf(e * 11.0))
 	var f_opcion := maxi(10, roundf(e * 11.0))
-	# Cada opción (alternativas y "Gracias, nos vemos") es una fila holgada:
+	# Cada opción (alternativas y "Adiós, nos vemos") es una fila holgada:
 	# sirve de objetivo de toque.
 	var alto_opcion := maxf(f_opcion * 1.7, vp.y * 0.055)
 
@@ -324,7 +332,7 @@ func _on_catcher_input(event: InputEvent) -> void:
 
 ## Clic/tap directo sobre una alternativa: la elige al instante (en escritorio
 ## y en móvil, sin necesidad de flechas ni teclado). Si se toca la opción de
-## salida "Gracias, nos vemos" (la que va al final de la lista), se cierra el
+## salida "Adiós, nos vemos" (la que va al final de la lista), se cierra el
 ## diálogo en vez de elegir una rama.
 func _on_choice_gui_input(event: InputEvent, index: int) -> void:
 	var pressed := false
@@ -346,6 +354,10 @@ func _recolocar(c: Control, r: Rect2, e: float) -> void:
 
 
 func _transparente() -> StyleBoxFlat:
+	## Fondo totalmente transparente: el asset (PNG 512x139) dibuja su propio
+	## marco y panel interno. No se añade ningún tintado ni borde que tapen
+	## el texto; los colores de COL_TEXT/COL_NOMBRE tienen alto contraste
+	## sobre el fondo crema nativo del activo.
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = Color(0.0, 0.0, 0.0, 0.0)
 	sb.set_border_width_all(0)

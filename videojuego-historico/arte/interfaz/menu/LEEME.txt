@@ -1,6 +1,7 @@
 Salvando la Historia - assets del menu (Pixelorama)
-Abre los .pxo de la carpeta pxo/ con Pixelorama (Archivo > Abrir).
-- fondo_512x512.pxo : fondo sin titulo ni botones (1 capa)
-- titulo_128x41.pxo : titulo 128 px de ancho (capas: texto, adorno)
+Abre los .pxo de la carpeta pixelorama/ con Pixelorama (Archivo > Abrir).
+- fondo.pxo : fondo sin titulo ni botones (512x512, 1 capa)
+- titulo.pxo : titulo de 128 px de ancho (capas: texto, adorno)
 - boton_*_amarillo.pxo / boton_*_gris_click.pxo : botones normal y clickeado (capas: texto, vinetas)
-Si algun .pxo no abre en tu version, usa png_respaldo/ (Archivo > Abrir o Importar).
+Los PNG de esta carpeta (texto_*, vineta_*, fondo, titulo) son los que usa el juego;
+boton_menu.gd arma sus nombres, asi que no se renombran sin cambiar ese script.

@@ -18,7 +18,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "tools/previews"
+OUT = ROOT / "herramientas/vistas_previas"
 OUT.mkdir(parents=True, exist_ok=True)
 
 EXT_RE = re.compile(r'\[ext_resource .*?path="([^"]+)".*?id="([^"]+)"\]')

@@ -7,7 +7,7 @@ const MAIN_MENU := "res://escenas/interfaz/menus/menu_principal.tscn"
 const OPTIONS := "res://escenas/interfaz/menus/menu_opciones.tscn"
 
 ## Estilo del menú del juego: plato oscuro + borde dorado + viñetas doradas
-## (los mismos assets de resources/menuv0.2 que usa el menú principal).
+## (los mismos assets de arte/interfaz/menu que usa el menú principal).
 const COL_ORO := Color(0.788, 0.635, 0.29)
 const COL_PLATO := Color(0.06, 0.03, 0.02, 0.86)
 const COL_BOTON := Color(0.12, 0.07, 0.04, 0.95)

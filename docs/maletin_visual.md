@@ -7,7 +7,7 @@ Este rediseño **sí forma parte del proyecto Godot**. Sustituye la apariencia d
 - Abre el proyecto `videojuego-historico/project.godot` en Godot 4.7 (o la versión correspondiente al proyecto).
 - Ejecuta el juego con F5, entra en una partida y pulsa **I** o el botón táctil **Inv**: se despliega una maleta con animación de apertura. Para cerrar: **I**, **Esc** o botón **CERRAR**.
 - Clic/toque sobre un objeto para seleccionarlo. Arrastra para moverlo. Usa **R** o **ROTAR** para girar los objetos que lo permitan. Teclas **1–4** seleccionan entradas del inventario.
-- Para probar el rediseño con elementos de ejemplo sin jugar todo el nivel: abre `res://inventario/InventoryDemo.tscn` y ejecuta la escena actual con F6.
+- Para probarla sin jugar todo el nivel: `pruebas/prueba_maletin_interfaz.tscn` (F6 sobre la escena).
 
 ## Cómo funciona la transición
 
@@ -15,12 +15,11 @@ Este rediseño **sí forma parte del proyecto Godot**. Sustituye la apariencia d
 
 ## Archivos relevantes
 
-- `arte/interfaz/maletin/maletin_bandeja.png`, `suitcase_open_lid.png`, `suitcase_closed_cover.png`: ilustraciones pixel art, hechas específicamente para el tamaño y distribución de la maleta.
-- `inventario/art/icons/*.png`: iconos transparentes pixel art para mapa, bolsa de monedas, pistola, escopeta, botiquín, radio y municiones.
+- `arte/interfaz/maletin/maletin_bandeja.png`, `maletin_tapa_abierta.png`, `maletin_tapa_cerrada.png`: ilustraciones pixel art, hechas específicamente para el tamaño y distribución de la maleta.
+- `arte/objetos/iconos/icono_*.png`: iconos transparentes pixel art (hoy, mapa y bolsa de monedas).
 - `codigo/maletin/maletin_interfaz.gd`: marco, etiquetas, botones, escalado y animación de apertura/cierre.
 - `codigo/maletin/cuadricula_maletin.gd`: dibuja las casillas con paleta oscura y bordes de bronce y usa las texturas de los objetos.
-- `resources/items/{mapa,bolsa_monedas}.tres` y `inventario/items/*.tres`: ahora referencian iconos pixel art.
-- `inventario/InventoryDemo.tscn` y `inventario/inventory_demo.gd`: escena para visualizar el resultado y probar el inventario.
+- `datos/objetos/{mapa,bolsa_monedas}.tres`: referencian sus iconos pixel art.
 
 ## Pruebas
 
@@ -32,7 +31,7 @@ godot --headless --path . res://pruebas/prueba_maletin_cuadricula.tscn
 godot --headless --path . res://pruebas/prueba_maletin_interfaz.tscn
 ```
 
-> Este entorno no dispone del ejecutable de Godot, así que las pruebas incluidas no se han ejecutado aquí. Hay que importar los assets y ejecutar los tests en la computadora de desarrollo antes de fusionar a `main`.
+> Estas pruebas pasan con Godot 4.7.2 (revisado en diciembre de 2026).
 
 ## Para ajustar el efecto
 

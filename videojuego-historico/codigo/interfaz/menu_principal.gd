@@ -5,7 +5,7 @@ extends CanvasLayer
 ## textos de botón y viñetas en capas separadas, todo editable en el editor).
 ## El bloque de menú (título + 4 botones + plato) se ancla abajo a la izquierda
 ## y se escala según el lado corto de la pantalla, igual que en el proyecto de
-## referencia resources/menuv0.2/menu_inicio_godot.
+## referencia del menú (menu_inicio_godot, ya retirado del repo; está en el historial de Git).
 ##
 ## El fondo panorámico se dibuja a sangre sin deformarse (KEEP_ASPECT_COVERED)
 ## y la música del menú suena en bucle para que la primera pantalla nunca

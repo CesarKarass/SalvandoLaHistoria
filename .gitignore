@@ -10,3 +10,14 @@ videojuego-historico/addons/godot_ai/
 # Reglas personales para la IA (DeepSeek Harness / Claude Code); no se versionan.
 AGENTS.local.md
 CLAUDE.local.md
+
+# Compilaciones y artefactos (no van al repo).
+builds/
+*.apk
+*.aab
+*.idsig
+__pycache__/
+*.pyc
+
+# Imágenes que genera herramientas/vista_previa_escena.py.
+videojuego-historico/herramientas/vistas_previas/

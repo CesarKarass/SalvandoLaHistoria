@@ -41,7 +41,7 @@ var _sit_tween: Tween = null
 func _ready() -> void:
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
 	_sprite_base_y = sprite.position.y
-	# Los frames vienen asignados desde player.tscn (resources/player/player_frames.tres).
+	# Los frames vienen asignados desde jugador.tscn (datos/jugador/animaciones_jugador.tres).
 	# Solo se generan en código si la escena no los trae.
 	if sprite.sprite_frames == null:
 		_build_frames()

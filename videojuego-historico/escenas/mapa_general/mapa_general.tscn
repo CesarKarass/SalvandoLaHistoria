@@ -32,3 +32,5 @@ position = Vector2(475, 507)
 [node name="MenuPausa" parent="." unique_id=656279549 instance=ExtResource("6_pause")]
 
 [node name="ControlesTactiles" parent="." unique_id=1455536483 instance=ExtResource("7_touch")]
+
+[editable path="Mapa"]

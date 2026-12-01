@@ -17,12 +17,12 @@ class Driver:
 		results.append("pos1=" + str(_player_pos()))
 
 		# 2) Evento 1 (spawn nombrado)
-		await SceneTransition.change_scene("res://escenas/niveles/nivel_01_plaza_dolores/nivel_01_plaza_dolores.tscn", "SpawnDefault")
+		await SceneTransition.change_scene("res://escenas/niveles/nivel_01_plaza_dolores/nivel_01_plaza_dolores.tscn", "AparicionInicial")
 		results.append("escena2=" + _current_scene_name())
 		results.append("pos2=" + str(_player_pos()))
 
 		# 3) Volver al Overworld (spawn desde evento)
-		await SceneTransition.change_scene("res://escenas/mapa_general/mapa_general.tscn", "SpawnFromEvent1")
+		await SceneTransition.change_scene("res://escenas/mapa_general/mapa_general.tscn", "AparicionDesdeNivel1")
 		results.append("escena3=" + _current_scene_name())
 		results.append("pos3=" + str(_player_pos()))
 

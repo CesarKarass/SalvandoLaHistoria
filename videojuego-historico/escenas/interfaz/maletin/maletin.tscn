@@ -2,6 +2,6 @@
 
 [ext_resource type="Script" path="res://codigo/maletin/maletin_interfaz.gd" id="1_inv"]
 
-[node name="InventoryUI" type="CanvasLayer"]
+[node name="Maletin" type="CanvasLayer"]
 layer = 15
 script = ExtResource("1_inv")

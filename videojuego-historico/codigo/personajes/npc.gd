@@ -25,7 +25,7 @@ extends Area2D
 ## Globo pixel art que sustituye al "!" de texto cuando el asset está disponible.
 const RUTA_GLOBO := "res://arte/efectos/globo_alerta.png"
 
-@onready var _prompt: Label = $Prompt
+@onready var _prompt: Label = $Aviso
 @onready var _sprite: Sprite2D = $Sprite2D
 
 var _name_label: Label = null

@@ -27,7 +27,7 @@ func _run() -> void:
 	await get_tree().process_frame
 	await get_tree().process_frame
 
-	var player: Player = nivel.find_child("Player", true, false) as Player
+	var player: Player = nivel.find_child("Jugador", true, false) as Player
 	var x0: float = player.global_position.x
 	var y0: float = player.global_position.y
 	for i: int in 45:

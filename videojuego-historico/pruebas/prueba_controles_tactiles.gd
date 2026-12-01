@@ -9,11 +9,11 @@ func _run() -> void:
 	var results: Array[String] = []
 
 	var pause: PauseMenu = (load("res://escenas/interfaz/menus/menu_pausa.tscn") as PackedScene).instantiate() as PauseMenu
-	pause.name = "PauseMenu"
+	pause.name = "MenuPausa"
 	add_child(pause)
 
 	var tc: TouchControls = (load("res://escenas/interfaz/controles_tactiles/controles_tactiles.tscn") as PackedScene).instantiate() as TouchControls
-	tc.name = "TouchControls"
+	tc.name = "ControlesTactiles"
 	add_child(tc)
 	await get_tree().process_frame
 

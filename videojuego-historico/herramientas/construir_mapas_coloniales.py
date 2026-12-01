@@ -493,36 +493,36 @@ def build_overworld_map() -> None:
     paint_border(grid)
 
     scene.node("MapaAldea", "Node2D", None, {"texture_filter": "1"})
-    scene.node("GroundLayer", "TileMapLayer", ".", {
+    scene.node("CapaSuelo", "TileMapLayer", ".", {
         "z_index": "-10",
         "tile_map_data": f'PackedByteArray("{grid.data()}")',
         "tile_set": f'ExtResource("{ts}")',
     })
     add_perimeter(scene)
 
-    scene.node("BuildingsLayer", "Node2D", ".", {"y_sort_enabled": "true"})
-    add_house(scene, "BuildingsLayer", "CasaAdobe", tex["adobe"], 220, 214, 128, "RectBaseWide")
-    add_house(scene, "BuildingsLayer", "CasaBlanca", tex["blanca"], 740, 214, 128, "RectBaseWide")
-    add_house(scene, "BuildingsLayer", "CasaNorte", tex["norte"], 220, 478, 116, "RectBaseWide")
-    add_house(scene, "BuildingsLayer", "CasaOeste", tex["oeste"], 740, 477, 94, "RectBaseWide")
-    add_house(scene, "BuildingsLayer", "CasaEsteBaja", tex["este_baja"], 80, 430, 93)
-    add_house(scene, "BuildingsLayer", "CasaOesteBaja", tex["oeste_baja"], 880, 430, 84)
+    scene.node("CapaEdificios", "Node2D", ".", {"y_sort_enabled": "true"})
+    add_house(scene, "CapaEdificios", "CasaAdobe", tex["adobe"], 220, 214, 128, "RectBaseWide")
+    add_house(scene, "CapaEdificios", "CasaBlanca", tex["blanca"], 740, 214, 128, "RectBaseWide")
+    add_house(scene, "CapaEdificios", "CasaNorte", tex["norte"], 220, 478, 116, "RectBaseWide")
+    add_house(scene, "CapaEdificios", "CasaOeste", tex["oeste"], 740, 477, 94, "RectBaseWide")
+    add_house(scene, "CapaEdificios", "CasaEsteBaja", tex["este_baja"], 80, 430, 93)
+    add_house(scene, "CapaEdificios", "CasaOesteBaja", tex["oeste_baja"], 880, 430, 84)
 
-    add_fountain(scene, "BuildingsLayer", "Fuente", tex["fuente"], 480, 300)
-    add_bench(scene, "BuildingsLayer", "BancoOeste", tex["banca"], 430, 340, "up")
-    add_bench(scene, "BuildingsLayer", "BancoEste", tex["banca"], 530, 340, "up")
-    add_farol(scene, "BuildingsLayer", "FarolNO", tex["farola"], 400, 220)
-    add_farol(scene, "BuildingsLayer", "FarolNE", tex["farola"], 560, 220)
-    add_farol(scene, "BuildingsLayer", "FarolSO", tex["farola"], 400, 340)
-    add_farol(scene, "BuildingsLayer", "FarolSE", tex["farola"], 560, 340)
-    add_pot(scene, "BuildingsLayer", "MacetaNO", tex["maceta"], 420, 230)
-    add_pot(scene, "BuildingsLayer", "MacetaNE", tex["maceta"], 540, 230)
-    add_pot(scene, "BuildingsLayer", "MacetaSO", tex["maceta"], 420, 330)
-    add_pot(scene, "BuildingsLayer", "MacetaSE", tex["maceta"], 540, 330)
+    add_fountain(scene, "CapaEdificios", "Fuente", tex["fuente"], 480, 300)
+    add_bench(scene, "CapaEdificios", "BancoOeste", tex["banca"], 430, 340, "up")
+    add_bench(scene, "CapaEdificios", "BancoEste", tex["banca"], 530, 340, "up")
+    add_farol(scene, "CapaEdificios", "FarolNO", tex["farola"], 400, 220)
+    add_farol(scene, "CapaEdificios", "FarolNE", tex["farola"], 560, 220)
+    add_farol(scene, "CapaEdificios", "FarolSO", tex["farola"], 400, 340)
+    add_farol(scene, "CapaEdificios", "FarolSE", tex["farola"], 560, 340)
+    add_pot(scene, "CapaEdificios", "MacetaNO", tex["maceta"], 420, 230)
+    add_pot(scene, "CapaEdificios", "MacetaNE", tex["maceta"], 540, 230)
+    add_pot(scene, "CapaEdificios", "MacetaSO", tex["maceta"], 420, 330)
+    add_pot(scene, "CapaEdificios", "MacetaSE", tex["maceta"], 540, 330)
 
-    add_crates(scene, "BuildingsLayer", "CajasTaller", tex["madera"], 300, 300)
-    add_barrel(scene, "BuildingsLayer", "BarrilOeste", tex["barril_a"], 340, 310)
-    add_barrel(scene, "BuildingsLayer", "BarrilEste", tex["barril_b"], 850, 330)
+    add_crates(scene, "CapaEdificios", "CajasTaller", tex["madera"], 300, 300)
+    add_barrel(scene, "CapaEdificios", "BarrilOeste", tex["barril_a"], 340, 310)
+    add_barrel(scene, "CapaEdificios", "BarrilEste", tex["barril_b"], 850, 330)
 
     for i, (x, y) in enumerate([
         (60, 120), (60, 250), (60, 400), (60, 520),
@@ -530,22 +530,22 @@ def build_overworld_map() -> None:
         (200, 60), (360, 60), (600, 60), (760, 60),
         (200, 530), (360, 530), (600, 530), (760, 530),
     ]):
-        add_tree(scene, "BuildingsLayer", f"Arbol{i:02d}", tex["arbol"], x, y)
+        add_tree(scene, "CapaEdificios", f"Arbol{i:02d}", tex["arbol"], x, y)
 
     for i, (x, y) in enumerate([
         (150, 300), (160, 430), (800, 300), (800, 430),
         (450, 180), (510, 180), (450, 390), (510, 390),
     ]):
-        add_bush(scene, "BuildingsLayer", f"Arbusto{i:02d}", tex["arbusto"], x, y, 0.9)
+        add_bush(scene, "CapaEdificios", f"Arbusto{i:02d}", tex["arbusto"], x, y, 0.9)
 
     for i, (x, y) in enumerate([(100, 340), (860, 250), (300, 540), (700, 540)]):
-        add_rock(scene, "BuildingsLayer", f"Roca{i:02d}", tex["rocas"], x, y)
+        add_rock(scene, "CapaEdificios", f"Roca{i:02d}", tex["rocas"], x, y)
 
-    add_bush(scene, "BuildingsLayer", "HelechoOeste", tex["helecho"], 150, 470, 0.9)
-    add_bush(scene, "BuildingsLayer", "HelechoEste", tex["helecho"], 820, 480, 0.9)
-    add_bush(scene, "BuildingsLayer", "CactusEste", tex["cactus"], 910, 380, 0.8)
-    add_bush(scene, "BuildingsLayer", "CactusOeste", tex["cactus"], 50, 380, 0.8)
-    add_barrel(scene, "BuildingsLayer", "BarrilEsquina", tex["barril"], 860, 460)
+    add_bush(scene, "CapaEdificios", "HelechoOeste", tex["helecho"], 150, 470, 0.9)
+    add_bush(scene, "CapaEdificios", "HelechoEste", tex["helecho"], 820, 480, 0.9)
+    add_bush(scene, "CapaEdificios", "CactusEste", tex["cactus"], 910, 380, 0.8)
+    add_bush(scene, "CapaEdificios", "CactusOeste", tex["cactus"], 50, 380, 0.8)
+    add_barrel(scene, "CapaEdificios", "BarrilEsquina", tex["barril"], 860, 460)
 
     out = ROOT / "escenas/mapa_general/mapa_general_terreno.tscn"
     out.write_text(scene.render(), encoding="utf-8")
@@ -652,7 +652,7 @@ def build_event1() -> None:
     grid.set(31, 18, MEDALLION[3])
     paint_border(grid)
 
-    scene.node("Event1", "Node2D", None, {
+    scene.node("Nivel01PlazaDolores", "Node2D", None, {
         "script": 'ExtResource("event1")',
         "persuasion_a": f'ExtResource("{dlg["pers_a"]}")',
         "persuasion_b": f'ExtResource("{dlg["pers_b"]}")',
@@ -661,41 +661,41 @@ def build_event1() -> None:
         "use_timer": "false",
         "texture_filter": "1",
     })
-    scene.node("Spawns", "Node2D", ".")
-    scene.node("SpawnDefault", "Marker2D", "Spawns", {"position": vec(480, 500)})
-    scene.node("GroundLayer", "TileMapLayer", ".", {
+    scene.node("PuntosDeAparicion", "Node2D", ".")
+    scene.node("AparicionInicial", "Marker2D", "PuntosDeAparicion", {"position": vec(480, 500)})
+    scene.node("CapaSuelo", "TileMapLayer", ".", {
         "z_index": "-10",
         "tile_map_data": f'PackedByteArray("{grid.data()}")',
         "tile_set": f'ExtResource("{ts}")',
     })
     add_perimeter(scene)
 
-    scene.node("BuildingsLayer", "Node2D", ".", {"y_sort_enabled": "true"})
-    add_house(scene, "BuildingsLayer", "CasaN1", tex["casa_n1"], 190, 188, 116)
-    add_house(scene, "BuildingsLayer", "Taller", tex["taller"], 330, 171, 103, door=False)
-    add_house(scene, "BuildingsLayer", "Posada", tex["posada"], 650, 188, 137)
-    add_house(scene, "BuildingsLayer", "Parroquia", tex["iglesia"], 820, 188, 176)
-    add_house(scene, "BuildingsLayer", "CasaS1", tex["casa_s1"], 140, 477, 94)
-    add_house(scene, "BuildingsLayer", "Almacen", tex["almacen"], 332, 482, 84)
-    add_house(scene, "BuildingsLayer", "CasaS2", tex["casa_s2"], 740, 468, 77)
-    add_house(scene, "BuildingsLayer", "CasaS2B", tex["casa_s2b"], 880, 481, 93)
+    scene.node("CapaEdificios", "Node2D", ".", {"y_sort_enabled": "true"})
+    add_house(scene, "CapaEdificios", "CasaFilaNorte", tex["casa_n1"], 190, 188, 116)
+    add_house(scene, "CapaEdificios", "Taller", tex["taller"], 330, 171, 103, door=False)
+    add_house(scene, "CapaEdificios", "Posada", tex["posada"], 650, 188, 137)
+    add_house(scene, "CapaEdificios", "Parroquia", tex["iglesia"], 820, 188, 176)
+    add_house(scene, "CapaEdificios", "CasaAdobeOeste", tex["casa_s1"], 140, 477, 94)
+    add_house(scene, "CapaEdificios", "Almacen", tex["almacen"], 332, 482, 84)
+    add_house(scene, "CapaEdificios", "Farmacia", tex["casa_s2"], 740, 468, 77)
+    add_house(scene, "CapaEdificios", "Mercado", tex["casa_s2b"], 880, 481, 93)
 
-    add_fountain(scene, "BuildingsLayer", "Fuente", tex["fuente"], 600, 505)
-    add_crates(scene, "BuildingsLayer", "CajasCallejon", tex["cajas"], 236, 508)
-    add_barrel(scene, "BuildingsLayer", "BarrilCallejon", tex["barril"], 290, 500)
+    add_fountain(scene, "CapaEdificios", "Fuente", tex["fuente"], 600, 505)
+    add_crates(scene, "CapaEdificios", "CajasCallejon", tex["cajas"], 236, 508)
+    add_barrel(scene, "CapaEdificios", "BarrilCallejon", tex["barril"], 290, 500)
 
-    add_farol(scene, "BuildingsLayer", "FarolNO", tex["farola"], 415, 215)
-    add_farol(scene, "BuildingsLayer", "FarolNE", tex["farola"], 545, 215)
-    add_farol(scene, "BuildingsLayer", "FarolSO", tex["farola"], 415, 345)
-    add_farol(scene, "BuildingsLayer", "FarolSE", tex["farola"], 545, 345)
-    add_bench(scene, "BuildingsLayer", "BancoNorte1", tex["banca"], 450, 205)
-    add_bench(scene, "BuildingsLayer", "BancoNorte2", tex["banca"], 510, 205)
-    add_bench(scene, "BuildingsLayer", "BancoSur1", tex["banca"], 450, 355, "up")
-    add_bench(scene, "BuildingsLayer", "BancoSur2", tex["banca"], 510, 355, "up")
-    add_pot(scene, "BuildingsLayer", "MacetaNO", tex["maceta_g"], 405, 225, 0.7)
-    add_pot(scene, "BuildingsLayer", "MacetaNE", tex["maceta_g"], 555, 225, 0.7)
-    add_pot(scene, "BuildingsLayer", "MacetaSO", tex["maceta_c"], 405, 335, 0.7)
-    add_pot(scene, "BuildingsLayer", "MacetaSE", tex["maceta_c"], 555, 335, 0.7)
+    add_farol(scene, "CapaEdificios", "FarolNO", tex["farola"], 415, 215)
+    add_farol(scene, "CapaEdificios", "FarolNE", tex["farola"], 545, 215)
+    add_farol(scene, "CapaEdificios", "FarolSO", tex["farola"], 415, 345)
+    add_farol(scene, "CapaEdificios", "FarolSE", tex["farola"], 545, 345)
+    add_bench(scene, "CapaEdificios", "BancaFuenteOeste", tex["banca"], 450, 205)
+    add_bench(scene, "CapaEdificios", "BancaFuenteEste", tex["banca"], 510, 205)
+    add_bench(scene, "CapaEdificios", "BancaFuenteSur1", tex["banca"], 450, 355, "up")
+    add_bench(scene, "CapaEdificios", "BancaFuenteSur2", tex["banca"], 510, 355, "up")
+    add_pot(scene, "CapaEdificios", "MacetaNO", tex["maceta_g"], 405, 225, 0.7)
+    add_pot(scene, "CapaEdificios", "MacetaNE", tex["maceta_g"], 555, 225, 0.7)
+    add_pot(scene, "CapaEdificios", "MacetaSO", tex["maceta_c"], 405, 335, 0.7)
+    add_pot(scene, "CapaEdificios", "MacetaSE", tex["maceta_c"], 555, 335, 0.7)
 
     for i, (x, y) in enumerate([
         (60, 90), (60, 260), (60, 430), (60, 520),
@@ -703,27 +703,27 @@ def build_event1() -> None:
         (200, 60), (360, 60), (540, 60), (700, 60),
         (200, 530), (360, 530), (700, 530), (840, 530),
     ]):
-        add_tree(scene, "BuildingsLayer", f"Arbol{i:02d}", tex["arbol"], x, y)
+        add_tree(scene, "CapaEdificios", f"Arbol{i:02d}", tex["arbol"], x, y)
 
     for i, (x, y) in enumerate([
         (110, 300), (900, 300), (120, 420), (880, 420),
         (380, 230), (580, 230), (380, 360), (580, 360),
     ]):
-        add_bush(scene, "BuildingsLayer", f"Arbusto{i:02d}", tex["arbusto"], x, y, 0.9)
+        add_bush(scene, "CapaEdificios", f"Arbusto{i:02d}", tex["arbusto"], x, y, 0.9)
 
     for i, (x, y) in enumerate([(100, 360), (860, 360), (300, 60), (660, 60)]):
-        add_rock(scene, "BuildingsLayer", f"Roca{i:02d}", tex["rocas"], x, y)
+        add_rock(scene, "CapaEdificios", f"Roca{i:02d}", tex["rocas"], x, y)
 
-    add_bush(scene, "BuildingsLayer", "CactusOeste", tex["cactus"], 50, 360, 0.85)
-    add_bush(scene, "BuildingsLayer", "CactusEste", tex["cactus"], 910, 360, 0.85)
-    add_bush(scene, "BuildingsLayer", "HelechoOeste", tex["helecho"], 200, 500, 0.9)
-    add_bush(scene, "BuildingsLayer", "HelechoEste", tex["helecho"], 700, 510, 0.9)
+    add_bush(scene, "CapaEdificios", "CactusOeste", tex["cactus"], 50, 360, 0.85)
+    add_bush(scene, "CapaEdificios", "CactusEste", tex["cactus"], 910, 360, 0.85)
+    add_bush(scene, "CapaEdificios", "HelechoOeste", tex["helecho"], 200, 500, 0.9)
+    add_bush(scene, "CapaEdificios", "HelechoEste", tex["helecho"], 700, 510, 0.9)
 
-    add_pickup(scene, "BuildingsLayer", "PickupBolsa", 236, 515, item["bolsa"], tex["costal"], 0.9)
-    add_pickup(scene, "BuildingsLayer", "PickupCubeta", 540, 525, item["cubeta"], tex["cubeta"], 1.0)
+    add_pickup(scene, "CapaEdificios", "RecogibleBolsa", 236, 515, item["bolsa"], tex["costal"], 0.9)
+    add_pickup(scene, "CapaEdificios", "RecogibleCubeta", 540, 525, item["cubeta"], tex["cubeta"], 1.0)
 
     # Campana de la parroquia (interactuable tras hablar con el Sacristán)
-    scene.node("Campana", "Area2D", "BuildingsLayer", {
+    scene.node("Campana", "Area2D", "CapaEdificios", {
         "position": vec(805, 195),
         "collision_layer": "4",
         "collision_mask": "0",
@@ -732,13 +732,13 @@ def build_event1() -> None:
         "prompt_text": q("Tocar campana"),
         "sprite_texture": f'ExtResource("{tex["campana"]}")',
     })
-    scene.node("CollisionShape2D", "CollisionShape2D", "BuildingsLayer/Campana", {
+    scene.node("CollisionShape2D", "CollisionShape2D", "CapaEdificios/Campana", {
         "shape": 'SubResource("CircTarget")',
     })
-    scene.node("Sprite2D", "Sprite2D", "BuildingsLayer/Campana", {
+    scene.node("Sprite2D", "Sprite2D", "CapaEdificios/Campana", {
         "position": "Vector2(0, -44)",
     })
-    scene.node("Prompt", "Label", "BuildingsLayer/Campana", {
+    scene.node("Aviso", "Label", "CapaEdificios/Campana", {
         "visible": "false",
         "offset_left": "-64.0",
         "offset_top": "-92.0",
@@ -749,37 +749,37 @@ def build_event1() -> None:
     })
 
     # Ciudadanos
-    scene.node("Ciudadanos", "Node2D", "BuildingsLayer", {"y_sort_enabled": "true"})
-    add_npc(scene, "BuildingsLayer/Ciudadanos", "DonaClara", 300, 250,
+    scene.node("Ciudadanos", "Node2D", "CapaEdificios", {"y_sort_enabled": "true"})
+    add_npc(scene, "CapaEdificios/Ciudadanos", "DonaClara", 300, 250,
             dlg["clara_pre"], dlg["clara_post"], tex["clara"], "Doña Clara")
-    add_npc(scene, "BuildingsLayer/Ciudadanos", "DonTomas", 610, 250,
+    add_npc(scene, "CapaEdificios/Ciudadanos", "DonTomas", 610, 250,
             dlg["tomas_pre"], dlg["tomas_post"], tex["testigo"], "Don Tomás")
-    add_npc(scene, "BuildingsLayer/Ciudadanos", "Mateo", 620, 390,
+    add_npc(scene, "CapaEdificios/Ciudadanos", "Mateo", 620, 390,
             dlg["mateo_pre"], dlg["mateo_post"], tex["mateo"], "Mateo")
-    add_npc(scene, "BuildingsLayer/Ciudadanos", "Sacristan", 800, 230,
+    add_npc(scene, "CapaEdificios/Ciudadanos", "Sacristan", 800, 230,
             dlg["sacristan_pre"], dlg["sacristan_post"], tex["sacristan"], "Sacristán")
-    add_npc(scene, "BuildingsLayer/Ciudadanos", "VecinoAsustado", 520, 500,
+    add_npc(scene, "CapaEdificios/Ciudadanos", "VecinoAsustado", 520, 500,
             dlg["vecino_pre"], dlg["vecino_post"], tex["vecino"], "Vecino Asustado")
-    add_npc(scene, "BuildingsLayer/Ciudadanos", "MujerMorada", 250, 500,
+    add_npc(scene, "CapaEdificios/Ciudadanos", "MujerMorada", 250, 500,
             dlg["mujer_pre"], dlg["mujer_post"], tex["mujer"], "Mujer Morada")
 
     # Duelo central
-    scene.node("Duelo", "Node2D", "BuildingsLayer", {"y_sort_enabled": "true"})
-    add_duelist(scene, "BuildingsLayer/Duelo", "DuelistA", 432, 280, tex["morales"], -16, "Capitán Morales", "left")
-    add_npc(scene, "BuildingsLayer/Duelo", "Hidalgo", 480, 280,
+    scene.node("Duelo", "Node2D", "CapaEdificios", {"y_sort_enabled": "true"})
+    add_duelist(scene, "CapaEdificios/Duelo", "DuelistaA", 432, 280, tex["morales"], -16, "Capitán Morales", "left")
+    add_npc(scene, "CapaEdificios/Duelo", "Hidalgo", 480, 280,
             dlg["hidalgo_pre"], dlg["hidalgo_post"], tex["hidalgo"], "Hidalgo")
-    add_duelist(scene, "BuildingsLayer/Duelo", "DuelistB", 528, 280, tex["vargas"], 16, "Teniente Vargas", "right")
+    add_duelist(scene, "CapaEdificios/Duelo", "DuelistaB", 528, 280, tex["vargas"], 16, "Teniente Vargas", "right")
 
-    scene.node("Player", None, "BuildingsLayer", {"position": vec(480, 500)}, instance="player")
+    scene.node("Jugador", None, "CapaEdificios", {"position": vec(480, 500)}, instance="player")
 
-    scene.node("DuelHazardZone", "Area2D", ".", {
+    scene.node("ZonaPeligroDuelo", "Area2D", ".", {
         "position": vec(480, 280),
         "collision_layer": "0",
         "collision_mask": "1",
         "monitoring": "true",
         "monitorable": "false",
     })
-    scene.node("CollisionShape2D", "CollisionShape2D", "DuelHazardZone", {
+    scene.node("CollisionShape2D", "CollisionShape2D", "ZonaPeligroDuelo", {
         "shape": 'SubResource("RectHazard")',
     })
 
@@ -792,9 +792,9 @@ def build_event1() -> None:
     })
 
     scene.node("HUD", None, ".", instance="hud")
-    scene.node("InventoryUI", None, ".", instance="inventory_ui")
-    scene.node("PauseMenu", None, ".", instance="pause_menu")
-    scene.node("TouchControls", None, ".", instance="touch_controls")
+    scene.node("Maletin", None, ".", instance="inventory_ui")
+    scene.node("MenuPausa", None, ".", instance="pause_menu")
+    scene.node("ControlesTactiles", None, ".", instance="touch_controls")
 
     out = ROOT / "escenas/niveles/nivel_01_plaza_dolores/nivel_01_plaza_dolores.tscn"
     out.write_text(scene.render(), encoding="utf-8")
@@ -829,7 +829,7 @@ def add_duelist(
     scene.node("Sprite2D", "Sprite2D", path, {
         "position": "Vector2(0, -32)",
     })
-    scene.node("Prompt", "Label", path, {
+    scene.node("Aviso", "Label", path, {
         "visible": "false",
         "offset_left": "-48.0",
         "offset_top": "-80.0",

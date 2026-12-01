@@ -41,7 +41,7 @@ func _run() -> void:
 	var e1: Event1 = load("res://escenas/niveles/nivel_01_plaza_dolores/nivel_01_plaza_dolores.tscn").instantiate()
 	add_child(e1)
 	await get_tree().process_frame
-	var hazard: Area2D = e1.find_child("DuelHazardZone", true, false) as Area2D
+	var hazard: Area2D = e1.find_child("ZonaPeligroDuelo", true, false) as Area2D
 	results.append("duelo_activo=" + str(e1.duel_active))
 	e1.interrupt_duel()
 	await get_tree().process_frame

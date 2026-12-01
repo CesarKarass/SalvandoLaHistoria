@@ -44,7 +44,7 @@ func _run() -> void:
 	var e1: Event1 = load("res://escenas/niveles/nivel_01_plaza_dolores/nivel_01_plaza_dolores.tscn").instantiate() as Event1
 	add_child(e1)
 	await get_tree().process_frame
-	var target: InteractTarget = e1.find_child("DuelistB", true, false) as InteractTarget
+	var target: InteractTarget = e1.find_child("DuelistaB", true, false) as InteractTarget
 	if target != null:
 		target.interact()
 	results.append("sin_item_duelo_activo=" + str(e1.duel_active))

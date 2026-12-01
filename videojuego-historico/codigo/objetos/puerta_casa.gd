@@ -12,7 +12,7 @@ var _prompt: Label
 
 func _ready() -> void:
 	_prompt = Label.new()
-	_prompt.name = "Prompt"
+	_prompt.name = "Aviso"
 	_prompt.text = prompt_text
 	_prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_prompt.position = Vector2(-64, -84)

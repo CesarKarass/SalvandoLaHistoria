@@ -39,7 +39,7 @@ func _run() -> void:
 		dlg = load("res://datos/dialogos/hidalgo_nivel1_opciones.tres")
 
 	var pause: PauseMenu = (load("res://escenas/interfaz/menus/menu_pausa.tscn") as PackedScene).instantiate() as PauseMenu
-	pause.name = "PauseMenu"
+	pause.name = "MenuPausa"
 	add_child(pause)
 	await get_tree().process_frame
 

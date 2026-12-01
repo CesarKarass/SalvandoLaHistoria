@@ -46,7 +46,7 @@ func _run() -> void:
 	var ow: Node2D = (load("res://escenas/mapa_general/mapa_general.tscn") as PackedScene).instantiate() as Node2D
 	add_child(ow)
 	await get_tree().process_frame
-	var room := ow.get_node_or_null("Mapa/GroundLayer") as TileMapLayer
+	var room := ow.get_node_or_null("Mapa/CapaSuelo") as TileMapLayer
 	if room == null:
 		room = ow.get_node_or_null("Mapa/Room") as TileMapLayer
 	var cells := 0
@@ -56,10 +56,10 @@ func _run() -> void:
 	results.append("overworld_wall_colliders=" + str(
 			ow.get_node_or_null("Mapa/Perimetro") != null
 			or ow.get_node_or_null("Mapa/WallColliders") != null))
-	var buildings := ow.get_node_or_null("Mapa/BuildingsLayer") as Node2D
+	var buildings := ow.get_node_or_null("Mapa/CapaEdificios") as Node2D
 	results.append("overworld_props=" + str(buildings != null and buildings.get_child_count() > 5))
 	results.append("overworld_arquero=" + str(
-			ow.get_node_or_null("Mapa/BuildingsLayer/Event1Entry/ArcoMision") != null))
+			ow.get_node_or_null("Mapa/CapaEdificios/EntradaNivel1/ArcoMision") != null))
 
 	for line: String in results:
 		print("TEST: ", line)

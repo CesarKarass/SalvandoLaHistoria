@@ -49,11 +49,11 @@ var _base_b_x: float = 0.0
 func _ready() -> void:
 	super._ready()
 	_configurar_camara()
-	_duelist_a = get_node_or_null("BuildingsLayer/Duelo/DuelistA") as InteractTarget
-	_duelist_b = get_node_or_null("BuildingsLayer/Duelo/DuelistB") as InteractTarget
-	_hazard = get_node_or_null("DuelHazardZone") as Area2D
+	_duelist_a = get_node_or_null("CapaEdificios/Duelo/DuelistaA") as InteractTarget
+	_duelist_b = get_node_or_null("CapaEdificios/Duelo/DuelistaB") as InteractTarget
+	_hazard = get_node_or_null("ZonaPeligroDuelo") as Area2D
 	_destello = get_node_or_null("Destello") as Sprite2D
-	_campana = get_node_or_null("BuildingsLayer/Campana") as InteractTarget
+	_campana = get_node_or_null("CapaEdificios/Campana") as InteractTarget
 	if _duelist_a != null:
 		_base_a_x = _duelist_a.position.x
 		_duelist_a.activated.connect(_on_duelist_a_activated)
@@ -208,7 +208,7 @@ func interrupt_duel(con_sorpresa: bool = false) -> void:
 		_hazard.set_deferred("monitoring", false)
 		_hazard.set_deferred("monitorable", false)
 	# 3) Todos los ciudadanos pasan a su diálogo post_rescate.
-	var ciudadanos := get_node_or_null("BuildingsLayer/Ciudadanos")
+	var ciudadanos := get_node_or_null("CapaEdificios/Ciudadanos")
 	if ciudadanos != null:
 		for child: Node in ciudadanos.get_children():
 			var npc := child as NPC
@@ -257,7 +257,7 @@ func _on_win() -> void:
 		_hud.show_result("¡Victoria! Hidalgo está a salvo.")
 	_set_player_movable(false)
 	await get_tree().create_timer(1.2).timeout
-	SceneTransition.change_scene("res://escenas/mapa_general/mapa_general.tscn", "SpawnFromEvent1")
+	SceneTransition.change_scene("res://escenas/mapa_general/mapa_general.tscn", "AparicionDesdeNivel1")
 
 func _on_lose() -> void:
 	# Sin temporizador (use_timer = false) no debería ocurrir; se mantiene
@@ -267,4 +267,4 @@ func _on_lose() -> void:
 		_hud.show_result("Derrota... el tiempo se agotó.")
 	_set_player_movable(false)
 	await get_tree().create_timer(1.5).timeout
-	SceneTransition.change_scene("res://escenas/mapa_general/mapa_general.tscn", "SpawnFromEvent1")
+	SceneTransition.change_scene("res://escenas/mapa_general/mapa_general.tscn", "AparicionDesdeNivel1")

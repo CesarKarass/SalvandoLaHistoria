@@ -2,5 +2,5 @@
 
 [ext_resource type="Script" path="res://pruebas/prueba_cierre_dialogo.gd" id="1_test"]
 
-[node name="TestCierreDialogo" type="Node2D"]
+[node name="PruebaCierreDialogo" type="Node2D"]
 script = ExtResource("1_test")

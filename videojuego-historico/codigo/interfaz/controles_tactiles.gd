@@ -100,7 +100,7 @@ func _toggle_pause() -> void:
 	var parent := get_parent()
 	if parent == null:
 		return
-	var pm := parent.get_node_or_null("PauseMenu") as PauseMenu
+	var pm := parent.get_node_or_null("MenuPausa") as PauseMenu
 	if pm != null:
 		pm.toggle()
 

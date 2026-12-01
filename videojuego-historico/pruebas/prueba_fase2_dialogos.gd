@@ -43,7 +43,7 @@ func _run() -> void:
 		await get_tree().physics_frame
 
 	results.append("estado_inicial=" + str(DialogueManager.state))
-	# El aviso de proximidad ya no es la etiqueta "Prompt": es el globo "!"
+	# El aviso de proximidad ya no es la etiqueta de texto (nodo Aviso): es el globo "!"
 	# (npc.gd: _set_indicator_visible), con el "!" de texto como respaldo.
 	var globo: CanvasItem = npc._indicator_sprite if npc._indicator_sprite != null else npc._indicator
 	results.append("indicador_visible=" + str(globo != null and globo.visible))

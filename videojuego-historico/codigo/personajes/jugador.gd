@@ -33,7 +33,7 @@ var _nearest: Area2D = null
 var is_sitting: bool = false
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
-@onready var interaction_area: Area2D = $InteractionArea
+@onready var interaction_area: Area2D = $AreaInteraccion
 
 var _sprite_base_y: float = 0.0
 var _sit_tween: Tween = null

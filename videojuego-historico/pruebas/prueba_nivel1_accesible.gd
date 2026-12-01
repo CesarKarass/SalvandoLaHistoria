@@ -13,9 +13,9 @@ const RADIO_JUGADOR := 10.0        ## CircleShape2D del Player
 const RADIO_INTERACCION := 36.0    ## InteractionArea del Player
 const CAPA_MUROS := 2
 
-const OBJETIVOS: Array[String] = ["DuelistA", "DuelistB", "Hidalgo", "Campana", "Sacristan",
-	"MujerMorada", "DonTomas", "Mateo", "VecinoAsustado", "DonaClara", "PickupBolsa",
-	"PickupCubeta", "BancoSur1", "BancoNorte1", "Secreto"]
+const OBJETIVOS: Array[String] = ["DuelistaA", "DuelistaB", "Hidalgo", "Campana", "Sacristan",
+	"MujerMorada", "DonTomas", "Mateo", "VecinoAsustado", "DonaClara", "RecogibleBolsa",
+	"RecogibleCubeta", "BancaFuenteSur1", "BancaFuenteOeste", "Secreto"]
 
 func _ready() -> void:
 	_run()
@@ -39,7 +39,7 @@ func _run() -> void:
 		for forma in sb.find_children("*", "CollisionShape2D", false, false):
 			_marcar(forma as CollisionShape2D, bloqueada, ancho, alto)
 
-	var spawn := (e1.get_node("Spawns/SpawnDefault") as Node2D).global_position
+	var spawn := (e1.get_node("PuntosDeAparicion/AparicionInicial") as Node2D).global_position
 	var alcanzable := _recorrer(_celda_de(spawn), bloqueada, ancho, alto)
 	results.append("spawn_libre=" + str(alcanzable.size() > 0))
 	results.append("spawn_dentro_del_mapa=" + str(limites.has_point(spawn)))

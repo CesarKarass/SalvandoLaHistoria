@@ -10,7 +10,7 @@ extends Area2D
 ## Escala del sprite en el mapa (para encajar props con el resto de la escena).
 @export var sprite_scale: Vector2 = Vector2.ONE
 
-@onready var _prompt: Label = $Prompt
+@onready var _prompt: Label = $Aviso
 @onready var _sprite: Sprite2D = $Sprite2D
 
 func _ready() -> void:

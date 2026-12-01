@@ -40,7 +40,7 @@ func _process(_delta: float) -> void:
 		if DialogueManager.state != DialogueManager.State.IDLE:
 			return
 		# Esc cierra primero la mochila, sin abrir dos menús a la vez.
-		var inventory_ui := get_parent().get_node_or_null("InventoryUI")
+		var inventory_ui := get_parent().get_node_or_null("Maletin")
 		if inventory_ui != null and inventory_ui.has_method("is_open") and inventory_ui.call("is_open"):
 			inventory_ui.call("close")
 			return

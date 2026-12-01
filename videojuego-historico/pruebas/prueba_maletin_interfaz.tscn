@@ -2,5 +2,5 @@
 
 [ext_resource type="Script" path="res://pruebas/prueba_maletin_interfaz.gd" id="1_test"]
 
-[node name="TestSuitcaseUI" type="Node"]
+[node name="PruebaMaletinInterfaz" type="Node"]
 script = ExtResource("1_test")

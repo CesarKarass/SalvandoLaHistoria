@@ -9,7 +9,7 @@ signal activated
 ## Textura opcional: si se define, se usa en lugar del cuadrado placeholder.
 @export var sprite_texture: Texture2D
 
-@onready var _prompt: Label = $Prompt
+@onready var _prompt: Label = $Aviso
 @onready var _sprite: Sprite2D = $Sprite2D
 
 func _ready() -> void:

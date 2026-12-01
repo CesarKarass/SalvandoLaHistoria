@@ -2,6 +2,6 @@
 
 [ext_resource type="Script" path="res://codigo/interfaz/capa_transicion.gd" id="1_tl"]
 
-[node name="TransitionLayer" type="CanvasLayer"]
+[node name="CapaTransicion" type="CanvasLayer"]
 layer = 100
 script = ExtResource("1_tl")

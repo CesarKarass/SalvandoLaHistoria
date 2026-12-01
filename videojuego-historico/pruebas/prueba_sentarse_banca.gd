@@ -25,8 +25,8 @@ func _run() -> void:
 	add_child(e1)
 	await get_tree().process_frame
 
-	var player := e1.find_child("Player", true, false) as Player
-	var banco := e1.find_child("BancoSur1", true, false) as BenchZone
+	var player := e1.find_child("Jugador", true, false) as Player
+	var banco := e1.find_child("BancaFuenteSur1", true, false) as BenchZone
 	results.append("hay_jugador=" + str(player != null))
 	results.append("hay_banca=" + str(banco != null))
 	if player == null or banco == null:
@@ -49,7 +49,7 @@ func _run() -> void:
 			func() -> bool: return absf(player.sprite.position.y - base_y) < 0.5)))
 
 	# --- 3) Vuelve a sentarse en otra banca (una de las del lado de la fuente) ---
-	var banco2 := e1.find_child("BancoNorte1", true, false) as BenchZone
+	var banco2 := e1.find_child("BancaFuenteOeste", true, false) as BenchZone
 	if banco2 != null:
 		player.global_position = banco2.global_position
 		results.append("segunda_banca=" + str(await _esperar(

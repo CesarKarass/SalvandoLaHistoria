@@ -54,10 +54,10 @@ func _initialize() -> void:
 	_rng.seed = 1810
 	var empaquetada := load(ESCENA) as PackedScene
 	_raiz = empaquetada.instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE) as Node2D
-	_suelo = _raiz.get_node("GroundLayer") as TileMapLayer
+	_suelo = _raiz.get_node("CapaSuelo") as TileMapLayer
 	_fuente_id = _suelo.tile_set.get_source_id(0)
 
-	var capa := _raiz.get_node("BuildingsLayer") as Node2D
+	var capa := _raiz.get_node("CapaEdificios") as Node2D
 	var previo := capa.get_node_or_null("Generado")
 	if previo != null:
 		capa.remove_child(previo)
@@ -133,6 +133,7 @@ func _cuerpo(padre: Node, nombre: String, rect_mundo: Rect2) -> StaticBody2D:
 	cuerpo.collision_mask = 0
 	cuerpo.position = rect_mundo.get_center()
 	var forma := CollisionShape2D.new()
+	forma.name = "Colision"          # sin nombre, Godot pone "@CollisionShape2D@92"
 	var rect := RectangleShape2D.new()
 	rect.size = rect_mundo.size
 	forma.shape = rect
@@ -239,7 +240,7 @@ func _construcciones(padre: Node) -> void:
 	_asignar_dueno(c)
 	# Manzana norte y fila norte.
 	_construccion(c, "Cantina", 500, 322, 665, 492)
-	_construccion(c, "Saloon", 835, 125, 925, 250)
+	_construccion(c, "Salon", 835, 125, 925, 250)
 	_construccion(c, "CasaVerde", 985, 135, 1075, 245, true)
 	_construccion(c, "CasaAmarilla", 1085, 150, 1220, 240)
 	# Manzana noroeste.
@@ -352,12 +353,12 @@ func _mover(capa: Node, ruta: String, pos: Vector2) -> void:
 func _acomodar_edificios(capa: Node) -> void:
 	_mover(capa, "Taller", D(500, 248))
 	_mover(capa, "Posada", D(597, 250))
-	_mover(capa, "CasaN1", D(724, 250))
+	_mover(capa, "CasaFilaNorte", D(724, 250))
 	_mover(capa, "Parroquia", D(1057, 542))      # "NPC interacción": el sacristán
-	_mover(capa, "CasaS2B", D(755, 522))         # mercado
-	_mover(capa, "CasaS2", D(868, 522))          # farmacia
+	_mover(capa, "Mercado", D(755, 522))         # mercado
+	_mover(capa, "Farmacia", D(868, 522))          # farmacia
 	_mover(capa, "Almacen", D(107, 420))
-	_mover(capa, "CasaS1", D(107, 532))
+	_mover(capa, "CasaAdobeOeste", D(107, 532))
 
 
 func _acomodar_plaza(capa: Node) -> void:
@@ -368,12 +369,12 @@ func _acomodar_plaza(capa: Node) -> void:
 		_mover(capa, p[0], D(p[1], p[2]))
 	# Bancas a los lados y al sur de la fuente. Las del sur no tenían ni sprite
 	# ni colisión: se les copian los de las del norte.
-	_mover(capa, "BancoNorte1", D(515, 585))
-	_mover(capa, "BancoNorte2", D(645, 585))
-	_mover(capa, "BancoSur1", D(545, 645))
-	_mover(capa, "BancoSur2", D(615, 645))
-	var modelo := capa.get_node("BancoNorte1")
-	for nombre: String in ["BancoSur1", "BancoSur2"]:
+	_mover(capa, "BancaFuenteOeste", D(515, 585))
+	_mover(capa, "BancaFuenteEste", D(645, 585))
+	_mover(capa, "BancaFuenteSur1", D(545, 645))
+	_mover(capa, "BancaFuenteSur2", D(615, 645))
+	var modelo := capa.get_node("BancaFuenteOeste")
+	for nombre: String in ["BancaFuenteSur1", "BancaFuenteSur2"]:
 		var banca := capa.get_node(nombre)
 		for hijo in modelo.get_children():
 			if banca.get_node_or_null(NodePath(hijo.name)) == null:
@@ -384,9 +385,9 @@ func _acomodar_plaza(capa: Node) -> void:
 	# Duelo ("Personajes 1 y 2"): al norte de la fuente, frente a la cantina.
 	var hidalgo := D(578, 528)
 	_mover(capa, "Duelo/Hidalgo", hidalgo)
-	_mover(capa, "Duelo/DuelistA", hidalgo + Vector2(-48, 0))
-	_mover(capa, "Duelo/DuelistB", hidalgo + Vector2(48, 0))
-	(_raiz.get_node("DuelHazardZone") as Node2D).position = hidalgo
+	_mover(capa, "Duelo/DuelistaA", hidalgo + Vector2(-48, 0))
+	_mover(capa, "Duelo/DuelistaB", hidalgo + Vector2(48, 0))
+	(_raiz.get_node("ZonaPeligroDuelo") as Node2D).position = hidalgo
 	(_raiz.get_node("Destello") as Node2D).position = hidalgo
 
 	# Campana junto a la parroquia.
@@ -402,12 +403,12 @@ func _acomodar_personas(capa: Node) -> void:
 	_mover(capa, c + "VecinoAsustado", D(600, 935))   # NPC con objeto (la cubeta)
 	_mover(capa, c + "DonaClara", D(830, 545))        # frente al mercado y la farmacia
 	# Objetos.
-	_mover(capa, "PickupBolsa", D(425, 175))          # "lugar del objeto"
-	_mover(capa, "PickupCubeta", D(625, 948))         # junto al NPC con objeto
+	_mover(capa, "RecogibleBolsa", D(425, 175))          # "lugar del objeto"
+	_mover(capa, "RecogibleCubeta", D(625, 948))         # junto al NPC con objeto
 	# Entrada al nivel: el camino del borde este.
 	var entrada := D(1955, 585)
-	(_raiz.get_node("Spawns/SpawnDefault") as Node2D).position = entrada
-	_mover(capa, "Player", entrada)
+	(_raiz.get_node("PuntosDeAparicion/AparicionInicial") as Node2D).position = entrada
+	_mover(capa, "Jugador", entrada)
 
 
 func _decoracion(capa: Node, generado: Node) -> void:
@@ -472,7 +473,7 @@ func _sin_escalas(capa: Node) -> void:
 	var destello := _raiz.get_node_or_null("Destello") as Sprite2D
 	if destello != null:
 		destello.scale = Vector2.ONE
-	for ruta: String in ["PickupBolsa", "PickupCubeta"]:
+	for ruta: String in ["RecogibleBolsa", "RecogibleCubeta"]:
 		var pickup := capa.get_node_or_null(ruta)
 		if pickup != null:
 			pickup.set("sprite_scale", Vector2.ONE)

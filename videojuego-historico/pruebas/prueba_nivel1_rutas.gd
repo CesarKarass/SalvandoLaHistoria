@@ -34,12 +34,12 @@ func _run() -> void:
 	var e1: Event1 = _nueva_instancia()
 	await _esperar(3)
 
-	var a: InteractTarget = e1.find_child("DuelistA", true, false) as InteractTarget
-	var b: InteractTarget = e1.find_child("DuelistB", true, false) as InteractTarget
+	var a: InteractTarget = e1.find_child("DuelistaA", true, false) as InteractTarget
+	var b: InteractTarget = e1.find_child("DuelistaB", true, false) as InteractTarget
 	var hidalgo: NPC = e1.find_child("Hidalgo", true, false) as NPC
-	var hazard: Area2D = e1.find_child("DuelHazardZone", true, false) as Area2D
+	var hazard: Area2D = e1.find_child("ZonaPeligroDuelo", true, false) as Area2D
 	var campana: InteractTarget = e1.find_child("Campana", true, false) as InteractTarget
-	var player: Player = e1.find_child("Player", true, false) as Player
+	var player: Player = e1.find_child("Jugador", true, false) as Player
 
 	results.append("duelistas=" + str(a != null and b != null))
 	results.append("hidalgo_centro=" + str(hidalgo != null
@@ -49,7 +49,7 @@ func _run() -> void:
 	results.append("campana=" + str(campana != null))
 	results.append("sin_temporizador=" + str(not e1.use_timer))
 
-	var ciudadanos: Node = e1.get_node("BuildingsLayer/Ciudadanos")
+	var ciudadanos: Node = e1.get_node("CapaEdificios/Ciudadanos")
 	var con_dos: int = 0
 	for child: Node in ciudadanos.get_children():
 		var npc := child as NPC
@@ -115,7 +115,7 @@ func _run() -> void:
 	Inventory.select(0)
 	var e1b: Event1 = _nueva_instancia()
 	await _esperar(3)
-	var b1: InteractTarget = e1b.find_child("DuelistB", true, false) as InteractTarget
+	var b1: InteractTarget = e1b.find_child("DuelistaB", true, false) as InteractTarget
 	b1.interact()
 	results.append("ruta_b1_duelo_parado=" + str(not e1b.duel_active))
 	results.append("ruta_b1_etapa=" + str(e1b._stage == "sorpresa"))
@@ -143,8 +143,8 @@ func _run() -> void:
 	GameManager.set_flag("duel_b_calmed", false)
 	var e1d: Event1 = _nueva_instancia()
 	await _esperar(3)
-	var da: InteractTarget = e1d.find_child("DuelistA", true, false) as InteractTarget
-	var db: InteractTarget = e1d.find_child("DuelistB", true, false) as InteractTarget
+	var da: InteractTarget = e1d.find_child("DuelistaA", true, false) as InteractTarget
+	var db: InteractTarget = e1d.find_child("DuelistaB", true, false) as InteractTarget
 
 	da.interact()
 	await _esperar(2)

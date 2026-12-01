@@ -12,15 +12,15 @@ Estas reglas existen para que cuatro personas (y la IA que usen) trabajen igual,
 ## 0. Las 10 reglas que no se rompen
 
 1. **El mundo se dibuja con tiles de 16×16 y se ve a escala entera.** La cámara del mundo usa `zoom = Vector2(2, 2)`, nunca 1.85 ni 1.45.
-2. **Un pixel del arte = un pixel del juego.** Ningún sprite lleva `scale` distinto de 1 (hoy hay macetas a 0.7, arbustos a 0.9 y el Overworld a 0.78×1.15). Si algo se ve grande, se redibuja más chico.
+2. **Un pixel del arte = un pixel del juego.** Ningún sprite lleva `scale` distinto de 1 (el Nivel 1 ya lo cumple; en el mapa general todavía hay terreno escalado a 0.78×1.15). Si algo se ve grande, se redibuja más chico.
 3. **Una sola tabla de alturas de personajes** (sección 2.1), para que Hidalgo no mida 36 px en un nivel y 61 en otro.
 4. **Sólo se usan colores de la paleta oficial del GDD**, guardada en Pixelorama como paleta del proyecto.
 5. **Todo GDScript va tipado.** Ya lo cumplen al 100 %: no se pierde.
 6. **Guía de estilo oficial de GDScript** (tabs, snake_case, señales en pasado). También se cumple hoy.
 7. **Llamadas hacia abajo, señales hacia arriba.** Sin `get_parent().get_parent()` ni rutas a `/root/` fuera de los autoloads.
 8. **Nadie trabaja directo en `main`.** Se trabaja en `desarollo` o en una rama propia, con revisión de otro integrante antes de pasar a `main`.
-9. **Dos personas no editan la misma escena `.tscn` al mismo tiempo.** `event1.tscn` tiene más de 1,000 líneas: es la que más se va a chocar.
-10. **Nada está «terminado» sin correr las pruebas de `tests/`** y sin probarlo en el juego (sección 9).
+9. **Dos personas no editan la misma escena `.tscn` al mismo tiempo.** La del Nivel 1 (`nivel_01_plaza_dolores.tscn`) es la más grande: es la que más se va a chocar.
+10. **Nada está «terminado» sin correr las pruebas de `pruebas/`** y sin probarlo en el juego (sección 9).
 
 ---
 
@@ -29,7 +29,7 @@ Estas reglas existen para que cuatro personas (y la IA que usen) trabajen igual,
 | Concepto | Qué es | Valor en este juego |
 |---|---|---|
 | **Pixel del arte** | El cuadrito más chico que dibuja la diseñadora en Pixelorama. | 1 px |
-| **Tile** | El bloque con que se arma el mapa. | 16×16 (`colonial_tileset`) |
+| **Tile** | El bloque con que se arma el mapa. | 16×16 (`arte/tilesets/tileset_colonial.tres`) |
 | **Lienzo del sprite** | El tamaño del archivo. **No es lo que mide el personaje.** | 64×64 por cuadro |
 | **Altura real** | Lo que ocupa el dibujo dentro del lienzo. | NPC adulto ~38–44 px (≈ 2.5 tiles) |
 | **Viewport** | La resolución con la que Godot arma la pantalla. | 960×540 |
@@ -56,7 +56,7 @@ No hay datos oficiales públicos de su resolución interna. En internet circula 
 - Vista de 3/4.
 - Paleta controlada.
 
-Con el zoom actual de 1.85, el Nivel 1 enseña unos 519×292 pixeles del arte, **muy cerca de los 480×270 típicos de un juego así**. El problema no es el tamaño elegido, es que 1.85 no es entero (ver sección 3).
+Con el zoom de 2, el Nivel 1 enseña 480×270 pixeles del arte, **los típicos de un juego así**. Antes usaba 1.85 (unos 519×292): el tamaño estaba bien, el problema era que 1.85 no es entero (ver sección 3).
 
 Para medir Moonlighter ustedes mismos:
 
@@ -72,28 +72,28 @@ Para medir Moonlighter ustedes mismos:
 
 | Elemento | Lienzo | Tamaño real | Hoy en el proyecto |
 |---|---|---|---|
-| Tile de mapa | 16×16 | 16×16 | ✔ `colonial_tileset` (generado en `tools/generate_colonial_assets.py`) |
-| Tile de 64×64 (`village_tileset`) | — | — | ✖ Otra escala. Retirarlo o redibujarlo a 16 |
+| Tile de mapa | 16×16 | 16×16 | ✔ `arte/tilesets/tileset_colonial.tres` (generado con `herramientas/generar_arte_colonial.py`) |
 | Protagonista (estudiante, adolescente) | 64×64 | **~38–40 px** de alto | Hoy mide 43–46 px: es más alto que los adultos |
 | Adultos (Hidalgo, Juárez, Morales…) | 64×64 | **~40–44 px** | Los de la plaza miden 36–39 ✔ |
-| Personajes en hoja antigua (`assets/sprites/Sprites Miguel Hidalgo.png`, `B-J…`, `M-H…`) | 64×64 | Miden ~61 px | ✖ Escala vieja: redibujar o retirar |
 | Animación de caminar | 8 cuadros de 64×64 → hoja de 512×64 por dirección | | ✔ Así están los de la plaza y el jugador |
-| Objetos chicos (cubeta, bolsa, costal) | Lienzo justo o 32×32 | 12–24 px | Hay dos cubetas (64×25 y 32×36): dejar una |
+| Objetos chicos (cubeta, bolsa, costal) | Lienzo justo o 32×32 | 12–24 px | ✔ (`arte/objetos/`) |
 | Mobiliario (banca, farola, barril) | Múltiplos de 16 | Su tamaño real | ✔ en general |
-| Casas e iglesia | 128 de ancho | 128×77 a 128×176 | ✔ |
-| Retratos de diálogo | 64×64 | Cara y hombros | ✔ `assets/portraits/` |
-| Íconos del maletín | 16×16 de arte por celda | Un objeto de 2×1 celdas = 32×16 | ✖ Hoy: pistola 110×42, escopeta 166×38… tamaños libres y objetos que no son del juego |
-| Overworld | Una ilustración del tamaño de lo que se ve | Sin deformarla | ✖ Escalada a 0.78×1.15 (aplastada) |
+| Casas e iglesia | 128 de ancho | 128×77 a 128×176 | ✔ (`arte/edificios/`); para la proporción del plano del Nivel 1 harían falta más grandes |
+| Retratos de diálogo | 64×64 | Cara y hombros | ✔ `arte/personajes/retratos/` |
+| Íconos del maletín | 16×16 de arte por celda | Un objeto de 2×1 celdas = 32×16 | ✖ Hoy sólo hay de bolsa y mapa (`arte/objetos/iconos/`), con tamaños libres |
+| Mapa general (overworld) | Una ilustración del tamaño de lo que se ve | Sin deformarla | ✖ Escalada a 0.78×1.15 (aplastada) |
+
+La escala vieja (personajes de ~61 px, tiles de 64×64) ya se retiró del proyecto (diciembre de 2026, ver `docs/renombrado.md`).
 
 **Alturas, una sola tabla:** de los adultos a los niños, de mayor a menor, y el estudiante entre un adulto y un niño. Cada personaje nuevo se compara junto a Hidalgo antes de animarlo.
 
 ### 2.2 Paleta
 
 - La paleta del GDD (sepia, terracota, cempasúchil, obsidiana, más verdes y pieles) se guarda como paleta del proyecto en Pixelorama.
-- Se exporta también a `assets/paleta/salvando_la_historia.gpl`.
-- `tools/generate_colonial_assets.py` debe leer esa misma paleta para no tener los colores repetidos en dos lugares.
+- Se exporta también a `arte/paleta/salvando_la_historia.gpl`.
+- `herramientas/generar_arte_colonial.py` debe leer esa misma paleta para no tener los colores repetidos en dos lugares.
 - Por tono: 3 o 4 pasos (sombra, base, luz y brillo). La luz viene siempre de arriba a la izquierda.
-- Los personajes de la plaza usan 18 colores. El `Personaje.png` antiguo usa 85: señal de que no respeta la paleta.
+- Los personajes de la plaza usan 18 colores. Uno de 85 colores (como el `Personaje.png` viejo, ya retirado) es señal de que no respeta la paleta.
 - Fondo con menos contraste que los personajes y los objetos que se pueden usar. Los objetos interactivos llevan contorno o brillo.
 
 ### 2.3 Reglas de dibujo
@@ -108,24 +108,12 @@ Para medir Moonlighter ustedes mismos:
 
 ### 2.4 Archivos de arte
 
-- Fuente en **Pixelorama** (`.pxo`), junto a su PNG: `…/pixelorama/` y `…/png/`, como ya hace `N1salvando_la_historia_plaza`.
-- **Nombres en snake_case, sin espacios, acentos ni apóstrofos.** Linux y Android distinguen mayúsculas y los espacios rompen rutas. Pendientes de renombrar **desde el editor de Godot**, que actualiza las referencias:
-  - `assets/sprites/NPC'S/` → `assets/sprites/npc/`
-  - `B-J Caminando Derecha.png` → `npc_juarez_caminar_derecha.png`
-  - `M-H Caminando hacia abajo.png` → `npc_hidalgo_caminar_abajo.png`
-  - `Caminos.png`, `Personaje.png`, `Sprites Miguel Hidalgo.png` → snake_case
-  - `casa_este_L` → `casa_este_l`
-  - `Accest_Dialago_Prueba1` → `assets_dialogo_prueba1`
-  - `N1salvando_la_historia_plaza` → `n1_plaza_dolores`
-- Prefijos para lo nuevo:
-  - `pj_` protagonista
-  - `npc_` personajes no jugables
-  - `obj_` objeto del mundo
-  - `ico_` ícono del maletín
-  - `tile_` tileset
-  - `ret_` retrato
-  - `fx_` efecto
-  - `ui_` interfaz
+- El PNG va en su carpeta por tipo (`arte/personajes/npc/`, `arte/edificios/`, `arte/decoracion/`, `arte/objetos/`, `arte/efectos/`, `arte/interfaz/`…) y su fuente **Pixelorama** (`.pxo`), con el mismo nombre, en la subcarpeta `pixelorama/`.
+- **Nombres en español, snake_case, sin espacios, acentos ni apóstrofos**, que digan qué es: `casa_oeste_media.png`, `mateo_caminar_8_cuadros.png`. Linux y Android distinguen mayúsculas y los espacios rompen rutas. (Los nombres viejos como `B-J Caminando Derecha.png` o `NPC'S/` ya se corrigieron; tabla en `docs/renombrado.md`.)
+- El tipo lo da la carpeta; sólo llevan prefijo:
+  - `retrato_` los retratos de diálogo (`retrato_hidalgo.png`)
+  - `icono_` los íconos del maletín (`icono_bolsa_monedas.png`)
+  - `tileset_` los tilesets
 
 ---
 
@@ -142,12 +130,11 @@ Lo que falta o hay que cambiar:
 
 | Ajuste | Hoy | Debe ser | Por qué |
 |---|---|---|---|
-| Zoom de la cámara del mundo (`event1.gd` `CAM_ZOOM`, `level_base.gd` `camera_zoom`) | 1.85 | **2.0** | Con 1.85 unos pixeles miden 2 de pantalla y otros 1: el arte «tiembla» al caminar. A 2 se ven 480×270 de arte, casi lo mismo de hoy |
+| Zoom de la cámara del mundo (`CAM_ZOOM` del Nivel 1, `camera_zoom` de `codigo/niveles/nivel_base.gd`) | ✔ Ya es **2.0** (antes 1.85) | **2.0** | Con 1.85 unos pixeles medían 2 de pantalla y otros 1: el arte «temblaba» al caminar |
 | `display/window/stretch/scale_mode` | (fraccional) | `integer` | 1280×720 no es múltiplo entero de 960×540 (es ×1.33): se deforman los pixeles |
 | `display/window/size/window_width_override` / `height` | 1280×720 | 1920×1080, o sin override y ventana maximizada | Escala ×2 exacta en monitores Full HD |
 | `rendering/2d/snap/snap_2d_vertices_to_pixel` | — | activado | Complementa el snap de transformaciones |
 | `display/window/stretch/aspect` | `expand` | se queda en `expand` | En celulares de 19.5:9 llena la pantalla. La cámara ya tiene límites |
-| Prueba `tests/test_event1_rutas.gd` | Comentario de «zoom 1.45» | Actualizarlo | El zoom real ya es 1.85; al pasar a 2, que la prueba lo verifique |
 
 **Monitores de 1366×768** (laptops escolares): con la escala `integer` el juego sale a ×1 (960×540) con un borde. Es preferible a deformar los pixeles. Si molesta, se puede ofrecer en Opciones «pantalla completa estirada» como elección del jugador.
 
@@ -157,18 +144,33 @@ Lo que falta o hay que cambiar:
 
 ## 4. Estructura del proyecto
 
-La estructura actual ya es buena: `autoload/`, `scenes/`, `scripts/`, `resources/`, `inventario/`, `assets/`, `tests/` y `tools/`. Reglas para seguirla:
+Desde diciembre de 2026 todo está en español y agrupado por tipo (lo que cambió y dónde quedó cada cosa: `docs/renombrado.md`):
+
+```
+videojuego-historico/
+├── addons/      plugins de terceros (Godot exige este nombre)
+├── globales/    autoloads: gestor_juego.gd, gestor_dialogos.gd, inventario_global.gd…
+├── escenas/
+│   ├── niveles/nivel_01_plaza_dolores/   escena y script del Nivel 1
+│   ├── mapa_general/                     overworld y su terreno
+│   ├── personajes/{jugador,npc}/
+│   ├── objetos/                          objeto recogible
+│   └── interfaz/{menus,maletin,dialogo,hud,controles_tactiles,transicion}/
+├── codigo/      scripts que no van junto a una escena (niveles, personajes, objetos, dialogos, maletin, interfaz)
+├── datos/       recursos .tres: dialogos/, objetos/, jugador/, interfaz/
+├── arte/        PNG por tipo (personajes, edificios, decoracion, objetos, efectos, tilesets, interfaz) + pixelorama/
+├── sonido/      efectos/ y musica/
+├── pruebas/     prueba_*.tscn
+└── herramientas/ construir_nivel1.gd y scripts de Python
+```
 
 - Lo nuevo va **junto a lo de su mismo tipo**:
-  - Escena de nivel en `scenes/events/eventN/` y su script al lado (como `event1.gd`).
-  - NPC en `scenes/npc/`.
-  - Datos de objetos en `resources/items/`.
-- Carpetas que se deben limpiar (decisión del equipo, desde el editor):
-  - `v4/`: contiene el sprite del jugador. Moverla a `assets/sprites/player/`.
-  - `resources/menuv0.2/png_respaldo/` y `preview/salidas/`: son respaldos. Sacarlos del repo (ya están en el historial de Git).
-  - `assets/sprites/` vs `assets/N1salvando_la_historia_plaza/` vs `assets/props/` vs `assets/sprites/props/`: elegir **una** carpeta por tipo de asset.
-- Una escena = una responsabilidad. `event1.tscn` (1,000 líneas) conviene partirla en sub-escenas: plaza, NPCs, props y HUD. Así dos personas pueden trabajar el nivel sin chocar.
-- Cada script se llama igual que su escena, en snake_case. Excepción heredada: `InventoryDemo.tscn`; renombrarla.
+  - Nivel nuevo en `escenas/niveles/nivel_0N_nombre/`, con su script al lado (como `nivel_01_plaza_dolores.gd`).
+  - NPC en `escenas/personajes/npc/`; sus diálogos en `datos/dialogos/<npc>_antes_del_rescate.tres` y `_despues_del_rescate.tres`.
+  - Datos de objetos en `datos/objetos/`.
+- Los nombres dicen qué es cada cosa: archivos en snake_case (`menu_pausa.tscn`), nodos en PascalCase (`Mercado`, `BancaFuenteSur1`, `ZonaPeligroDuelo`). Nada de `CasaS2B` o `test_phase3`.
+- Una escena = una responsabilidad. La del Nivel 1 conviene partirla en sub-escenas (plaza, NPCs, props), para que dos personas puedan trabajar el nivel sin chocar.
+- Cada script se llama igual que su escena, en snake_case.
 
 ---
 
@@ -185,7 +187,8 @@ Revisión del 1-dic-2026:
 
 | Elemento | Convención | Ejemplo |
 |---|---|---|
-| Archivos y carpetas | snake_case | `inventory_grid.gd` |
+| Archivos y carpetas | snake_case, en español | `cuadricula_maletin.gd` |
+| Nodos | PascalCase, en español | `CapaEdificios`, `DuelistaA` |
 | Clases | PascalCase con `class_name` | `class_name Event1` |
 | Variables y funciones | snake_case | `tiempo_restante` |
 | Constantes y enums | SCREAMING_SNAKE_CASE | `const CAM_ZOOM := Vector2(2, 2)` |
@@ -193,15 +196,15 @@ Revisión del 1-dic-2026:
 | Privado | guion bajo | `var _duel_tw: Tween` |
 
 - Activar en la configuración `debug/gdscript/warnings/untyped_declaration` = *Warn*, para que lo nuevo siga tipado sin depender de la memoria de nadie.
-- **Idioma:** hoy se mezcla (`Event1`, `level_base`, `_limpiar_dialogos`). Regla para lo nuevo: términos del juego en español (`maletin`, `barricada`, `duelo`) y términos técnicos de Godot en inglés. No se renombra lo existente sólo por esto.
+- **Idioma:** carpetas, archivos y nodos en español. Las clases y los autoloads que ya existían conservan su nombre en inglés (`Player`, `Event1`, `GameManager`…) para no reescribir todo el código; en `docs/renombrado.md` está en qué archivo vive cada uno. En código nuevo: términos del juego en español (`maletin`, `barricada`, `duelo`) y términos técnicos de Godot en inglés.
 - Sin números mágicos: zoom, tiempos, velocidades (`speed = 150.0`) y tamaños como constantes o `@export`.
 
 ### 5.2 Arquitectura
 
 - **Autoloads actuales:** `GameManager`, `UISkin`, `Settings`, `DialogueManager`, `Inventory` y `SceneTransition`. No se agregan más sin acordarlo; lo nuevo va como nodo o recurso.
-- **Inventario:** ya está separado en estado (`autoload/inventory.gd`, cuadrícula de 8×6) y vista (`inventario/UI`, `inventory_grid.gd`), según `INTEGRACION_INVENTARIO.md`. Mantener esa separación y sus pruebas (`test_spatial_inventory`, `test_suitcase_ui`, `test_inventory_improvements`).
-- **Datos fuera del código:** objetos como `Resource` en `resources/items/` (id, tamaño en celdas, si rota, resiste fuego…). Diálogos como recursos y no como textos dentro de los scripts.
-- **Niveles:** heredan de `scripts/level_base.gd`. Las condiciones de victoria y derrota viven en el script del nivel y avisan a `GameManager`.
+- **Maletín (inventario):** ya está separado en estado (`globales/inventario_global.gd`, cuadrícula de 8×6) y vista (`escenas/interfaz/maletin/`, `codigo/maletin/`), según `docs/maletin_integracion.md`. Mantener esa separación y sus pruebas (`prueba_maletin_cuadricula`, `prueba_maletin_interfaz`, `prueba_maletin_mejoras`).
+- **Datos fuera del código:** objetos como `Resource` en `datos/objetos/` (id, tamaño en celdas, si rota, resiste fuego…). Diálogos como recursos en `datos/dialogos/` y no como textos dentro de los scripts.
+- **Niveles:** heredan de `codigo/niveles/nivel_base.gd`. Las condiciones de victoria y derrota viven en el script del nivel y avisan a `GameManager`.
 - **Máquinas de estados** (el Pípila, el tren): `enum` + `match`. Nada de cadenas de `if` con banderas.
 - **Entrada:** sólo acciones del Input Map (`move_*`, `interact`, `inventory`, `confirm`, `cancel`, `quick_1..4`) y sus equivalentes táctiles.
 - **Guardado** en `user://`.
@@ -214,28 +217,28 @@ El GDD describe la técnica con nombres de Unity. El proyecto ya usa los de Godo
 |---|---|
 | `SceneManager.LoadSceneAsync` | Autoload `SceneTransition` (`ResourceLoader.load_threaded_request`) |
 | GameManager Singleton | Autoload `GameManager` |
-| ScriptableObject | `Resource` `.tres` (`resources/items/`) |
+| ScriptableObject | `Resource` `.tres` (`datos/objetos/`) |
 | `BoxCollider2D` con `isTrigger` / `OnTriggerStay2D` | `Area2D` + `body_entered` / `Timer` |
 | `Destroy(gameObject)` | `queue_free()` |
-| `IPointerDownHandler` / `IDragHandler` | `_gui_input` y `_get_drag_data` / `_can_drop_data` / `_drop_data` (`inventory_grid.gd`) |
+| `IPointerDownHandler` / `IDragHandler` | `_gui_input` y `_get_drag_data` / `_can_drop_data` / `_drop_data` (`codigo/maletin/cuadricula_maletin.gd`) |
 | `IEnumerator` / corrutinas | `await get_tree().create_timer(t).timeout` / `Timer` / `Tween` |
 | `NavMeshAgent` / A* | `AStarGrid2D` o `NavigationAgent2D` |
 | `Input.GetButtonDown("Interact")` | `Input.is_action_just_pressed("interact")` |
-| Animator Controller | `AnimatedSprite2D` + `SpriteFrames` (`player_frames_v4.tres`) |
+| Animator Controller | `AnimatedSprite2D` + `SpriteFrames` (`datos/jugador/animaciones_jugador.tres`) |
 | `transform.Translate` por waypoints | `Path2D` + `PathFollow2D` (el tren del nivel 4) |
-| Tilemap por capas | `TileMapLayer` (`GroundLayer`, …) |
+| Tilemap por capas | `TileMapLayer` (`CapaSuelo`, …) |
 
 ---
 
 ## 6. Calidad y pruebas
 
-- **Las pruebas actuales se quedan.** Son escenas en `tests/` que se corren con:
+- **Las pruebas actuales se quedan.** Son escenas en `pruebas/` que se corren con:
   ```
-  godot --headless --path videojuego-historico res://tests/test_event1_rutas.tscn
+  godot --headless --path videojuego-historico res://pruebas/prueba_nivel1_rutas.tscn
   ```
-  Hay 17, que cubren inventario, diálogos, fases y el Nivel 1.
-- Regla: **cada nivel nuevo trae su `test_eventN_*.gd`** con sus rutas de victoria y derrota, igual que el Nivel 1.
-- **Siguiente paso recomendado:** un script `tests/correr_todo` (o un pequeño runner) que ejecute todas las pruebas y diga cuáles fallan, para no correrlas una por una. Más adelante pueden migrar a GUT o gdUnit4 si quieren reportes; no es obligatorio.
+  Hay 17, que cubren maletín, diálogos, menús, controles táctiles, fases y el Nivel 1.
+- Regla: **cada nivel nuevo trae su `prueba_nivelN_rutas.gd`** con sus rutas de victoria y derrota, y una `prueba_nivelN_accesible.gd` que compruebe que todo se alcanza desde la entrada, igual que el Nivel 1.
+- **Siguiente paso recomendado:** un script `pruebas/correr_todo` (o un pequeño runner) que ejecute todas las pruebas y diga cuáles fallan, para no correrlas una por una. Más adelante pueden migrar a GUT o gdUnit4 si quieren reportes; no es obligatorio.
 - **Formato y lint:** gdtoolkit (`pip install "gdtoolkit==4.*"`), con `gdformat` sobre lo que se tocó y `gdlint` sin errores antes de pasar a `main`.
 - **Prueba de juego** semanal: alguien que no hizo el nivel lo juega completo, en PC y en un celular Android.
 - El juego no se entrega con errores ni advertencias en la consola.
@@ -285,7 +288,7 @@ El GDD describe la técnica con nombres de Unity. El proyecto ya usa los de Godo
 
 - [ ] Funciona en el juego, probado de principio a fin, en PC y si aplica en Android.
 - [ ] Sin errores ni advertencias en la consola.
-- [ ] Las pruebas de `tests/` relacionadas pasan, y si es un nivel nuevo, trae la suya.
+- [ ] Las pruebas de `pruebas/` relacionadas pasan, y si es un nivel nuevo, trae la suya.
 - [ ] Todo tipado; `gdformat` y `gdlint` limpios.
 - [ ] El arte respeta la escala (tile 16, alturas de la tabla, `scale = 1`) y la paleta.
 - [ ] Nombres de archivo en snake_case.
@@ -296,7 +299,7 @@ El GDD describe la técnica con nombres de Unity. El proyecto ya usa los de Godo
 
 ## 10. Uso de inteligencia artificial
 
-- Ya usan IA (el plugin `godot_ai` y los generadores de `tools/`): bien, con estas reglas.
+- Ya usan IA (el plugin `godot_ai` y los generadores de `herramientas/`): bien, con estas reglas.
 - **Todo lo que genera la IA se revisa, se entiende y se prueba** antes de subirlo. Nadie sube código que no pueda explicar.
 - La IA sigue este documento: por eso existe `AGENTS.md` en la raíz del repositorio.
   - Lo leen DeepSeek Harness, Claude Code, Codex, Cursor, Copilot y la mayoría de las herramientas de IA para programar.
@@ -317,7 +320,7 @@ El GDD describe la técnica con nombres de Unity. El proyecto ya usa los de Godo
 | Sección | Dice | Problema | Propuesta |
 |---|---|---|---|
 | 1 y 2 «Estándares gráficos» | Personajes y objetos 64×64, escenarios 128×128, Overworld 512×512 | Confunde el lienzo con el tamaño real y con el mapa. El proyecto ya usa otra cosa | «Tiles de 16×16; personajes en lienzo de 64×64 (adultos de ~40–44 px de alto); viewport 960×540 con cámara ×2 (se ven 480×270 pixeles de arte); escala entera» |
-| 4 y 4.4 | Escenario de 128×128 px con bloques de 64 | Sólo cabrían 2×2 bloques. El Nivel 1 real mide 960×544 px = 60×34 tiles | Medir los escenarios en tiles |
+| 4 y 4.4 | Escenario de 128×128 px con bloques de 64 | Sólo cabrían 2×2 bloques. El Nivel 1 real mide 2752×1536 px = 172×96 tiles | Medir los escenarios en tiles |
 | 4.5 | Todos los objetos a 64×64 | Una bolsa del tamaño de una persona | Objetos según su tamaño real |
 | 4.2 | Maletín de 8×5 | El código usa 8×6 | Igualar el GDD al juego |
 | 4 y 5 | Términos de Unity | El proyecto usa Godot | Tabla de la sección 5.3 |
@@ -326,13 +329,13 @@ El GDD describe la técnica con nombres de Unity. El proyecto ya usa los de Godo
 
 ### En el proyecto (por prioridad)
 
-1. Cámara a zoom 2 entero y `scale_mode = integer`: es el cambio que más se nota y cuesta menos.
-2. Quitar los `scale` de sprites (macetas, arbustos, cactus, helechos, destello, pickup, Overworld) y redibujar lo que haga falta.
-3. Una sola escala de personajes: retirar o redibujar las hojas antiguas de ~61 px (`Sprites Miguel Hidalgo`, `B-J…`, `M-H…`, `Personaje.png`) y el `village_tileset` de 64.
-4. Bajar al estudiante a la altura de la tabla (hoy es más alto que los adultos).
-5. Íconos del maletín de la época y con tamaño por celda.
-6. Renombrar archivos (sección 2.4) desde el editor.
-7. Sacar del repo `.apk.idsig`, `.pyc` y los respaldos, y ampliar `.gitignore`.
+1. `scale_mode = integer` en `project.godot`. (La cámara ya usa zoom 2.)
+2. Quitar los `scale` que quedan en el mapa general (terreno a 0.78×1.15, casas y props a 0.8–0.9) y redibujar lo que haga falta. (El Nivel 1 ya no tiene.)
+3. Bajar al estudiante a la altura de la tabla (hoy es más alto que los adultos).
+4. Íconos del maletín de la época y con tamaño por celda.
+5. Construcciones del Nivel 1 dibujadas (hoy son bloques de tiles) y edificios más grandes para la proporción del plano.
+
+Ya hechos (diciembre de 2026): zoom entero 2; sin `scale` en el Nivel 1; escala vieja de 61 px y tileset de 64 retirados; archivos, carpetas y nodos renombrados en español; `.apk.idsig`, `.pyc`, respaldos y demos fuera del repo y `.gitignore` ampliado.
 
 ---
 

@@ -1,0 +1,6 @@
+Salvando la Historia - arte del juego (Pixelorama + PNG)
+Cada carpeta (personajes, edificios, decoracion, objetos, efectos, interfaz, tilesets)
+tiene los PNG que usa Godot y, en su subcarpeta pixelorama/, el .pxo con el mismo nombre
+para editarlo en Pixelorama.
+Escala: tiles de 16x16; personajes en lienzo de 64x64 (adultos de ~40-44 px de alto);
+casas de 128 px de ancho; caja de dialogo de 512x139. Reglas: docs/reglas_de_desarrollo.md

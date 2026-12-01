@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Dialogue" format=3 uid="uid://bh4fawjn15evk"]
+
+[ext_resource type="Script" uid="uid://dhasp7gyxa10k" path="res://codigo/dialogos/linea_dialogo.gd" id="1_line"]
+[ext_resource type="Script" uid="uid://b852sw20jnfng" path="res://codigo/dialogos/opcion_dialogo.gd" id="2_choice"]
+[ext_resource type="Script" uid="uid://dio70ogmp00rj" path="res://codigo/dialogos/dialogo.gd" id="3_dlg"]
+[ext_resource type="Texture2D" uid="uid://lrsemmn7aqh1" path="res://arte/personajes/retratos/retrato_vecino_asustado.png" id="4_tex"]
+
+[sub_resource type="Resource" id="Resource_l0"]
+script = ExtResource("1_line")
+text = "¡Qué bueno que llegas! Esos dos oficiales empezaron a discutir por una vieja deuda y desenfundaron sus armas."
+
+[sub_resource type="Resource" id="Resource_l1"]
+script = ExtResource("1_line")
+text = "El padre Miguel Hidalgo intentó ponerse en medio para calmarlos y ahora no puede salir de ahí. ¡Tienes que ayudarlo!"
+
+[resource]
+script = ExtResource("3_dlg")
+npc_name = "Vecino Asustado"
+portrait = ExtResource("4_tex")
+lines = Array[ExtResource("1_line")]([SubResource("Resource_l0"), SubResource("Resource_l1")])

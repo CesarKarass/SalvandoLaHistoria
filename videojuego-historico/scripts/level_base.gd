@@ -7,8 +7,9 @@ extends Node2D
 ## El mapa es la escena instanciada como "Mapa" con un TileMapLayer de suelo
 ## ("Mapa/GroundLayer"; se acepta "Mapa/Room" como compatibilidad).
 
-## Zoom de cámara por defecto. Los niveles móviles (Nivel 1) lo sobrescriben.
-@export var camera_zoom: Vector2 = Vector2(1.85, 1.85)
+## Zoom de cámara por defecto. Siempre entero (2): con zooms como 1.85 unos
+## pixeles del arte salen más grandes que otros y el sprite "tiembla".
+@export var camera_zoom: Vector2 = Vector2(2, 2)
 ## Suavizado de cámara (0 lo desactiva).
 @export var camera_smoothing: bool = true
 

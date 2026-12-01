@@ -118,7 +118,7 @@ class Driver:
 		DialogueManager.start(dlg)          # diálogo abierto al cambiar
 		get_tree().paused = true            # pausa "olvidada" al cambiar
 		Input.action_press("move_right", 1.0)  # input fantasma al cambiar
-		await SceneTransition.change_scene("res://scenes/overworld/plaza_prueba.tscn", "")
+		await SceneTransition.change_scene("res://scenes/events/event1/event1.tscn", "")
 		print("TEST: escena_nueva=" + str(get_tree().current_scene != null))
 		print("TEST: dialogo_cerrado_al_cambiar=" + str(
 				DialogueManager.state == DialogueManager.State.IDLE

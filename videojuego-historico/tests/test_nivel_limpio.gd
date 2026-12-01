@@ -22,12 +22,12 @@ func _run() -> void:
 	Input.action_press("interact")
 	results.append("input_sucio=" + str(Input.is_action_pressed("move_right")))
 
-	var nivel: Node2D = load("res://scenes/overworld/plaza_prueba.tscn").instantiate()
+	var nivel: Node2D = load("res://scenes/events/event1/event1.tscn").instantiate()
 	add_child(nivel)
 	await get_tree().process_frame
 	await get_tree().process_frame
 
-	var player: Player = nivel.get_node("Player")
+	var player: Player = nivel.find_child("Player", true, false) as Player
 	var x0: float = player.global_position.x
 	var y0: float = player.global_position.y
 	for i: int in 45:

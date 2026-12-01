@@ -8,16 +8,20 @@ func _ready() -> void:
 func _run() -> void:
 	var results: Array[String] = []
 
-	var names: Array[String] = [
-		"player_idle", "player_walk",
-		"tile_floor", "tile_wall", "tile_building",
+	# Hojas del jugador y el tileset colonial (tiles de 16) que usan los niveles.
+	var rutas: Array[String] = [
+		"res://assets/sprites/player_idle.png", "res://assets/sprites/player_walk.png",
+		"res://assets/tilesets/colonial_ground_tileset.png",
 	]
-	for n: String in names:
-		var tex: Texture2D = load("res://assets/sprites/" + n + ".png") as Texture2D
+	for ruta: String in rutas:
+		var tex: Texture2D = load(ruta) as Texture2D
+		var n := ruta.get_file().get_basename()
 		if tex != null:
 			results.append(n + "=" + str(tex.get_size()))
 		else:
 			results.append(n + "=NULL")
+	var tileset: TileSet = load("res://assets/tilesets/colonial_tileset.tres") as TileSet
+	results.append("tile_16=" + str(tileset != null and tileset.tile_size == Vector2i(16, 16)))
 
 	# Jugador: animaciones construidas desde las hojas de sprites.
 	var player: Player = (load("res://scenes/player/player.tscn") as PackedScene).instantiate() as Player

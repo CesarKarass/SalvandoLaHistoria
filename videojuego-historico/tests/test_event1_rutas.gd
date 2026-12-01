@@ -59,11 +59,13 @@ func _run() -> void:
 	results.append("etiqueta_hidalgo=" + str(
 			hidalgo != null and hidalgo.display_name() == "Hidalgo"))
 
-	# Cámara recortada al mapa 960x544 y zoom de móvil 1.45.
+	# Cámara recortada al mapa (Event1.MAP_LIMITS) y con zoom entero.
 	var cam: Camera2D = player.get_node("Camera2D") as Camera2D
-	results.append("camara_limites=" + str(cam.limit_left == 0 and cam.limit_top == 0
-			and cam.limit_right == 960 and cam.limit_bottom == 544))
-	results.append("camara_zoom=" + str(cam.zoom))
+	var mapa: Rect2 = Event1.MAP_LIMITS
+	results.append("camara_limites=" + str(cam.limit_left == int(mapa.position.x)
+			and cam.limit_top == int(mapa.position.y)
+			and cam.limit_right == int(mapa.end.x) and cam.limit_bottom == int(mapa.end.y)))
+	results.append("camara_zoom_entero=" + str(cam.zoom == Vector2(2, 2)))
 
 	# El duelo se anima cada 1.4 s (el tween existe tras el primer golpe).
 	await get_tree().create_timer(1.5).timeout
@@ -77,7 +79,8 @@ func _run() -> void:
 			player.global_position.distance_to(hazard.global_position) > 8.0))
 	results.append("aviso_zona=" + str(
 			hud._result_label.visible and hud._result_label.text.begins_with("¡No puedes cruzar")))
-	player.global_position = Vector2(599, 466)
+	# Fuera de la zona: al sur de la fuente, sobre la calle (sin coordenadas fijas).
+	player.global_position = hazard.global_position + Vector2(0, 200)
 	await _esperar(2)
 
 	# ------------------------------------------------- Ruta A (persuasión)

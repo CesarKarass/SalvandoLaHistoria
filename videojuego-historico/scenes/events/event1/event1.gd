@@ -15,8 +15,8 @@ extends EventBase
 const DUEL_INTERVAL := 1.4          ## segundos entre estocadas
 const DUEL_LUNGE_PX := 14.0         ## avance de cada espadachín hacia el centro
 const KNOCKBACK_PX := 30.0          ## retroceso al tocar la zona peligrosa
-const MAP_LIMITS := Rect2(0, 0, 960, 544)  ## tamaño del fondo ensamblado (camera 960x544)
-const CAM_ZOOM := Vector2(1.85, 1.85)  ## zoom móvil: personajes grandes y cercanos
+const MAP_LIMITS := Rect2(0, 0, 2752, 1536)  ## 172x96 tiles (tools/construir_nivel1.gd)
+const CAM_ZOOM := Vector2(2, 2)  ## entero: cada pixel del arte mide igual en pantalla
 const RUTA_B_ITEM_IDS: Array[String] = ["bolsa_monedas", "cubeta_agua"]
 
 @export var persuasion_a: Dialogue   ## diálogo con opciones (Capitán Morales)
@@ -76,7 +76,7 @@ func _process(delta: float) -> void:
 
 # ------------------------------------------------------------------- cámara
 
-## Cámara recortada al fondo de 917x512 (sin bordes negros, zoom de móvil).
+## Cámara recortada al mapa (sin bordes negros) y con zoom entero.
 func _configurar_camara() -> void:
 	var player := get_tree().get_first_node_in_group("player") as Node2D
 	if player == null:

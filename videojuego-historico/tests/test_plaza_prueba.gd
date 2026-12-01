@@ -77,10 +77,8 @@ func _run() -> void:
 	await _tap("interact")
 	results.append("dialogo_abierto=" + str(DialogueManager.state != DialogueManager.State.IDLE))
 	results.append("jugador_inmovil=" + str(not player.can_move))
-	# Línea 0 (completar + avanzar), línea 1 (completar + avanzar), línea 2 → CHOOSING.
-	await _tap("confirm")
-	await _tap("confirm")
-	await _tap("confirm")
+	# El texto sale completo de inmediato (dialogue_box.show_line): una pulsación
+	# por línea. Línea 0 → 1 → 2, y la línea 2 entra sola a CHOOSING.
 	await _tap("confirm")
 	await _tap("confirm")
 	results.append("eligiendo=" + str(DialogueManager.state == DialogueManager.State.CHOOSING))

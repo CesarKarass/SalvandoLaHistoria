@@ -72,7 +72,7 @@ Para medir Moonlighter ustedes mismos:
 
 | Elemento | Lienzo | Tamaño real | Hoy en el proyecto |
 |---|---|---|---|
-| Tile de mapa | 16×16 | 16×16 | ✔ `colonial_tileset` (generado en `tools/generate_colonial_assets.py`) |
+| Tile de mapa | 16×16 | 16×16 | ✔ `colonial_tileset` (generado en `herramientas/generar_arte_colonial.py`) |
 | Tile de 64×64 (`village_tileset`) | — | — | ✖ Otra escala. Retirarlo o redibujarlo a 16 |
 | Protagonista (estudiante, adolescente) | 64×64 | **~38–40 px** de alto | Hoy mide 43–46 px: es más alto que los adultos |
 | Adultos (Hidalgo, Juárez, Morales…) | 64×64 | **~40–44 px** | Los de la plaza miden 36–39 ✔ |
@@ -91,7 +91,7 @@ Para medir Moonlighter ustedes mismos:
 
 - La paleta del GDD (sepia, terracota, cempasúchil, obsidiana, más verdes y pieles) se guarda como paleta del proyecto en Pixelorama.
 - Se exporta también a `assets/paleta/salvando_la_historia.gpl`.
-- `tools/generate_colonial_assets.py` debe leer esa misma paleta para no tener los colores repetidos en dos lugares.
+- `herramientas/generar_arte_colonial.py` debe leer esa misma paleta para no tener los colores repetidos en dos lugares.
 - Por tono: 3 o 4 pasos (sombra, base, luz y brillo). La luz viene siempre de arriba a la izquierda.
 - Los personajes de la plaza usan 18 colores. El `Personaje.png` antiguo usa 85: señal de que no respeta la paleta.
 - Fondo con menos contraste que los personajes y los objetos que se pueden usar. Los objetos interactivos llevan contorno o brillo.
@@ -147,7 +147,7 @@ Lo que falta o hay que cambiar:
 | `display/window/size/window_width_override` / `height` | 1280×720 | 1920×1080, o sin override y ventana maximizada | Escala ×2 exacta en monitores Full HD |
 | `rendering/2d/snap/snap_2d_vertices_to_pixel` | — | activado | Complementa el snap de transformaciones |
 | `display/window/stretch/aspect` | `expand` | se queda en `expand` | En celulares de 19.5:9 llena la pantalla. La cámara ya tiene límites |
-| Prueba `tests/test_event1_rutas.gd` | Comentario de «zoom 1.45» | Actualizarlo | El zoom real ya es 1.85; al pasar a 2, que la prueba lo verifique |
+| Prueba `pruebas/prueba_nivel1_rutas.gd` | Comentario de «zoom 1.45» | Actualizarlo | El zoom real ya es 1.85; al pasar a 2, que la prueba lo verifique |
 
 **Monitores de 1366×768** (laptops escolares): con la escala `integer` el juego sale a ×1 (960×540) con un borde. Es preferible a deformar los pixeles. Si molesta, se puede ofrecer en Opciones «pantalla completa estirada» como elección del jugador.
 
@@ -199,9 +199,9 @@ Revisión del 1-dic-2026:
 ### 5.2 Arquitectura
 
 - **Autoloads actuales:** `GameManager`, `UISkin`, `Settings`, `DialogueManager`, `Inventory` y `SceneTransition`. No se agregan más sin acordarlo; lo nuevo va como nodo o recurso.
-- **Inventario:** ya está separado en estado (`autoload/inventory.gd`, cuadrícula de 8×6) y vista (`inventario/UI`, `inventory_grid.gd`), según `INTEGRACION_INVENTARIO.md`. Mantener esa separación y sus pruebas (`test_spatial_inventory`, `test_suitcase_ui`, `test_inventory_improvements`).
+- **Inventario:** ya está separado en estado (`globales/inventario_global.gd`, cuadrícula de 8×6) y vista (`inventario/UI`, `inventory_grid.gd`), según `docs/maletin_integracion.md`. Mantener esa separación y sus pruebas (`test_spatial_inventory`, `test_suitcase_ui`, `test_inventory_improvements`).
 - **Datos fuera del código:** objetos como `Resource` en `resources/items/` (id, tamaño en celdas, si rota, resiste fuego…). Diálogos como recursos y no como textos dentro de los scripts.
-- **Niveles:** heredan de `scripts/level_base.gd`. Las condiciones de victoria y derrota viven en el script del nivel y avisan a `GameManager`.
+- **Niveles:** heredan de `codigo/niveles/nivel_base.gd`. Las condiciones de victoria y derrota viven en el script del nivel y avisan a `GameManager`.
 - **Máquinas de estados** (el Pípila, el tren): `enum` + `match`. Nada de cadenas de `if` con banderas.
 - **Entrada:** sólo acciones del Input Map (`move_*`, `interact`, `inventory`, `confirm`, `cancel`, `quick_1..4`) y sus equivalentes táctiles.
 - **Guardado** en `user://`.
@@ -231,7 +231,7 @@ El GDD describe la técnica con nombres de Unity. El proyecto ya usa los de Godo
 
 - **Las pruebas actuales se quedan.** Son escenas en `tests/` que se corren con:
   ```
-  godot --headless --path videojuego-historico res://tests/test_event1_rutas.tscn
+  godot --headless --path videojuego-historico res://pruebas/prueba_nivel1_rutas.tscn
   ```
   Hay 17, que cubren inventario, diálogos, fases y el Nivel 1.
 - Regla: **cada nivel nuevo trae su `test_eventN_*.gd`** con sus rutas de victoria y derrota, igual que el Nivel 1.

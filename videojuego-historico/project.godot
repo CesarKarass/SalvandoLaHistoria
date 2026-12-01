@@ -11,18 +11,18 @@ config_version=5
 [application]
 
 config/name="VideojuegoHistorico"
-run/main_scene="res://scenes/ui/main_menu.tscn"
+run/main_scene="res://escenas/interfaz/menus/menu_principal.tscn"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://icon.svg"
 
 [autoload]
 
-GameManager="*res://autoload/game_manager.gd"
-UISkin="*res://autoload/ui_skin.gd"
-Settings="*res://autoload/settings.gd"
-DialogueManager="*res://autoload/dialogue_manager.gd"
-Inventory="*res://autoload/inventory.gd"
-SceneTransition="*res://autoload/scene_transition.gd"
+GameManager="*res://globales/gestor_juego.gd"
+UISkin="*res://globales/estilo_interfaz.gd"
+Settings="*res://globales/configuracion.gd"
+DialogueManager="*res://globales/gestor_dialogos.gd"
+Inventory="*res://globales/inventario_global.gd"
+SceneTransition="*res://globales/transicion_escenas.gd"
 
 [display]
 

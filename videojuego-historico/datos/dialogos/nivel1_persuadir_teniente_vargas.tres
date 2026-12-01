@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="Dialogue" format=3 uid="uid://cq4hudix3pepo"]
+
+[ext_resource type="Script" uid="uid://dhasp7gyxa10k" path="res://codigo/dialogos/linea_dialogo.gd" id="1_line"]
+[ext_resource type="Script" uid="uid://b852sw20jnfng" path="res://codigo/dialogos/opcion_dialogo.gd" id="2_choice"]
+[ext_resource type="Script" uid="uid://dio70ogmp00rj" path="res://codigo/dialogos/dialogo.gd" id="3_dlg"]
+[ext_resource type="Texture2D" uid="uid://cgsqf07x01ktl" path="res://arte/personajes/retratos/retrato_teniente_vargas.png" id="4_tex"]
+
+[sub_resource type="Resource" id="Resource_c0_0"]
+script = ExtResource("2_choice")
+text = "El verdadero valor es proteger a los inocentes. Hidalgo necesita salir ileso de esta plaza."
+next_line = 1
+set_flag = "duel_b_calmed"
+
+[sub_resource type="Resource" id="Resource_c0_1"]
+script = ExtResource("2_choice")
+text = "Tiene razón, no deje que lo humillen."
+next_line = 2
+
+[sub_resource type="Resource" id="Resource_l0"]
+script = ExtResource("1_line")
+text = "Otro más que viene a meterse en un duelo de oficiales. ¡Aparte, civil!"
+choices = Array[ExtResource("2_choice")]([SubResource("Resource_c0_0"), SubResource("Resource_c0_1")])
+
+[sub_resource type="Resource" id="Resource_l1"]
+script = ExtResource("1_line")
+text = "Palabras sensatas... No hay honor en herir a un hombre desarmado. Si Morales se detiene, yo también lo haré."
+next_line = -2
+
+[sub_resource type="Resource" id="Resource_l2"]
+script = ExtResource("1_line")
+text = "¡Ni un paso atrás!"
+next_line = -2
+
+[resource]
+script = ExtResource("3_dlg")
+npc_name = "Teniente Vargas"
+portrait = ExtResource("4_tex")
+lines = Array[ExtResource("1_line")]([SubResource("Resource_l0"), SubResource("Resource_l1"), SubResource("Resource_l2")])

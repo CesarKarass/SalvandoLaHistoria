@@ -7,15 +7,15 @@
 
 [sub_resource type="Resource" id="Resource_l0"]
 script = ExtResource("1_line")
-text = "Estuve aquí desde el principio. Morales afirma que Vargas le debe una suma muy vieja."
+text = "Estuve aquí desde el principio. Los forasteros salieron de una luz morada, junto a la fuente."
 
 [sub_resource type="Resource" id="Resource_l1"]
 script = ExtResource("1_line")
-text = "Vargas dice que lo humillan delante de todo el pueblo, y ninguno da un paso atrás."
+text = "Dicen que pelean una «revolución» y no dejan pasar al padre Hidalgo."
 
 [sub_resource type="Resource" id="Resource_l2"]
 script = ExtResource("1_line")
-text = "Si cruza la plaza, hágalo con cuidado: el duelo sigue vivo y Hidalgo está en el centro."
+text = "Si cruza la plaza, hágalo con cuidado: están armados y Hidalgo está en el centro."
 set_flag = "sabe_duelo"
 
 [resource]

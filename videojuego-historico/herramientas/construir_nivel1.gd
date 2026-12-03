@@ -71,6 +71,7 @@ func _initialize() -> void:
 	_pintar_suelo()
 	_construcciones(generado)
 	_fuerte(generado)
+	_edificios_de_epoca(generado)
 	_colision_agua(generado)
 	_perimetro()
 	_acomodar_edificios(capa)
@@ -92,12 +93,12 @@ func _initialize() -> void:
 # ===================================================================== utilidades
 
 ## Punto de la imagen (visor de 2000 px) a coordenadas del mundo.
-func D(x: float, y: float) -> Vector2:
+func _d(x: float, y: float) -> Vector2:
 	return Vector2(roundf(x * K), roundf(y * K))
 
 
 ## Coordenada de la imagen a tile.
-func T(v: float) -> int:
+func _t(v: float) -> int:
 	return int(roundf(v * K / TILE))
 
 
@@ -113,8 +114,8 @@ func _celda(x: int, y: int, lista: Array[Vector2i]) -> void:
 
 ## Rectángulo de la imagen (x0, y0, x1, y1) pintado con `lista`.
 func _rect(x0: float, y0: float, x1: float, y1: float, lista: Array[Vector2i]) -> void:
-	for y in range(T(y0), T(y1)):
-		for x in range(T(x0), T(x1)):
+	for y in range(_t(y0), _t(y1)):
+		for x in range(_t(x0), _t(x1)):
 			_celda(x, y, lista)
 
 
@@ -173,7 +174,7 @@ func _pintar_suelo() -> void:
 	_rect(245, 250, 270, 283, EMPEDRADO)    # salida del fuerte
 
 	# --- Plaza redonda de la fuente (piedra clara, como en la imagen).
-	var centro := Vector2(T(580), T(582))
+	var centro := Vector2(_t(580), _t(582))
 	for y in range(int(centro.y) - 8, int(centro.y) + 9):
 		for x in range(int(centro.x) - 8, int(centro.x) + 9):
 			if Vector2(x, y).distance_to(centro) <= 7.5:
@@ -183,9 +184,9 @@ func _pintar_suelo() -> void:
 	_rect(1100, 558, 2000, 605, BANQUETA)   # 4 tiles: cabe el jugador con holgura
 
 	# --- Vía del tren.
-	for x in range(T(780), ANCHO):
-		_celda(x, T(108), VIA)
-		_celda(x, T(108) + 1, VIA)
+	for x in range(_t(780), ANCHO):
+		_celda(x, _t(108), VIA)
+		_celda(x, _t(108) + 1, VIA)
 
 	# --- Río (de noreste a sur) con el puente del camino de entrada.
 	var rio: Array[Vector2] = [Vector2(2000, 365), Vector2(1700, 400), Vector2(1520, 450),
@@ -203,7 +204,7 @@ func _pintar_suelo() -> void:
 						var celda := Vector2i(int(c.x) + dx, int(c.y) + dy)
 						if celda.x >= 0 and celda.y >= 0 and celda.x < ANCHO and celda.y < ALTO:
 							_agua[celda] = true
-	var puente := range(T(552), T(612))     # un poco más ancho que el camino
+	var puente := range(_t(552), _t(612))     # un poco más ancho que el camino
 	for celda: Vector2i in _agua.keys():
 		if celda.y in puente:
 			_agua.erase(celda)        # el camino cruza por el puente
@@ -218,10 +219,10 @@ func _pintar_suelo() -> void:
 ## `rect` en pixeles de la imagen; `piedra` cambia adobe por piedra.
 func _construccion(padre: Node, nombre: String, x0: float, y0: float, x1: float, y1: float,
 		piedra: bool = false) -> void:
-	var tx0 := T(x0)
-	var ty0 := T(y0)
-	var tx1 := T(x1)
-	var ty1 := T(y1)
+	var tx0 := _t(x0)
+	var ty0 := _t(y0)
+	var tx1 := _t(x1)
+	var ty1 := _t(y1)
 	for y in range(ty0, ty1):
 		for x in range(tx0, tx1):
 			if y >= ty1 - 2:
@@ -251,7 +252,7 @@ func _construcciones(padre: Node) -> void:
 	_construccion(c, "Estacion", 1250, 30, 1445, 100, true)
 	_construccion(c, "Establo", 1350, 148, 1460, 225)
 	# Este (junto a la parroquia).
-	_construccion(c, "CasasEste", 1005, 300, 1120, 405)
+	# (1005, 300)-(1120, 405): ahí va la Casa del Curato (_edificios_de_epoca).
 	_construccion(c, "Patio", 1160, 300, 1290, 410, true)
 	_construccion(c, "Caballeriza", 985, 610, 1065, 820)   # al sur de la calle principal
 	_construccion(c, "Pajar", 1065, 610, 1185, 665)
@@ -273,18 +274,65 @@ func _construcciones(padre: Node) -> void:
 	_construccion(c, "GraneroCubeta", 632, 875, 715, 960)
 
 
+## Ajustes de época (plan maestro 6.1): la Casa del Curato junto a la
+## parroquia y la cárcel junto al fuerte. Arte de herramientas/generar_edificios_nivel1.gd.
+func _edificios_de_epoca(padre: Node) -> void:
+	_edificio(padre, "CasaDelCurato", "res://arte/edificios/casa_del_curato.png",
+			Vector2(1462, 557), Vector2(156, 44), "Casa del Curato")
+	_edificio(padre, "Carcel", "res://arte/edificios/carcel.png",
+			Vector2(690, 200), Vector2(128, 60), "Cárcel")
+
+
+## Edificio de un solo sprite con el pivote en los pies, colisión en la base
+## (capa de muros) y letrero con su nombre.
+func _edificio(padre: Node, nombre: String, ruta: String, pie: Vector2, base: Vector2,
+		letrero: String) -> void:
+	var textura := load(ruta) as Texture2D
+	var cuerpo := StaticBody2D.new()
+	cuerpo.name = nombre
+	cuerpo.position = pie
+	cuerpo.collision_layer = CAPA_MUROS
+	cuerpo.collision_mask = 0
+	padre.add_child(cuerpo)
+	_asignar_dueno(cuerpo)
+	var sprite := Sprite2D.new()
+	sprite.texture = textura
+	sprite.position = Vector2(0, -textura.get_height() / 2.0)
+	cuerpo.add_child(sprite)
+	_asignar_dueno(sprite)
+	var forma := RectangleShape2D.new()
+	forma.size = base
+	var colision := CollisionShape2D.new()
+	colision.name = "Colision"
+	colision.shape = forma
+	colision.position = Vector2(0, -base.y / 2.0)
+	cuerpo.add_child(colision)
+	_asignar_dueno(colision)
+	var etiqueta := Label.new()
+	etiqueta.name = "Letrero"
+	etiqueta.text = letrero
+	etiqueta.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	etiqueta.size = Vector2(160, 18)
+	etiqueta.position = Vector2(-80, -base.y - 22)
+	etiqueta.add_theme_font_size_override("font_size", 11)
+	etiqueta.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
+	etiqueta.add_theme_constant_override("outline_size", 4)
+	cuerpo.add_child(etiqueta)
+	_asignar_dueno(etiqueta)
+
+
 ## Fuerte de piedra (arriba a la izquierda): muros de 2 tiles y puerta al sur.
 func _fuerte(padre: Node) -> void:
 	var f := Node2D.new()
 	f.name = "Fuerte"
 	padre.add_child(f)
 	_asignar_dueno(f)
-	var x0 := T(100)
-	var y0 := T(25)
-	var x1 := T(415)
-	var y1 := T(250)
-	var puerta0 := T(245)
-	var puerta1 := T(270)
+	var x0 := _t(100)
+	var y0 := _t(25)
+	var x1 := _t(415)
+	var y1 := _t(250)
+	var puerta0 := _t(245)
+	var puerta1 := _t(270)
 	for y in range(y0, y1):
 		for x in range(x0, x1):
 			var borde := x < x0 + 2 or x >= x1 - 2 or y < y0 + 2 or y >= y1 - 2
@@ -351,28 +399,32 @@ func _mover(capa: Node, ruta: String, pos: Vector2) -> void:
 
 
 func _acomodar_edificios(capa: Node) -> void:
-	_mover(capa, "Taller", D(500, 248))
-	_mover(capa, "Posada", D(597, 250))
-	_mover(capa, "CasaFilaNorte", D(724, 250))
-	_mover(capa, "Parroquia", D(1057, 542))      # "NPC interacción": el sacristán
-	_mover(capa, "Mercado", D(755, 522))         # mercado
-	_mover(capa, "Farmacia", D(868, 522))          # farmacia
-	_mover(capa, "Almacen", D(107, 420))
-	_mover(capa, "CasaAdobeOeste", D(107, 532))
+	_mover(capa, "Taller", _d(500, 248))
+	_mover(capa, "Posada", _d(597, 250))
+	_mover(capa, "CasaFilaNorte", _d(724, 250))
+	_mover(capa, "Parroquia", _d(1057, 542))      # "NPC interacción": el sacristán
+	_mover(capa, "Mercado", _d(755, 522))         # mercado
+	_mover(capa, "Farmacia", _d(868, 522))          # farmacia
+	_mover(capa, "Almacen", _d(107, 420))
+	_mover(capa, "CasaAdobeOeste", _d(107, 532))
 
 
 func _acomodar_plaza(capa: Node) -> void:
-	_mover(capa, "Fuente", D(580, 600))
-	for p: Array in [["FarolNO", 505, 548], ["FarolNE", 655, 548], ["FarolSO", 505, 632], ["FarolSE", 655, 632]]:
-		_mover(capa, p[0], D(p[1], p[2]))
-	for p: Array in [["MacetaNO", 535, 548], ["MacetaNE", 625, 548], ["MacetaSO", 535, 632], ["MacetaSE", 625, 632]]:
-		_mover(capa, p[0], D(p[1], p[2]))
+	_mover(capa, "Fuente", _d(580, 600))
+	for p: Array in [
+		["FarolNO", 505, 548], ["FarolNE", 655, 548], ["FarolSO", 505, 632], ["FarolSE", 655, 632]
+	]:
+		_mover(capa, p[0], _d(p[1], p[2]))
+	for p: Array in [
+		["MacetaNO", 535, 548], ["MacetaNE", 625, 548], ["MacetaSO", 535, 632], ["MacetaSE", 625, 632]
+	]:
+		_mover(capa, p[0], _d(p[1], p[2]))
 	# Bancas a los lados y al sur de la fuente. Las del sur no tenían ni sprite
 	# ni colisión: se les copian los de las del norte.
-	_mover(capa, "BancaFuenteOeste", D(515, 585))
-	_mover(capa, "BancaFuenteEste", D(645, 585))
-	_mover(capa, "BancaFuenteSur1", D(545, 645))
-	_mover(capa, "BancaFuenteSur2", D(615, 645))
+	_mover(capa, "BancaFuenteOeste", _d(515, 585))
+	_mover(capa, "BancaFuenteEste", _d(645, 585))
+	_mover(capa, "BancaFuenteSur1", _d(545, 645))
+	_mover(capa, "BancaFuenteSur2", _d(615, 645))
 	var modelo := capa.get_node("BancaFuenteOeste")
 	for nombre: String in ["BancaFuenteSur1", "BancaFuenteSur2"]:
 		var banca := capa.get_node(nombre)
@@ -383,7 +435,7 @@ func _acomodar_plaza(capa: Node) -> void:
 				_asignar_dueno(copia)
 
 	# Duelo ("Personajes 1 y 2"): al norte de la fuente, frente a la cantina.
-	var hidalgo := D(578, 528)
+	var hidalgo := _d(578, 528)
 	_mover(capa, "Duelo/Hidalgo", hidalgo)
 	_mover(capa, "Duelo/DuelistaA", hidalgo + Vector2(-48, 0))
 	_mover(capa, "Duelo/DuelistaB", hidalgo + Vector2(48, 0))
@@ -391,22 +443,21 @@ func _acomodar_plaza(capa: Node) -> void:
 	(_raiz.get_node("Destello") as Node2D).position = hidalgo
 
 	# Campana junto a la parroquia.
-	_mover(capa, "Campana", D(1095, 552))
+	_mover(capa, "Campana", _d(1095, 552))
 
 
 func _acomodar_personas(capa: Node) -> void:
 	var c := "Ciudadanos/"
-	_mover(capa, c + "Sacristan", D(1030, 556))       # NPC interacción (puerta de la parroquia)
-	_mover(capa, c + "MujerMorada", D(372, 642))      # NPC (oeste de la plaza)
-	_mover(capa, c + "DonTomas", D(1135, 556))        # dúo, junto a la carreta
-	_mover(capa, c + "Mateo", D(1190, 556))           # dúo
-	_mover(capa, c + "VecinoAsustado", D(600, 935))   # NPC con objeto (la cubeta)
-	_mover(capa, c + "DonaClara", D(830, 545))        # frente al mercado y la farmacia
+	_mover(capa, c + "Sacristan", _d(1030, 556))       # NPC interacción (puerta de la parroquia)
+	_mover(capa, c + "MujerMorada", _d(372, 642))      # NPC (oeste de la plaza)
+	_mover(capa, c + "DonTomas", _d(1135, 556))        # dúo, junto a la carreta
+	_mover(capa, c + "Mateo", _d(1190, 556))           # dúo
+	_mover(capa, c + "VecinoAsustado", _d(600, 935))   # NPC con objeto (la cubeta)
+	_mover(capa, c + "DonaClara", _d(830, 545))        # frente al mercado y la farmacia
 	# Objetos.
-	_mover(capa, "RecogibleBolsa", D(425, 175))          # "lugar del objeto"
-	_mover(capa, "RecogibleCubeta", D(625, 948))         # junto al NPC con objeto
+	_mover(capa, "RecogibleBolsa", _d(425, 175))          # "lugar del objeto"
 	# Entrada al nivel: el camino del borde este.
-	var entrada := D(1955, 585)
+	var entrada := _d(1955, 585)
 	(_raiz.get_node("PuntosDeAparicion/AparicionInicial") as Node2D).position = entrada
 	_mover(capa, "Jugador", entrada)
 
@@ -419,29 +470,31 @@ func _decoracion(capa: Node, generado: Node) -> void:
 	var nombres := ["Arbol00", "Arbol01", "Arbol02", "Arbol03", "Arbol04", "Arbol05", "Arbol06",
 		"Arbol07", "Arbol08", "Arbol09", "Arbol10", "Arbol11", "Arbol13", "Arbol14", "Arbol15"]
 	for i in nombres.size():
-		_mover(capa, nombres[i], D(arboles[i][0], arboles[i][1]))
+		_mover(capa, nombres[i], _d(arboles[i][0], arboles[i][1]))
 	# Arbol11 tenía el sprite corrido 130 px a la izquierda de su colisión.
 	var sprite_11 := capa.get_node_or_null("Arbol11/Sprite2D") as Sprite2D
 	if sprite_11 != null:
 		sprite_11.position = Vector2(0, -64)
 
-	for p: Array in [["Roca00", 1850, 1000], ["Roca01", 1700, 560], ["Roca02", 470, 30], ["Roca03", 1950, 700]]:
-		_mover(capa, p[0], D(p[1], p[2]))
+	for p: Array in [
+		["Roca00", 1850, 1000], ["Roca01", 1700, 560], ["Roca02", 470, 30], ["Roca03", 1950, 700]
+	]:
+		_mover(capa, p[0], _d(p[1], p[2]))
 	var arbustos: Array = [[60, 290], [120, 300], [170, 285], [1185, 470], [1300, 430],
 		[1750, 520], [1800, 620], [1400, 700]]
 	for i in arbustos.size():
-		_mover(capa, "Arbusto%02d" % i, D(arbustos[i][0], arbustos[i][1]))
-	_mover(capa, "HelechoOeste", D(1240, 520))
-	_mover(capa, "HelechoEste", D(1310, 520))
-	_mover(capa, "CajasCallejon", D(150, 432))
-	_mover(capa, "BarrilCallejon", D(178, 428))
-	_mover(capa, "CactusOeste", D(40, 250))
-	_mover(capa, "CactusEste", D(1580, 690))
+		_mover(capa, "Arbusto%02d" % i, _d(arbustos[i][0], arbustos[i][1]))
+	_mover(capa, "HelechoOeste", _d(1240, 520))
+	_mover(capa, "HelechoEste", _d(1310, 520))
+	_mover(capa, "CajasCallejon", _d(150, 432))
+	_mover(capa, "BarrilCallejon", _d(178, 428))
+	_mover(capa, "CactusOeste", _d(40, 250))
+	_mover(capa, "CactusEste", _d(1580, 690))
 
 	# "Secreto": el rincón de pasto al oeste (marca para el diseño del secreto).
 	var secreto := Marker2D.new()
 	secreto.name = "Secreto"
-	secreto.position = D(110, 275)
+	secreto.position = _d(110, 275)
 	generado.add_child(secreto)
 	_asignar_dueno(secreto)
 
@@ -461,7 +514,7 @@ func _decoracion(capa: Node, generado: Node) -> void:
 	for i in cactus.size():
 		var copia := modelo.duplicate() as Node2D
 		copia.name = "Cactus%02d" % i
-		copia.position = D(cactus[i][0], cactus[i][1])
+		copia.position = _d(cactus[i][0], cactus[i][1])
 		grupo.add_child(copia)
 		_asignar_dueno(copia)
 

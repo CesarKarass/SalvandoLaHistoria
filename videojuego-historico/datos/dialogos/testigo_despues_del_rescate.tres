@@ -7,7 +7,7 @@
 
 [sub_resource type="Resource" id="Resource_l0"]
 script = ExtResource("1_line")
-text = "Nunca vi a dos hombres dejar las espadas tan rápido. ¡Fue su palabra la que los detuvo!"
+text = "¡Se esfumaron! La luz morada se los llevó de regreso."
 
 [sub_resource type="Resource" id="Resource_l1"]
 script = ExtResource("1_line")

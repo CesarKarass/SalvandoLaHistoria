@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="DebateHistorico" format=3]
+
+[ext_resource type="Script" path="res://codigo/misiones/ronda_debate.gd" id="1_ronda"]
+[ext_resource type="Script" path="res://codigo/misiones/debate_historico.gd" id="2_debate"]
+
+[sub_resource type="Resource" id="Ronda_1"]
+script = ExtResource("1_ronda")
+pregunta = "¿A poco estamos en otro año? A ver, dime qué día es hoy."
+opciones = Array[String](["La madrugada del domingo 16 de septiembre de 1810.", "La noche del 15 de septiembre de 1810.", "1910, el año de su revolución."])
+correcta = 0
+reacciones = Array[String](["…Eso mismo dijo el capitán Allende. Mmm.", "¿La noche del 15? No: el levantamiento fue en la madrugada del 16. Lo de «la noche del 15» vino después.", "¡Eso digo yo! …Pero aquí nadie ha oído de mí. Algo no cuadra."])
+clave = false
+
+[sub_resource type="Resource" id="Ronda_2"]
+script = ExtResource("1_ronda")
+pregunta = "¡Pero yo estoy aquí, en carne y hueso! ¿Cómo explicas eso?"
+opciones = Array[String](["Lo dice el reloj de la parroquia.", "Usted nació en 1878: en 1810 faltan más de 60 años para que exista.", "Hidalgo gritará «¡Viva México!», eso prueba la fecha."])
+correcta = 1
+reacciones = Array[String](["¿Cuál reloj? La parroquia de Dolores todavía no tiene reloj: se lo pusieron años después.", "…Es cierto: yo nací en 1878. Entonces, ¿qué hago yo aquí?", "Nadie sabe las palabras exactas del Grito, y «¡Viva México!» se dijo mucho después."])
+clave = true
+
+[sub_resource type="Resource" id="Ronda_3"]
+script = ExtResource("1_ronda")
+pregunta = "¿Y por qué tanto alboroto en este pueblo tan tranquilo?"
+opciones = Array[String](["Porque ya ganaron la Independencia y hoy la celebran.", "Porque doña Josefa dio un taconazo y eso es todo lo que se sabe.", "Descubrieron la conspiración de Querétaro y el cura adelantó el levantamiento."])
+correcta = 2
+reacciones = Array[String](["¿Ganarla? Si apenas va a empezar: la guerra durará años.", "Lo del taconazo es tradición, no un hecho comprobado. Lo cierto es que la conspiración fue denunciada y descubierta.", "Así me lo contó don Juan Aldama… Entonces esto apenas empieza."])
+clave = false
+
+[sub_resource type="Resource" id="Ronda_4"]
+script = ExtResource("1_ronda")
+pregunta = "Bueno, ¿y qué va a gritar el padrecito?"
+opciones = Array[String](["«¡Viva México!», con esas palabras exactas.", "No hay texto exacto; las versiones de la época hablan de «¡Viva América!» y «¡Muera el mal gobierno!».", "Lo gritará aquí en Dolores, con el estandarte de la Virgen de Guadalupe en la mano."])
+correcta = 1
+reacciones = Array[String](["Nadie anotó las palabras exactas, y «¡Viva México!» es de mucho después.", "…Entonces este no es mi tiempo. Mi lugar es 1910: allá me esperan.", "El estandarte de la Virgen de Guadalupe lo tomaron después, en Atotonilco, no en Dolores."])
+clave = true
+
+[resource]
+script = ExtResource("2_debate")
+hablante = "Pancho Villa"
+rondas = Array[ExtResource("1_ronda")]([SubResource("Ronda_1"), SubResource("Ronda_2"), SubResource("Ronda_3"), SubResource("Ronda_4")])

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="IntrusoTemporal" format=3]
+
+[ext_resource type="Script" path="res://codigo/misiones/intruso_temporal.gd" id="1_intruso"]
+
+[resource]
+script = ExtResource("1_intruso")
+id = &"pancho_villa"
+nombre = "Pancho Villa"
+epoca_origen = "Revolución mexicana"
+anio_origen = 1910
+pistas_visuales = Array[String](["sombrero de ala ancha", "cananas", "carabina"])
+mensaje_retorno = "Pancho Villa regresa a 1910"

@@ -6,10 +6,15 @@ extends Node
 
 signal dialogue_started(dialogue: Dialogue)
 signal dialogue_finished
+## El jugador eligió la alternativa `index` de la línea actual (debates, misiones).
+signal choice_selected(index: int)
 
 enum State { IDLE, TYPING, WAITING, CHOOSING }
 
 var state: State = State.IDLE
+## Frame en el que Esc cerró el diálogo: PauseMenu lo consulta para no abrir
+## la pausa en ese mismo frame (el mismo Esc no debe hacer las dos cosas).
+var cancel_consumado_frame: int = -1
 
 var _dialogue: Dialogue
 var _line_index: int = 0
@@ -19,9 +24,6 @@ var _choice_index: int = 0
 var _used_choices: Dictionary = {}
 var _box: DialogueBox
 var _start_frame: int = -1
-## Frame en el que Esc cerró el diálogo: PauseMenu lo consulta para no abrir
-## la pausa en ese mismo frame (el mismo Esc no debe hacer las dos cosas).
-var cancel_consumado_frame: int = -1
 
 func _ready() -> void:
 	var box_scene := load("res://escenas/interfaz/dialogo/caja_dialogo.tscn") as PackedScene
@@ -133,6 +135,7 @@ func _select_choice(index: int) -> void:
 	_box.hide_choices()
 	if choice.set_flag != "":
 		GameManager.set_flag(choice.set_flag)
+	choice_selected.emit(index)
 	var next := choice.next_line
 	if next == -1:
 		next = _line_index + 1

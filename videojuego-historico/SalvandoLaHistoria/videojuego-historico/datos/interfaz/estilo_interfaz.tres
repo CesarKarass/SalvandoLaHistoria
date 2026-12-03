@@ -1,6 +1,0 @@
-[gd_resource type="Resource" script_class="UISkinData" format=3]
-
-[ext_resource type="Script" path="res://codigo/interfaz/datos_estilo_interfaz.gd" id="1_skin"]
-
-[resource]
-script = ExtResource("1_skin")

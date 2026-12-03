@@ -13,6 +13,13 @@ extends Resource
 @export var durability: int = 0
 @export var weight: float = 0.0
 
+@export_group("Herramienta")
+## Herramienta única: el maletín nunca tiene dos, y al obtenerla se registra en
+## `GameManager.collected_unique_tools` (sus apariciones y mesas se apagan).
+@export var es_unica: bool = false
+## Se conserva entre niveles (martillo, cubeta). Los objetos de misión no.
+@export var persistente: bool = false
+
 @export_group("Inventario espacial")
 @export var grid_size: Vector2i = Vector2i(1, 1)
 @export var can_rotate: bool = true

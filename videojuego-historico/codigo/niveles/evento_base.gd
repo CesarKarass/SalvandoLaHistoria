@@ -88,6 +88,8 @@ func win() -> void:
 	_timer_paused = false
 	event_won.emit()
 	_on_win()
+	# Autoguardado: la bandera del nivel ya quedó puesta en _on_win().
+	GameManager.guardar()
 
 func lose() -> void:
 	if not is_active:

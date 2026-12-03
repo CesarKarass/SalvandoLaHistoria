@@ -9,17 +9,21 @@ No crear un `CLAUDE.md` ni otro archivo de reglas aparte: este es el único. Reg
 | Carpeta | Qué guarda |
 |---|---|
 | `escenas/niveles/nivel_01_plaza_dolores/` | Nivel 1 (escena y su script) |
+| `escenas/niveles/nivel_02_congreso_1857/`, `nivel_03_alhondiga_granaditas/`, `nivel_05_convergencia/` | Niveles 2, 3 y 5: mapas generados con `herramientas/construir_mapas_niveles.gd` (no editar la escena a mano) |
+| `escenas/niveles/nivel_04_nacozari/` | Nivel 4 |
 | `escenas/mapa_general/` | Mapa general (overworld) y su terreno |
 | `escenas/personajes/{jugador,npc}/` | Escenas del jugador y del NPC base |
 | `escenas/objetos/` | Objeto recogible |
 | `escenas/interfaz/{menus,maletin,dialogo,hud,controles_tactiles,transicion}/` | Interfaz |
 | `codigo/{niveles,personajes,objetos,dialogos,maletin,interfaz,mundo}/` | Scripts que no van junto a una escena |
 | `globales/` | Autoloads (singletons) |
-| `datos/{dialogos,objetos,jugador,interfaz}/` | Recursos `.tres`: diálogos, objetos, animaciones, estilo |
+| `codigo/misiones/` | Recursos de misión: `RecetaFabricacion`, `IntrusoTemporal` |
+| `datos/{dialogos,objetos,recetas,jugador,interfaz}/` | Recursos `.tres`: diálogos, objetos, recetas de fabricación, animaciones, estilo |
 | `arte/{personajes,edificios,decoracion,objetos,efectos,tilesets,interfaz}/` | PNG; la fuente `.pxo` de Pixelorama va en su subcarpeta `pixelorama/` |
 | `sonido/{efectos,musica}/` | Audio |
+| `arte/terceros/<pack>/` | Assets de otros autores, cada pack con su `LICENSE.txt` (registro en `docs/creditos_assets.md`) |
 | `pruebas/` | Pruebas (`prueba_*.tscn`) |
-| `herramientas/` | Scripts para generar o revisar contenido (`construir_nivel1.gd`) |
+| `herramientas/` | Scripts para generar o revisar contenido (`construir_nivel1.gd`, `construir_mapas_niveles.gd`) |
 
 ## Idioma y nombres
 - Respuestas, commits y descripciones de PR en español.

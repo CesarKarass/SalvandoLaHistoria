@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Item" format=3]
+
+[ext_resource type="Script" path="res://codigo/objetos/objeto.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"gallo"
+display_name = "Gallo"
+description = "El gallo del Vecino Asustado. Objeto de misión (Nivel 1)."
+valid_for = Array[StringName]([&"event_1"])
+grid_color = Color(0.72, 0.32, 0.22, 1)

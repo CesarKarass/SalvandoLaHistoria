@@ -7,7 +7,7 @@
 
 [sub_resource type="Resource" id="Resource_l0"]
 script = ExtResource("1_line")
-text = "¡Lo lograron! El padre Hidalgo salió ileso y nadie clavó una espada."
+text = "¡Lo lograron! El padre Hidalgo salió ileso y los forasteros se fueron."
 
 [sub_resource type="Resource" id="Resource_l1"]
 script = ExtResource("1_line")

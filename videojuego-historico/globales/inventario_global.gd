@@ -234,10 +234,14 @@ func _find_first_space(occupied: Array[Dictionary], item_size: Vector2i) -> Vect
 	return Vector2i(-1, -1)
 
 
-func _can_place_in(occupied: Array[Dictionary], excluded_index: int, position: Vector2i, item_size: Vector2i) -> bool:
+func _can_place_in(
+	occupied: Array[Dictionary], excluded_index: int, position: Vector2i, item_size: Vector2i
+) -> bool:
 	if item_size.x <= 0 or item_size.y <= 0:
 		return false
-	if position.x < 0 or position.y < 0 or position.x + item_size.x > COLUMNS or position.y + item_size.y > ROWS:
+	if position.x < 0 or position.y < 0:
+		return false
+	if position.x + item_size.x > COLUMNS or position.y + item_size.y > ROWS:
 		return false
 	var candidate := Rect2i(position, item_size)
 	for i in range(occupied.size()):

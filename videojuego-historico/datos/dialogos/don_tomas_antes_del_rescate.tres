@@ -7,7 +7,7 @@
 
 [sub_resource type="Resource" id="Resource_l0"]
 script = ExtResource("1_line")
-text = "Conozco bien a esos dos: Morales actúa por orgullo y por esa deuda, mientras que Vargas teme quedar como cobarde frente al pueblo."
+text = "Esos dos forasteros hablan raro: dicen «mi general» y preguntan por trenes. Ese que llaman Villa no sabe ni en qué año está."
 
 [resource]
 script = ExtResource("3_dlg")

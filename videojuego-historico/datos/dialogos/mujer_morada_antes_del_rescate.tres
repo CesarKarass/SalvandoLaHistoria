@@ -7,15 +7,15 @@
 
 [sub_resource type="Resource" id="Resource_l0"]
 script = ExtResource("1_line")
-text = "El Capitán Morales se debate por orgullo: no puede admitir que la deuda fue suya."
+text = "El de sombrero grande jura que viene de 1910. ¡Faltan cien años para eso!"
 
 [sub_resource type="Resource" id="Resource_l1"]
 script = ExtResource("1_line")
-text = "El Teniente Vargas teme perder su honor frente a todo el pueblo, y por eso no suelta la guarda."
+text = "Su compañero lo sigue a todas partes y no suelta la carabina."
 
 [sub_resource type="Resource" id="Resource_l2"]
 script = ExtResource("1_line")
-text = "Ninguno de los dos verá la razón mientras el otro lo mire de reojo."
+text = "Con buenas razones, o con algo que los sorprenda, quizá entiendan que no son de aquí."
 
 [resource]
 script = ExtResource("3_dlg")

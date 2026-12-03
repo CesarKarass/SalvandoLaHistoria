@@ -16,6 +16,8 @@ const MENSAJE_SEG := 2.5
 const COLOR_AURA := Color(0.55, 0.35, 0.95, 0.45)
 
 @export var intruso: NodePath
+## Otros intrusos que regresan junto con el principal (opositores, escolta).
+@export var acompanantes: Array[NodePath] = []
 @export var datos: IntrusoTemporal
 
 var cerrada: bool = false
@@ -30,10 +32,18 @@ func _ready() -> void:
 		global_position = nodo.global_position
 	z_index = -1
 	_pulso = create_tween().set_loops()
-	_pulso.tween_property(self, "scale", Vector2(1.15, 1.15), PULSO_SEG) \
-		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	_pulso.tween_property(self, "scale", Vector2.ONE, PULSO_SEG) \
-		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	(
+		_pulso
+		. tween_property(self, "scale", Vector2(1.15, 1.15), PULSO_SEG)
+		. set_trans(Tween.TRANS_SINE)
+		. set_ease(Tween.EASE_IN_OUT)
+	)
+	(
+		_pulso
+		. tween_property(self, "scale", Vector2.ONE, PULSO_SEG)
+		. set_trans(Tween.TRANS_SINE)
+		. set_ease(Tween.EASE_IN_OUT)
+	)
 
 
 func _draw() -> void:
@@ -56,6 +66,12 @@ func cerrar_grieta() -> void:
 	if nodo != null:
 		cierre.parallel().tween_property(nodo, "modulate:a", 0.0, CIERRE_SEG)
 		cierre.tween_callback(nodo.queue_free)
+	for ruta: NodePath in acompanantes:
+		var otro := get_node_or_null(ruta) as CanvasItem
+		if otro != null:
+			var tw := create_tween()
+			tw.tween_property(otro, "modulate:a", 0.0, CIERRE_SEG)
+			tw.tween_callback(otro.queue_free)
 	grieta_cerrada.emit()
 
 

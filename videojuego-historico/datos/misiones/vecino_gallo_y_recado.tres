@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Mision" format=3]
+
+[ext_resource type="Script" path="res://codigo/misiones/mision.gd" id="1_mision"]
+[ext_resource type="Resource" path="res://datos/objetos/recado.tres" id="2_recado"]
+[ext_resource type="Resource" path="res://datos/objetos/cubeta_agua.tres" id="3_cubeta"]
+
+[resource]
+script = ExtResource("1_mision")
+id = &"vecino_gallo_y_recado"
+titulo = "Los dos favores del Vecino"
+objetos_al_aceptar = Array[Resource]([ExtResource("2_recado")])
+entregas = Array[StringName]([&"gallo"])
+banderas_requeridas = Array[String](["recado_entregado"])
+recompensa = ExtResource("3_cubeta")

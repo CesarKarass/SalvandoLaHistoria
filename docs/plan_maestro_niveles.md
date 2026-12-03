@@ -11,6 +11,7 @@ Versión 1 — 3 de diciembre de 2026. Basado en el prompt del equipo («Lead Ga
 > - El **Nivel 4 (Nacozari, Sonora, 1907)** lo desarrolla otro integrante (primera versión en `9ffe4bf`, `docs/nivel_04_nacozari.md`): aquí sólo va su contrato con el resto del juego.
 
 ## Índice
+0. [Estado del trabajo (leer primero)](#0-estado-del-trabajo-leer-primero)
 1. [Ficha pedagógica y narrativa](#1-ficha-pedagógica-y-narrativa)
 2. [Investigación histórica comparada (niveles 1, 2 y 3)](#2-investigación-histórica-comparada-niveles-1-2-y-3)
 3. [Atlas de localizaciones y mapas únicos](#3-atlas-de-localizaciones-y-mapas-únicos)
@@ -20,6 +21,73 @@ Versión 1 — 3 de diciembre de 2026. Basado en el prompt del equipo («Lead Ga
 7. [Arquitectura técnica en Godot 4](#7-arquitectura-técnica-en-godot-4)
 - [Anexo A. Equivalencias entre el prompt y las reglas del equipo](#anexo-a-equivalencias-entre-el-prompt-y-las-reglas-del-equipo)
 - [Anexo B. Orden de trabajo sugerido](#anexo-b-orden-de-trabajo-sugerido)
+
+---
+
+## 0. Estado del trabajo (leer primero)
+
+> **Para cualquier agente (Claude, DSH, Codex…):** lee `AGENTS.md` y esta sección, y continúa con el **siguiente paso**. Al terminar un paso, actualiza esta sección en el mismo PR: márcalo como hecho, anota su PR y lo que quedó pendiente, y deja escrito cuál es el siguiente.
+
+Última actualización: 3-dic-2026.
+
+| Paso (Anexo B) | Estado | Rama / PR |
+|---|---|---|
+| Plan maestro (este documento) | Hecho | `docs/plan-maestro-niveles`, PR #6 |
+| 1. Base común | Hecho | `feature/base-comun-y-mapas`, PR #7 |
+| 2. Nivel 1 rediseñado | Hecho, con pendientes (abajo) | `feature/nivel1-villa`, PR #8 |
+| **3. Mapa general de México** | **Siguiente** | — |
+| 4. Niveles 2 y 3 | Mapas hechos; falta la lógica | — |
+| 5. Nivel 4 (conectar) | Pendiente | — |
+| 6. Nivel 5 y créditos | Mapa hecho; falta la lógica | — |
+
+**Cadena de PR:** #6 → #7 → #8. Si todavía no están fusionados en `desarollo`, la rama del siguiente paso sale de la rama del **último** PR (si sale de `desarollo` no verá este plan ni el trabajo hecho), y el PR dice de cuál depende.
+
+### 0.1 Lo que ya existe (reutilizar, no rehacer)
+
+- **Paso 1:**
+  - **Maletín y guardado:** `Item.es_unica` / `persistente`; `GameManager.collected_unique_tools`, `guardar()` / `cargar()` (`user://partida.save`; autoguardado al ganar).
+  - **Escenas y componentes:** `SpawnHerramientaUnica`, `MesaFabricacion` + `RecetaFabricacion`, `ZonaAnomalia` + `IntrusoTemporal` (con `acompanantes`).
+- **Paso 2:**
+  - **Misiones y debates:** `Mision` + `NPCMision` (encargo, recordatorio, entrega y recompensa), `DebateHistorico` + `RondaDebate` + `DebateEnCurso` (rondas, retroceso en ronda clave, reinicio tras 2 fallos).
+  - **Diálogos:** `DialogueManager.choice_selected`.
+  - **Datos:** en `datos/{misiones,debates,intrusos}/`. El Nivel 1 (`Event1`) es el ejemplo de cómo se conectan.
+- **Mapas de los niveles 2, 3 y 5:** los genera `herramientas/construir_mapas_niveles.gd` (con `constructor_mapas_base.gd`). Cada escena trae `PuntosClave` con los lugares del diseño (sección 6) y un script de nivel mínimo (`EventBase` con su bandera de victoria).
+- **Mapa general:** tiene entradas **provisionales** a los niveles 2, 3 y 5 (`EntradaNivel2/3/5` en `mapa_general_terreno.tscn`). El paso 3 las reemplaza.
+
+### 0.2 Pendientes del paso 2 (se pueden hacer en cualquier paso)
+
+- **Sprites provisionales:** Villa usa el del testigo, el opositor y Aldama el de Vargas, y Allende el de Morales. Hacer sprites propios (64×64, caminar de 8 cuadros):
+  - **Villa:** sombrero de ala ancha y cananas.
+  - **El opositor:** revolucionario de 1910.
+  - **Allende y Aldama:** militares de 1810.
+- **Iconos del maletín:** el gallo y el recado (`datos/objetos/`) no tienen icono; el gallo se dibuja como un círculo amarillo provisional.
+- **Opcional:** la parroquia del mapa tiene una torre; la real tiene dos.
+
+### 0.3 Siguiente paso: 3. Mapa general de México
+
+Ver Anexo B, la sección 3.2 (coordenadas en el mapa general) y la sección 7.5 (`FichaLugar`):
+- **Mapa:** mapa de México con recuadro del Bajío.
+- **Ficha del lugar:** antes de entrar a cada nivel, una ficha con su fecha y lugar.
+- **Desbloqueos:** cada nivel se abre con la bandera del anterior: `is_hidalgo_saved` → N2, `is_juarez_constitution_done` → N3, `is_pipila_saved` → N4, `is_nacozari_saved` → N5.
+- **Entradas:** reemplazar las provisionales.
+- **Pruebas:** prueba nueva de desbloqueos y accesibilidad del mapa.
+
+### 0.4 Notas prácticas (aprendidas en los pasos 1 y 2)
+
+- **Pruebas:** antes del PR, toda la suite de `pruebas/` en verde, sin errores ni advertencias. La única advertencia permitida es la del `project.godot` duplicado en `videojuego-historico/SalvandoLaHistoria/`, que subió `9ffe4bf` y no se toca.
+- **gdtoolkit:**
+  - Instalar con `pip install "gdtoolkit==4.*"`.
+  - La base de `desarollo` **no** pasa `gdformat` (la mayoría de los archivos se reformatearían): formatear **sólo los archivos nuevos**.
+  - En los existentes, corregir los avisos de `gdlint` sin reformatear el archivo entero, para no crear conflictos.
+  - `gdlint` no detecta identificadores sin declarar; correr también `godot --headless --path . --check-only -s res://<archivo>.gd`.
+- **Fin de línea:**
+  - El repo usa LF (`.gitattributes`), pero la copia local en Windows puede traer `.gd` con CRLF.
+  - Los reemplazos de texto que buscan `"\n"` fallan **en silencio**: quitar los `\r` antes, y usar reemplazos que avisen si no encuentran el texto.
+- **Escenas generadas:**
+  - Los mapas de los niveles 2, 3 y 5 y el suelo, las construcciones y los edificios de época del Nivel 1 salen de los scripts de `herramientas/`. Se cambia el script y se vuelve a correr; no se edita la escena a mano.
+  - Volver a correrlos cambia los `unique_id` (es normal).
+  - Arte de los edificios del Nivel 1: `herramientas/generar_edificios_nivel1.gd`.
+- **Datos históricos:** todo dato nuevo va con su fuente en `docs/fuentes_historicas.md`. Si las fuentes no coinciden (por ejemplo, la hora de llegada de Aldama), el juego no lo afirma.
 
 ---
 
@@ -458,7 +526,7 @@ Convención de los diagramas: `[ ]` acción del jugador, `( )` estado, `◆` dec
 Es la ruta más corta y enseña poco. El diálogo de cierre de Hidalgo compensa con un dato: por qué Villa no puede estar aquí.
 
 **Ruta 2 — Diálogo (la más larga y difícil).**
-1. Juntar **3 pistas** en el pueblo: hablar con Allende (fecha), con Aldama (la conspiración fue descubierta) y con el Sacristán (la fiesta de la Virgen de los Dolores, ese domingo).
+1. Juntar **3 pistas** en el pueblo: hablar con Allende (fecha), con Aldama (la conspiración fue descubierta) y con el Sacristán (es domingo y el pueblo vendrá a misa).
 2. Con las 3 pistas, el debate con Villa tiene **4 rondas**. En cada una hay 3 opciones: una correcta (dato verificado) y dos falsas, tomadas de la lista de errores (2.4).
 3. Si falla una ronda **clave** (la 2 o la 4), se **retrocede una ronda** y Villa «se enoja» (sube la tensión de la zona). Dos fallos seguidos reinician el debate.
 4. Al ganar las 4 rondas, Villa acepta que es de otro siglo. ⇒ cierre de grieta.

@@ -7,11 +7,11 @@
 
 [sub_resource type="Resource" id="Resource_l0"]
 script = ExtResource("1_line")
-text = "¡Por favor, calma! Nadie debe salir herido de esta plaza."
+text = "Viajero, esta madrugada debía llamar al pueblo… y estos hombres armados no son de aquí."
 
 [sub_resource type="Resource" id="Resource_l1"]
 script = ExtResource("1_line")
-text = "No puedo moverme mientras las espadas crucen frente a mí."
+text = "No me dejan moverme. Habla con ellos, o busca algo que los haga entrar en razón."
 
 [resource]
 script = ExtResource("3_dlg")

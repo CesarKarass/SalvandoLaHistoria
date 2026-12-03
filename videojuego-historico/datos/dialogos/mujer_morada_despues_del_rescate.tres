@@ -7,11 +7,11 @@
 
 [sub_resource type="Resource" id="Resource_l0"]
 script = ExtResource("1_line")
-text = "Hoy el honor se ganó sin espadas. Qué bueno que escucharon a un inocente."
+text = "Los forasteros desaparecieron como si nunca hubieran estado. ¡Qué cosa tan rara!"
 
 [sub_resource type="Resource" id="Resource_l1"]
 script = ExtResource("1_line")
-text = "El orgullo pesa menos cuando se carga con otros."
+text = "Al menos el padre está libre."
 
 [resource]
 script = ExtResource("3_dlg")

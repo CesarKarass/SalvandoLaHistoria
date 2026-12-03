@@ -1,48 +1,70 @@
 class_name Event1
 extends EventBase
-## Evento 1: "Rescate en la Plaza de Dolores" (Nivel 1).
+## Evento 1: "Rescate en la Plaza de Dolores" (Nivel 1, plan maestro 6.1).
 ##
-## El duelo (Capitán Morales ↔ Teniente Vargas con Miguel Hidalgo en medio)
-## se puede resolver de dos formas:
-##   Ruta A — persuadir a ambos duelistas con las opciones correctas
-##            (banderas `duel_a_calmed` y `duel_b_calmed`);
-##   Ruta B — B1: usar la Bolsa de monedas o la Cubeta de agua seleccionada
-##            en el inventario sobre un duelistas; B2: tocar la campana de la
-##            parroquia (tras hablar con el Sacristán).
-## Al interrumpir el duelo se lanza `resolution_dialogue` y, al terminar,
-## `win()` activa `is_hidalgo_saved` y vuelve al Overworld.
+## Pancho Villa (1910) y un opositor revolucionario se colaron por una grieta
+## del tiempo y retienen a Miguel Hidalgo en la plaza. Tres rutas:
+##   Ruta 1 — usar la bolsa de monedas sobre Villa o el opositor;
+##   Ruta 2 — juntar 3 pistas (Allende, Aldama, Sacristán) y ganar el debate
+##            de 4 rondas (`DebateHistorico`; fallar una ronda clave retrocede,
+##            dos fallos seguidos lo reinician);
+##   Ruta 3 — cumplir el encargo del Vecino Asustado (gallo + recado a Doña
+##            Clara), que da la cubeta de agua, y usarla en la disputa.
+## Al resolverse, la `ZonaAnomalia` cierra la grieta (Villa regresa a 1910),
+## se lanza `resolution_dialogue` y `win()` activa `is_hidalgo_saved`.
 
 const DUEL_INTERVAL := 1.4          ## segundos entre estocadas
 const DUEL_LUNGE_PX := 14.0         ## avance de cada espadachín hacia el centro
 const KNOCKBACK_PX := 30.0          ## retroceso al tocar la zona peligrosa
 const MAP_LIMITS := Rect2(0, 0, 2752, 1536)  ## 172x96 tiles (herramientas/construir_nivel1.gd)
 const CAM_ZOOM := Vector2(2, 2)  ## entero: cada pixel del arte mide igual en pantalla
-const RUTA_B_ITEM_IDS: Array[String] = ["bolsa_monedas", "cubeta_agua"]
+## Cada fallo grave del debate acelera la disputa (más tensión).
+const TENSION_PASO := 0.5
+const MENSAJE_SEG := 3.0
+const ID_BOLSA := &"bolsa_monedas"
+const ID_CUBETA := &"cubeta_agua"
+## Banderas de las pistas de la Ruta 2.
+const PISTAS: Array[String] = ["pista_fecha", "pista_conspiracion", "pista_domingo"]
+const MAPA_GENERAL := "res://escenas/mapa_general/mapa_general.tscn"
+const AVISO_REINICIO := (
+	"Dos fallos seguidos: Villa ya no te escucha. Habla con él para empezar de nuevo."
+)
+const AVISO_CAMPANA_ANTES := (
+	"El Sacristán cuida la cuerda: «La campana llamará al pueblo"
+	+ " cuando el padre esté libre»."
+)
+const AVISO_CAMPANA_DESPUES := (
+	"¡Dong, dong! Según la tradición, la campana llamó al pueblo esta madrugada."
+)
 
-@export var persuasion_a: Dialogue   ## diálogo con opciones (Capitán Morales)
-@export var persuasion_b: Dialogue   ## diálogo con opciones (Teniente Vargas)
-@export var surprise_dialogue: Dialogue   ## reacción al objeto/campana (Ruta B)
-@export var resolution_dialogue: Dialogue ## desenlace final (4 líneas)
+@export var debate: DebateHistorico        ## Ruta 2: rondas del debate con Villa
+@export var dialogo_sin_pistas: Dialogue   ## Villa antes de juntar las 3 pistas
+@export var dialogo_bolsa: Dialogue        ## Ruta 1: reacción a la bolsa de monedas
+@export var dialogo_cubeta: Dialogue       ## Ruta 3: reacción a la cubeta de agua
+@export var resolution_dialogue: Dialogue  ## desenlace tras cerrar la grieta
 
-## Ruta A: espejo de las banderas `duel_a_calmed` / `duel_b_calmed`.
-var duel_a_calmed: bool = false
-var duel_b_calmed: bool = false
-## ¿El duelo sigue en pie? Lo pone en false `interrupt_duel()`.
+## ¿La disputa sigue en pie? La pone en false `interrupt_duel()`.
 var duel_active: bool = true
+## Debate en curso (Ruta 2); se crea al empezar la primera ronda.
+var debate_en_curso: DebateEnCurso = null
+## Sube con cada fallo grave del debate; acelera la disputa.
+var tension: int = 0
 
 var _duel_elapsed: float = 0.0
 var _duel_tw: Tween = null
 var _flash_tw: Tween = null
-## "" = resolviendo; "sorpresa" y "resolucion" = etapas del cierre.
+## "" = resolviendo; "debate", "sorpresa" y "resolucion" = etapas.
 var _stage: String = ""
 var _pending_advance: bool = false
-var _with_surprise: bool = false
+var _sorpresa: Dialogue = null
+var _ultima_opcion: int = -1
 
 var _duelist_a: InteractTarget = null
 var _duelist_b: InteractTarget = null
 var _hazard: Area2D = null
 var _destello: Sprite2D = null
 var _campana: InteractTarget = null
+var _zona: ZonaAnomalia = null
 var _base_a_x: float = 0.0
 var _base_b_x: float = 0.0
 
@@ -54,6 +76,7 @@ func _ready() -> void:
 	_hazard = get_node_or_null("ZonaPeligroDuelo") as Area2D
 	_destello = get_node_or_null("Destello") as Sprite2D
 	_campana = get_node_or_null("CapaEdificios/Campana") as InteractTarget
+	_zona = get_node_or_null("CapaEdificios/Duelo/AuraDeVilla") as ZonaAnomalia
 	if _duelist_a != null:
 		_base_a_x = _duelist_a.position.x
 		_duelist_a.activated.connect(_on_duelist_a_activated)
@@ -64,13 +87,14 @@ func _ready() -> void:
 		_hazard.body_entered.connect(_on_hazard_entered)
 	if _campana != null:
 		_campana.activated.connect(_on_campana_activated)
+	DialogueManager.choice_selected.connect(_on_choice_selected)
 
 func _process(delta: float) -> void:
 	super._process(delta)
 	if not duel_active:
 		return
 	_duel_elapsed += delta
-	if _duel_elapsed >= DUEL_INTERVAL:
+	if _duel_elapsed >= DUEL_INTERVAL / (1.0 + TENSION_PASO * tension):
 		_duel_elapsed = 0.0
 		_golpe_duelo()
 
@@ -150,58 +174,102 @@ func _liberar_jugador(player: Player) -> void:
 # ------------------------------------------------------------------ rutas
 
 func _on_duelist_a_activated() -> void:
-	_hablar_con_duelista(true)
+	_hablar_con_intrusos()
 
 func _on_duelist_b_activated() -> void:
-	_hablar_con_duelista(false)
+	_hablar_con_intrusos()
 
-## Interactuar con un duelista: Ruta B1 si lleva cualquier objeto de la Ruta B
-## en el inventario (aunque no esté seleccionado); si no, Ruta A (diálogo con
-## opciones). El objeto se consume al usarlo.
-func _hablar_con_duelista(es_morales: bool) -> void:
-	if not duel_active:
+## Interactuar con Villa o el opositor: Ruta 1 (bolsa, se gasta) o Ruta 3
+## (cubeta, persistente: no se gasta) si están en el maletín; si no, Ruta 2.
+func _hablar_con_intrusos() -> void:
+	if not duel_active or _stage != "":
 		return
-	var usado: StringName = &""
-	for id: String in RUTA_B_ITEM_IDS:
-		if Inventory.has_item(StringName(id)):
-			usado = StringName(id)
-			break
-	if usado != &"":
-		Inventory.remove_item(usado)
-		interrupt_duel(true)   # B1 → diálogo de sorpresa + resolución
+	if Inventory.has_item(ID_BOLSA):
+		Inventory.remove_item(ID_BOLSA)
+		interrupt_duel(dialogo_bolsa)
 		return
-	var dlg: Dialogue = persuasion_a if es_morales else persuasion_b
-	if dlg != null:
-		DialogueManager.start(dlg)
+	if Inventory.has_item(ID_CUBETA):
+		interrupt_duel(dialogo_cubeta)
+		return
+	if not tiene_pistas():
+		if dialogo_sin_pistas != null:
+			DialogueManager.start(dialogo_sin_pistas)
+		return
+	if debate == null:
+		return
+	if debate_en_curso == null:
+		debate_en_curso = DebateEnCurso.new(debate)
+	_stage = "debate"
+	_iniciar_ronda()
 
-## Ruta B2: la campana de la parroquia (requiere haber hablado con el Sacristán).
+## Ruta 2: ¿ya habló con Allende, Aldama y el Sacristán?
+func tiene_pistas() -> bool:
+	for bandera: String in PISTAS:
+		if not GameManager.get_flag(bandera):
+			return false
+	return true
+
+func _iniciar_ronda() -> void:
+	if DialogueManager.state != DialogueManager.State.IDLE:
+		_pending_advance = true
+		return
+	_ultima_opcion = -1
+	DialogueManager.start(debate_en_curso.dialogo_ronda())
+
+func _on_choice_selected(index: int) -> void:
+	if _stage == "debate":
+		_ultima_opcion = index
+
+## Aplica la respuesta elegida al terminar la reacción de Villa.
+func _resolver_ronda() -> void:
+	if _ultima_opcion < 0:
+		_stage = ""   # cerró el diálogo sin elegir: puede volver a hablar
+		return
+	match debate_en_curso.responder(_ultima_opcion):
+		DebateEnCurso.Resultado.GANADO:
+			_stage = ""
+			interrupt_duel()
+		DebateEnCurso.Resultado.RETROCESO:
+			_subir_tension("¡Villa se enoja! Retrocedes una ronda.")
+			_iniciar_ronda()
+		DebateEnCurso.Resultado.REINICIO:
+			_subir_tension(AVISO_REINICIO)
+			_stage = ""
+		_:
+			_iniciar_ronda()
+
+func _subir_tension(aviso: String) -> void:
+	tension += 1
+	if _hud != null:
+		_hud.show_message(aviso, MENSAJE_SEG)
+
+## La campana ya no resuelve: es ambientación (la tradición dice que llamó
+## al pueblo, sin documento que lo pruebe; docs/fuentes_historicas.md).
 func _on_campana_activated() -> void:
-	if not duel_active:
+	if _hud == null:
 		return
-	if not GameManager.get_flag("conocio_sacristan"):
-		if _hud != null:
-			_hud.show_message(
-				"El Sacristán cuida la cuerda. Habla con él antes de tocar la campana.", 3.0)
-		return
-	interrupt_duel(true)
+	if duel_active:
+		_hud.show_message(AVISO_CAMPANA_ANTES, MENSAJE_SEG)
+	else:
+		_hud.show_message(AVISO_CAMPANA_DESPUES, MENSAJE_SEG)
 
-## Punto de entrada compartido de las rutas (Paso 5) y del cierre (Paso 6).
-## `con_sorpresa` añade la reacción `surprise_dialogue` antes de la resolución.
-func interrupt_duel(con_sorpresa: bool = false) -> void:
+## Punto de entrada compartido de las 3 rutas. `sorpresa` es la reacción de
+## Villa al objeto (Rutas 1 y 3); sin ella se pasa directo al cierre.
+func interrupt_duel(sorpresa: Dialogue = null) -> void:
 	if not duel_active:
 		return
 	duel_active = false
-	_with_surprise = con_sorpresa and surprise_dialogue != null
-	# 1) Detener tweens y devolver a los duelistas a su posición base.
+	_sorpresa = sorpresa
+	# 1) Detener tweens y devolver a los intrusos a su posición base.
 	if _duel_tw != null and _duel_tw.is_running():
 		_duel_tw.kill()
 	if _flash_tw != null and _flash_tw.is_running():
 		_flash_tw.kill()
 	if _destello != null:
 		_destello.visible = false
-	if _duelist_a != null:
+	if is_instance_valid(_duelist_a):
 		_duelist_a.position.x = _base_a_x
-	if _duelist_b != null:
+	if is_instance_valid(_duelist_b):
 		_duelist_b.position.x = _base_b_x
 	# 2) Desactivar la zona peligrosa.
 	if _hazard != null:
@@ -214,40 +282,46 @@ func interrupt_duel(con_sorpresa: bool = false) -> void:
 			var npc := child as NPC
 			if npc != null and npc.dialogue_post != null:
 				npc.dialogue = npc.dialogue_post
-	# 4) Lanzar la secuencia de cierre.
-	_stage = "sorpresa" if _with_surprise else "resolucion"
+	# 4) Reacción de Villa (si la hay) y cierre de la grieta.
+	if _sorpresa != null:
+		_stage = "sorpresa"
+	else:
+		_cerrar_grieta()
+		_stage = "resolucion"
 	_arrancar_dialogo_pendiente()
+
+func _cerrar_grieta() -> void:
+	if _zona != null:
+		_zona.cerrar_grieta()
 
 ## Arranca el diálogo de la etapa actual (o deja constancia si hay otro abierto).
 func _arrancar_dialogo_pendiente() -> void:
 	if DialogueManager.state != DialogueManager.State.IDLE:
 		_pending_advance = true
 		return
-	var dlg: Dialogue = surprise_dialogue if _stage == "sorpresa" else resolution_dialogue
+	var dlg: Dialogue = _sorpresa if _stage == "sorpresa" else resolution_dialogue
 	if dlg != null:
 		DialogueManager.start(dlg)
 
-## Ruta A: cuando ambos duelistas quedaron calmados, se interrumpe el duelo.
 func _on_dialogue_finished() -> void:
 	super._on_dialogue_finished()
 	if _pending_advance:
 		_pending_advance = false
-		_arrancar_dialogo_pendiente()
+		if _stage == "debate":
+			_iniciar_ronda()
+		else:
+			_arrancar_dialogo_pendiente()
 		return
-	if _stage == "sorpresa":
-		_stage = "resolucion"
-		_arrancar_dialogo_pendiente()
-		return
-	if _stage == "resolucion":
-		_stage = ""
-		win()
-		return
-	if not duel_active:
-		return
-	duel_a_calmed = GameManager.get_flag("duel_a_calmed")
-	duel_b_calmed = GameManager.get_flag("duel_b_calmed")
-	if duel_a_calmed and duel_b_calmed:
-		interrupt_duel()
+	match _stage:
+		"debate":
+			_resolver_ronda()
+		"sorpresa":
+			_cerrar_grieta()
+			_stage = "resolucion"
+			_arrancar_dialogo_pendiente()
+		"resolucion":
+			_stage = ""
+			win()
 
 # ------------------------------------------------------------- cierre/victoria
 
@@ -257,7 +331,7 @@ func _on_win() -> void:
 		_hud.show_result("¡Victoria! Hidalgo está a salvo.")
 	_set_player_movable(false)
 	await get_tree().create_timer(1.2).timeout
-	SceneTransition.change_scene("res://escenas/mapa_general/mapa_general.tscn", "AparicionDesdeNivel1")
+	SceneTransition.change_scene(MAPA_GENERAL, "AparicionDesdeNivel1")
 
 func _on_lose() -> void:
 	# Sin temporizador (use_timer = false) no debería ocurrir; se mantiene
@@ -267,4 +341,4 @@ func _on_lose() -> void:
 		_hud.show_result("Derrota... el tiempo se agotó.")
 	_set_player_movable(false)
 	await get_tree().create_timer(1.5).timeout
-	SceneTransition.change_scene("res://escenas/mapa_general/mapa_general.tscn", "AparicionDesdeNivel1")
+	SceneTransition.change_scene(MAPA_GENERAL, "AparicionDesdeNivel1")

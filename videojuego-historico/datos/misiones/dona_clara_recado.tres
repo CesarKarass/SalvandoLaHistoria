@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Mision" format=3]
+
+[ext_resource type="Script" path="res://codigo/misiones/mision.gd" id="1_mision"]
+
+[resource]
+script = ExtResource("1_mision")
+id = &"dona_clara_recado"
+titulo = "Recado para Doña Clara"
+entregas = Array[StringName]([&"recado"])
+bandera_al_cumplir = "recado_entregado"

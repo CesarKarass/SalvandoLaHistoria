@@ -1,6 +1,7 @@
 class_name NivelConvergencia
 extends EventBase
-## Nivel 5 — La Convergencia Temporal: plaza inventada, de noche, con fragmentos de las cuatro épocas.
+## Nivel 5 — La Convergencia Temporal: plaza inventada, de noche, con
+## fragmentos de las cuatro épocas.
 ##
 ## Por ahora es sólo el mapa: lo genera `herramientas/construir_mapas_niveles.gd`
 ## (no editar la escena a mano: cambiar el constructor y volver a correrlo).

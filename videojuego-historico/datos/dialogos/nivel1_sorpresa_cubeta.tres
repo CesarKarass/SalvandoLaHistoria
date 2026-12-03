@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="Dialogue" format=3]
+
+[ext_resource type="Script" path="res://codigo/dialogos/linea_dialogo.gd" id="1_line"]
+[ext_resource type="Script" path="res://codigo/dialogos/opcion_dialogo.gd" id="2_choice"]
+[ext_resource type="Script" path="res://codigo/dialogos/dialogo.gd" id="3_dlg"]
+
+[sub_resource type="Resource" id="Resource_l0"]
+script = ExtResource("1_line")
+text = "¡Brrr! ¡Agua helada! Ya, ya… se me bajó el coraje."
+
+[sub_resource type="Resource" id="Resource_l1"]
+script = ExtResource("1_line")
+speaker = "Opositor revolucionario"
+text = "Mi general, esta plaza no es nuestra. Mejor regresamos por donde vinimos."
+
+[resource]
+script = ExtResource("3_dlg")
+npc_name = "Pancho Villa"
+lines = Array[ExtResource("1_line")]([SubResource("Resource_l0"), SubResource("Resource_l1")])

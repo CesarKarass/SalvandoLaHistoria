@@ -3,6 +3,7 @@
 Instrucciones para cualquier IA que programe en este repositorio: DeepSeek Harness, Claude Code, Codex, Cursor, Copilot, etc.
 Juego 2D cenital educativo (historia de México, 12 a 15 años), pixel art estilo «16 bits», PC y Android.
 Proyecto Godot en `videojuego-historico/`: **las rutas de este archivo son relativas a esa carpeta** (o `res://`), salvo `docs/` y `AGENTS*.md`, que están en la raíz del repositorio. Reglas completas del equipo: `docs/reglas_de_desarrollo.md`; si algo aquí lo contradice, manda ese documento.
+**Antes de trabajar en los niveles, lee la sección «0. Estado del trabajo» de `docs/plan_maestro_niveles.md`**: dice qué está hecho, qué falta y cuál es el siguiente paso. Al terminar un paso, actualízala en el mismo PR.
 No crear un `CLAUDE.md` ni otro archivo de reglas aparte: este es el único. Reglas personales, en `AGENTS.local.md` (no se versiona).
 
 ## Dónde está cada cosa
@@ -17,13 +18,13 @@ No crear un `CLAUDE.md` ni otro archivo de reglas aparte: este es el único. Reg
 | `escenas/interfaz/{menus,maletin,dialogo,hud,controles_tactiles,transicion}/` | Interfaz |
 | `codigo/{niveles,personajes,objetos,dialogos,maletin,interfaz,mundo}/` | Scripts que no van junto a una escena |
 | `globales/` | Autoloads (singletons) |
-| `codigo/misiones/` | Recursos de misión: `RecetaFabricacion`, `IntrusoTemporal` |
-| `datos/{dialogos,objetos,recetas,jugador,interfaz}/` | Recursos `.tres`: diálogos, objetos, recetas de fabricación, animaciones, estilo |
+| `codigo/misiones/` | Recursos de misión: `Mision`, `DebateHistorico` (+ `RondaDebate`, `DebateEnCurso`), `RecetaFabricacion`, `IntrusoTemporal` |
+| `datos/{dialogos,objetos,recetas,misiones,debates,intrusos,jugador,interfaz}/` | Recursos `.tres`: diálogos, objetos, recetas de fabricación, misiones de NPC, debates, intrusos temporales, animaciones, estilo |
 | `arte/{personajes,edificios,decoracion,objetos,efectos,tilesets,interfaz}/` | PNG; la fuente `.pxo` de Pixelorama va en su subcarpeta `pixelorama/` |
 | `sonido/{efectos,musica}/` | Audio |
 | `arte/terceros/<pack>/` | Assets de otros autores, cada pack con su `LICENSE.txt` (registro en `docs/creditos_assets.md`) |
 | `pruebas/` | Pruebas (`prueba_*.tscn`) |
-| `herramientas/` | Scripts para generar o revisar contenido (`construir_nivel1.gd`, `construir_mapas_niveles.gd`) |
+| `herramientas/` | Scripts para generar o revisar contenido (`construir_nivel1.gd`, `generar_edificios_nivel1.gd`, `construir_mapas_niveles.gd` con su base `constructor_mapas_base.gd`) |
 
 ## Idioma y nombres
 - Respuestas, commits y descripciones de PR en español.
@@ -37,7 +38,12 @@ No crear un `CLAUDE.md` ni otro archivo de reglas aparte: este es el único. Reg
 - Viewport 960×540, `canvas_items`, filtro Nearest, snap a pixel. **Cámara del mundo con zoom entero 2** (no 1.85).
 - Personajes en lienzo de 64×64. Hoja de caminar de 8 cuadros (512×64) por dirección. Adultos de ~40–44 px de alto, estudiante ~38–40, con pivote en los pies.
 - **Nunca** `scale` distinto de 1 ni `rotation` en sprites del mundo. Si algo se ve grande, se pide redibujarlo.
-- Sólo colores de la paleta del proyecto. No generar ni reemplazar arte, audio o paleta sin que lo pida quien es responsable.
+- **Se puede generar arte nuevo y usar assets libres** cuando el plan lo necesite (autorizado por el equipo el 3-dic-2026), con estas condiciones:
+  - Respetar la escala de esta sección.
+  - Usar colores de la paleta del proyecto. Mientras no exista `arte/paleta/salvando_la_historia.gpl`, tomarlos del arte que ya está en `arte/`.
+  - De preferencia, generarlo con un script reproducible en `herramientas/`.
+  - Los assets de otros autores van en `arte/terceros/<pack>/`, con su `LICENSE.txt` y registrados en `docs/creditos_assets.md`; sólo CC0 o CC-BY, y los CC-BY con crédito.
+- **No** reemplazar ni modificar arte que ya hizo un integrante, ni audio ni la paleta, sin que lo pida su responsable: el arte nuevo va en archivos nuevos.
 
 ## GDScript (el proyecto ya lo cumple: no romperlo)
 - Tipado estático en todo: variables, parámetros y `-> tipo` en cada función.

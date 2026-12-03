@@ -15,14 +15,15 @@ const CAPA_MUROS := 2
 
 const OBJETIVOS: Array[String] = ["DuelistaA", "DuelistaB", "Hidalgo", "Campana", "Sacristan",
 	"MujerMorada", "DonTomas", "Mateo", "VecinoAsustado", "DonaClara", "RecogibleBolsa",
-	"RecogibleCubeta", "BancaFuenteSur1", "BancaFuenteOeste", "Secreto"]
+	"RecogibleGallo", "Allende", "Aldama", "BancaFuenteSur1", "BancaFuenteOeste", "Secreto"]
 
 func _ready() -> void:
 	_run()
 
 func _run() -> void:
 	var results: Array[String] = []
-	var e1: Event1 = load("res://escenas/niveles/nivel_01_plaza_dolores/nivel_01_plaza_dolores.tscn").instantiate()
+	var escena := load("res://escenas/niveles/nivel_01_plaza_dolores/nivel_01_plaza_dolores.tscn")
+	var e1: Event1 = (escena as PackedScene).instantiate()
 	add_child(e1)
 	await get_tree().process_frame
 

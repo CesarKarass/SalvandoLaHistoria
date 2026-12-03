@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Dialogue" format=3 uid="uid://cm45j708e8v56"]
+
+[ext_resource type="Script" uid="uid://dhasp7gyxa10k" path="res://codigo/dialogos/linea_dialogo.gd" id="1_line"]
+[ext_resource type="Script" uid="uid://b852sw20jnfng" path="res://codigo/dialogos/opcion_dialogo.gd" id="2_choice"]
+[ext_resource type="Script" uid="uid://dio70ogmp00rj" path="res://codigo/dialogos/dialogo.gd" id="3_dlg"]
+[ext_resource type="Texture2D" uid="uid://ckexhag5jfjgs" path="res://arte/personajes/npc/testigo.png" id="4_tex"]
+
+[sub_resource type="Resource" id="Resource_l0"]
+script = ExtResource("1_line")
+text = "Nunca vi a dos hombres dejar las espadas tan rápido. ¡Fue su palabra la que los detuvo!"
+
+[sub_resource type="Resource" id="Resource_l1"]
+script = ExtResource("1_line")
+text = "La plaza vuelve a respirar. Gracias, joven."
+
+[resource]
+script = ExtResource("3_dlg")
+npc_name = "Testigo"
+portrait = ExtResource("4_tex")
+lines = Array[ExtResource("1_line")]([SubResource("Resource_l0"), SubResource("Resource_l1")])

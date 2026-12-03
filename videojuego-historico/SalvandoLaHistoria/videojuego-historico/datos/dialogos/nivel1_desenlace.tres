@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="Dialogue" format=3 uid="uid://b08re5qd1b4gs"]
+
+[ext_resource type="Script" uid="uid://dhasp7gyxa10k" path="res://codigo/dialogos/linea_dialogo.gd" id="1_line"]
+[ext_resource type="Script" uid="uid://b852sw20jnfng" path="res://codigo/dialogos/opcion_dialogo.gd" id="2_choice"]
+[ext_resource type="Script" uid="uid://dio70ogmp00rj" path="res://codigo/dialogos/dialogo.gd" id="3_dlg"]
+[ext_resource type="Texture2D" uid="uid://clgvx5mwiuhnq" path="res://arte/personajes/retratos/retrato_hidalgo.png" id="4_tex"]
+[ext_resource type="Texture2D" uid="uid://b3tghxnk13l5j" path="res://arte/personajes/retratos/retrato_capitan_morales.png" id="5_tex1"]
+[ext_resource type="Texture2D" uid="uid://cgsqf07x01ktl" path="res://arte/personajes/retratos/retrato_teniente_vargas.png" id="5_tex2"]
+
+[sub_resource type="Resource" id="Resource_l0"]
+script = ExtResource("1_line")
+speaker = "Miguel Hidalgo"
+portrait = ExtResource("4_tex")
+text = "¡Gracias por ayudarme! Un instante más y este enfrentamiento habría terminado en una desgracia."
+
+[sub_resource type="Resource" id="Resource_l1"]
+script = ExtResource("1_line")
+speaker = "Capitán Morales"
+portrait = ExtResource("5_tex1")
+text = "Perdónenos, padre Hidalgo. El orgullo nos nubló el juicio... Qué bueno que nos detuvimos antes de herirnos."
+
+[sub_resource type="Resource" id="Resource_l2"]
+script = ExtResource("1_line")
+speaker = "Teniente Vargas"
+portrait = ExtResource("5_tex2")
+text = "Tiene razón, Capitán. Qué bueno que no nos derrotamos el uno al otro; el pueblo nos necesita unidos, no divididos."
+
+[sub_resource type="Resource" id="Resource_l3"]
+script = ExtResource("1_line")
+speaker = "Miguel Hidalgo"
+portrait = ExtResource("4_tex")
+text = "Así se habla. La verdadera fuerza nace del entendimiento. Y a ti, joven viajero, gracias por devolver la paz a esta plaza."
+next_line = -2
+
+[resource]
+script = ExtResource("3_dlg")
+npc_name = "Miguel Hidalgo"
+portrait = ExtResource("4_tex")
+lines = Array[ExtResource("1_line")]([SubResource("Resource_l0"), SubResource("Resource_l1"), SubResource("Resource_l2"), SubResource("Resource_l3")])

@@ -33,4 +33,7 @@ position = Vector2(475, 507)
 
 [node name="ControlesTactiles" parent="." unique_id=1455536483 instance=ExtResource("7_touch")]
 
+[node name="AparicionDesdeNivel4" type="Marker2D" parent="PuntosDeAparicion"]
+position = Vector2(760, 195)
+
 [editable path="Mapa"]

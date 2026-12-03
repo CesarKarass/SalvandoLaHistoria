@@ -1,0 +1,115 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://escenas/niveles/nivel_04_nacozari/nivel_04_nacozari.gd" id="1_level"]
+[ext_resource type="Script" path="res://codigo/niveles/nacozari/paisaje_nacozari.gd" id="2_landscape"]
+[ext_resource type="Script" path="res://codigo/niveles/nacozari/via_nacozari.gd" id="3_track"]
+[ext_resource type="Script" path="res://codigo/niveles/nacozari/tren_provisional.gd" id="4_train"]
+[ext_resource type="Script" path="res://codigo/niveles/nacozari/valvula_vapor.gd" id="5_valve"]
+[ext_resource type="Script" path="res://codigo/personajes/corredor_lateral.gd" id="6_runner"]
+[ext_resource type="Script" path="res://codigo/interfaz/nacozari/hud_nacozari.gd" id="7_hud"]
+[ext_resource type="PackedScene" path="res://escenas/interfaz/menus/menu_pausa.tscn" id="8_pause"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
+size = Vector2(520, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_runner"]
+size = Vector2(18, 38)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_valve"]
+radius = 11.0
+
+[node name="Nivel04Nacozari" type="Node2D"]
+script = ExtResource("1_level")
+event_id = "nacozari_1907"
+use_timer = false
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(240, 135)
+zoom = Vector2(2, 2)
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+scroll_base_offset = Vector2(0, 0)
+
+[node name="Montanas" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.16, 0)
+motion_mirroring = Vector2(480, 0)
+
+[node name="Paisaje" type="Node2D" parent="ParallaxBackground/Montanas"]
+script = ExtResource("2_landscape")
+
+[node name="ViaSuperior" type="Node2D" parent="."]
+script = ExtResource("3_track")
+rail_y = 176.0
+
+[node name="ViaInferior" type="Node2D" parent="."]
+script = ExtResource("3_track")
+rail_y = 245.0
+lower_lane = true
+
+[node name="Tren" type="Node2D" parent="."]
+position = Vector2(24, 45)
+script = ExtResource("4_train")
+
+[node name="Valvulas" type="Node2D" parent="."]
+
+[node name="ValvulaPosterior" type="Area2D" parent="Valvulas"]
+position = Vector2(190, 145)
+script = ExtResource("5_valve")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Valvulas/ValvulaPosterior"]
+shape = SubResource("CircleShape2D_valve")
+
+[node name="ValvulaCentral" type="Area2D" parent="Valvulas"]
+position = Vector2(285, 145)
+script = ExtResource("5_valve")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Valvulas/ValvulaCentral"]
+shape = SubResource("CircleShape2D_valve")
+
+[node name="ValvulaDelantera" type="Area2D" parent="Valvulas"]
+position = Vector2(380, 145)
+script = ExtResource("5_valve")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Valvulas/ValvulaDelantera"]
+shape = SubResource("CircleShape2D_valve")
+
+[node name="PuntosDeAparicion" type="Node2D" parent="."]
+
+[node name="AparicionInicial" type="Marker2D" parent="PuntosDeAparicion"]
+position = Vector2(80, 246)
+
+[node name="PlayerSideRunner" type="CharacterBody2D" parent="."]
+position = Vector2(80, 246)
+script = ExtResource("6_runner")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerSideRunner"]
+position = Vector2(0, -19)
+shape = SubResource("RectangleShape2D_runner")
+
+[node name="Suelo" type="StaticBody2D" parent="."]
+position = Vector2(240, 252)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Suelo"]
+shape = SubResource("RectangleShape2D_floor")
+
+[node name="ObstacleSpawner" type="Timer" parent="."]
+wait_time = 2.55
+one_shot = false
+
+[node name="Obstaculos" type="Node2D" parent="."]
+
+[node name="Proyectiles" type="Node2D" parent="."]
+
+[node name="HUD_Nacozari" type="CanvasLayer" parent="."]
+layer = 20
+
+[node name="Capa" type="Control" parent="HUD_Nacozari"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("7_hud")
+
+[node name="MenuPausa" parent="." instance=ExtResource("8_pause")]

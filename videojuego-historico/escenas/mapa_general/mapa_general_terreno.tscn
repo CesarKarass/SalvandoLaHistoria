@@ -753,3 +753,32 @@ offset_bottom = -158.0
 horizontal_alignment = 1
 text = "Plaza de Dolores"
 
+
+[node name="EntradaNivel4" type="Area2D" parent="CapaEdificios"]
+position = Vector2(760, 120)
+script = ExtResource("event_entry")
+scene_path = "res://escenas/niveles/nivel_04_nacozari/nivel_04_nacozari.tscn"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CapaEdificios/EntradaNivel4"]
+shape = SubResource("CircEntry")
+
+[node name="Brillo" type="Sprite2D" parent="CapaEdificios/EntradaNivel4"]
+modulate = Color(1, 1, 1, 0.55)
+position = Vector2(0, -64)
+texture = ExtResource("tex_brillo")
+
+[node name="ArcoMision" type="Sprite2D" parent="CapaEdificios/EntradaNivel4"]
+position = Vector2(0, -64)
+texture = ExtResource("tex_arco")
+
+[node name="Flecha" type="Sprite2D" parent="CapaEdificios/EntradaNivel4"]
+position = Vector2(0, -140)
+texture = ExtResource("tex_flecha")
+
+[node name="Label" type="Label" parent="CapaEdificios/EntradaNivel4"]
+offset_left = -110.0
+offset_top = -184.0
+offset_right = 110.0
+offset_bottom = -158.0
+horizontal_alignment = 1
+text = "Nacozari · Nivel 4"

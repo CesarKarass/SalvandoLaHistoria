@@ -14,7 +14,10 @@ Catálogo de packs recomendados y sus licencias: `docs/plan_maestro_niveles.md`,
 
 | Asset / pack | Autor | Licencia | Enlace | Carpeta en el proyecto | Dónde se usa | ¿Pide crédito? |
 |---|---|---|---|---|---|---|
-| | | | | | | |
+| Roguelike/RPG pack | Kenney (kenney.nl) | CC0 | <https://kenney.nl/assets/roguelike-rpg-pack> | `arte/terceros/kenney_roguelike_rpg/` | Suelos, alfombras, estantes, columnas, puertas y árboles de los niveles 2, 3 y 5 (`arte/tilesets/tileset_niveles.tres`) | No (se agradece) |
+| Roguelike Indoors | Kenney (kenney.nl) | CC0 | <https://kenney.nl/assets/roguelike-indoors> | `arte/terceros/kenney_roguelike_indoors/` | Curules, mesa de la presidencia, candelabros, retratos y alfombra del pasillo (niveles 2 y 5) | No (se agradece) |
+| Tiny Town | Kenney (kenney.nl) | CC0 | <https://kenney.nl/assets/tiny-town> | `arte/terceros/kenney_tiny_town/` | Iconos de palanca, pala y mango de madera (`datos/objetos/`) | No (se agradece) |
+| Tiny Dungeon | Kenney (kenney.nl) | CC0 | <https://kenney.nl/assets/tiny-dungeon> | `arte/terceros/kenney_tiny_dungeon/` | Iconos de martillo y cabeza de hierro (`datos/objetos/`) | No (se agradece) |
 
 ## Personajes del generador LPC
 

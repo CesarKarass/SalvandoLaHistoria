@@ -782,3 +782,63 @@ offset_right = 110.0
 offset_bottom = -158.0
 horizontal_alignment = 1
 text = "Nacozari · Nivel 4"
+
+[node name="EntradaNivel2" type="Area2D" parent="CapaEdificios"]
+position = Vector2(60, 280)
+script = ExtResource("event_entry")
+scene_path = "res://escenas/niveles/nivel_02_congreso_1857/nivel_02_congreso_1857.tscn"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CapaEdificios/EntradaNivel2"]
+shape = SubResource("CircEntry")
+
+[node name="Flecha" type="Sprite2D" parent="CapaEdificios/EntradaNivel2"]
+position = Vector2(0, -60)
+texture = ExtResource("tex_flecha")
+
+[node name="Label" type="Label" parent="CapaEdificios/EntradaNivel2"]
+offset_left = -50.0
+offset_top = -104.0
+offset_right = 130.0
+offset_bottom = -78.0
+horizontal_alignment = 1
+text = "Congreso 1857 · Nivel 2"
+
+[node name="EntradaNivel3" type="Area2D" parent="CapaEdificios"]
+position = Vector2(905, 280)
+script = ExtResource("event_entry")
+scene_path = "res://escenas/niveles/nivel_03_alhondiga_granaditas/nivel_03_alhondiga_granaditas.tscn"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CapaEdificios/EntradaNivel3"]
+shape = SubResource("CircEntry")
+
+[node name="Flecha" type="Sprite2D" parent="CapaEdificios/EntradaNivel3"]
+position = Vector2(0, -60)
+texture = ExtResource("tex_flecha")
+
+[node name="Label" type="Label" parent="CapaEdificios/EntradaNivel3"]
+offset_left = -150.0
+offset_top = -104.0
+offset_right = 40.0
+offset_bottom = -78.0
+horizontal_alignment = 1
+text = "Guanajuato · Nivel 3"
+
+[node name="EntradaNivel5" type="Area2D" parent="CapaEdificios"]
+position = Vector2(205, 228)
+script = ExtResource("event_entry")
+scene_path = "res://escenas/niveles/nivel_05_convergencia/nivel_05_convergencia.tscn"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CapaEdificios/EntradaNivel5"]
+shape = SubResource("CircEntry")
+
+[node name="Flecha" type="Sprite2D" parent="CapaEdificios/EntradaNivel5"]
+position = Vector2(0, -60)
+texture = ExtResource("tex_flecha")
+
+[node name="Label" type="Label" parent="CapaEdificios/EntradaNivel5"]
+offset_left = -90.0
+offset_top = -104.0
+offset_right = 90.0
+offset_bottom = -78.0
+horizontal_alignment = 1
+text = "Convergencia · Nivel 5"

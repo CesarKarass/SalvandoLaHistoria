@@ -36,4 +36,13 @@ position = Vector2(475, 507)
 [node name="AparicionDesdeNivel4" type="Marker2D" parent="PuntosDeAparicion"]
 position = Vector2(760, 195)
 
+[node name="AparicionDesdeNivel2" type="Marker2D" parent="PuntosDeAparicion"]
+position = Vector2(130, 280)
+
+[node name="AparicionDesdeNivel3" type="Marker2D" parent="PuntosDeAparicion"]
+position = Vector2(835, 280)
+
+[node name="AparicionDesdeNivel5" type="Marker2D" parent="PuntosDeAparicion"]
+position = Vector2(205, 300)
+
 [editable path="Mapa"]

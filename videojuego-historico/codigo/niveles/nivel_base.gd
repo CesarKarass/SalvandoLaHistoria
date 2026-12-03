@@ -4,8 +4,8 @@ extends Node2D
 ## la cámara al tamaño del mapa.
 ## Convención: los Marker2D de spawn viven bajo "PuntosDeAparicion"; el spawn por defecto
 ## es "PuntosDeAparicion/AparicionInicial" y GameManager.pending_spawn selecciona otro por nombre.
-## El mapa es la escena instanciada como "Mapa" con un TileMapLayer de suelo
-## ("Mapa/CapaSuelo"; se acepta "Mapa/Room" como compatibilidad).
+## El suelo es un TileMapLayer "CapaSuelo" en la raíz del nivel o dentro de la
+## escena instanciada como "Mapa" ("Mapa/CapaSuelo"; también "Mapa/Room").
 
 ## Zoom de cámara por defecto. Siempre entero (2): con zooms como 1.85 unos
 ## pixeles del arte salen más grandes que otros y el sprite "tiembla".
@@ -37,7 +37,9 @@ func clamp_camera_to_map() -> void:
 	var cam := player.get_node_or_null("Camera2D") as Camera2D
 	if cam == null:
 		return
-	var room := get_node_or_null("Mapa/CapaSuelo") as TileMapLayer
+	var room := get_node_or_null("CapaSuelo") as TileMapLayer
+	if room == null:
+		room = get_node_or_null("Mapa/CapaSuelo") as TileMapLayer
 	if room == null:
 		room = get_node_or_null("Mapa/Room") as TileMapLayer
 	if room == null or room.tile_set == null:

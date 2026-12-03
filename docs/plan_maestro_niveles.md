@@ -34,13 +34,13 @@ Versión 1 — 3 de diciembre de 2026. Basado en el prompt del equipo («Lead Ga
 |---|---|---|
 | Plan maestro (este documento) | Hecho | `docs/plan-maestro-niveles`, PR #6 |
 | 1. Base común | Hecho | `feature/base-comun-y-mapas`, PR #7 |
-| 2. Nivel 1 rediseñado | Hecho, con pendientes (abajo) | `feature/nivel1-villa` (PR que depende del #7) |
+| 2. Nivel 1 rediseñado | Hecho, con pendientes (abajo) | `feature/nivel1-villa`, PR #8 |
 | **3. Mapa general de México** | **Siguiente** | — |
 | 4. Niveles 2 y 3 | Mapas hechos; falta la lógica | — |
 | 5. Nivel 4 (conectar) | Pendiente | — |
 | 6. Nivel 5 y créditos | Mapa hecho; falta la lógica | — |
 
-**Cadena de PR:** #6 → #7 → paso 2. Si todavía no están fusionados en `desarollo`, la rama del siguiente paso sale de la rama del **último** PR (si sale de `desarollo` no verá este plan ni el trabajo hecho), y el PR dice de cuál depende.
+**Cadena de PR:** #6 → #7 → #8. Si todavía no están fusionados en `desarollo`, la rama del siguiente paso sale de la rama del **último** PR (si sale de `desarollo` no verá este plan ni el trabajo hecho), y el PR dice de cuál depende.
 
 ### 0.1 Lo que ya existe (reutilizar, no rehacer)
 

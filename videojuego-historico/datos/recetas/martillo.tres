@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="RecetaFabricacion" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://codigo/misiones/receta_fabricacion.gd" id="1_receta"]
+[ext_resource type="Resource" path="res://datos/objetos/martillo.tres" id="2_martillo"]
+
+[resource]
+script = ExtResource("1_receta")
+resultado = ExtResource("2_martillo")
+materiales = Array[StringName]([&"cabeza_de_hierro", &"mango_de_madera"])
+consume_materiales = true

@@ -17,6 +17,9 @@ var selected_index: int = 0
 func add_item(item: Item, qty: int = 1) -> bool:
 	if item == null or qty <= 0 or item.grid_size.x <= 0 or item.grid_size.y <= 0:
 		return false
+	# Regla de unicidad: nunca dos herramientas únicas iguales en el maletín.
+	if item.es_unica and (qty > 1 or has_item(item.id)):
+		return false
 
 	# Trabajar en una copia: si no cabe toda la cantidad, no se recoge nada.
 	var pending: Array[Dictionary] = []
@@ -52,6 +55,8 @@ func add_item(item: Item, qty: int = 1) -> bool:
 
 	items = pending
 	inventory_changed.emit()
+	if item.es_unica:
+		GameManager.registrar_herramienta(item.id)
 	return true
 
 
@@ -170,6 +175,51 @@ func _find_nearest_space(excluded_index: int, origin: Vector2i, item_size: Vecto
 
 func clear() -> void:
 	items.clear()
+	selected_index = 0
+	inventory_changed.emit()
+	selection_changed.emit()
+
+
+## Contenido del maletín para el guardado: sólo objetos guardados como recurso
+## (`datos/objetos/*.tres`), que se pueden volver a cargar por su ruta.
+func exportar() -> Array:
+	var datos: Array = []
+	for entry: Dictionary in items:
+		var item: Item = entry["item"] as Item
+		if item == null or item.resource_path == "" or item.resource_path.contains("::"):
+			push_warning("Inventory: objeto sin archivo .tres, no se guarda: %s" % [item])
+			continue
+		datos.append({
+			"ruta": item.resource_path,
+			"cantidad": int(entry["count"]),
+			"posicion": entry["position"],
+			"tamano": entry["size"],
+		})
+	return datos
+
+
+## Reemplaza el maletín con lo que devolvió `exportar()`.
+func importar(datos: Array) -> void:
+	items.clear()
+	for d: Variant in datos:
+		if not d is Dictionary:
+			continue
+		var registro := d as Dictionary
+		var item := load(str(registro.get("ruta", ""))) as Item
+		if item == null:
+			continue
+		var posicion: Vector2i = registro.get("posicion", Vector2i.ZERO)
+		var tamano: Vector2i = registro.get("tamano", item.grid_size)
+		if not _can_place_in(items, -1, posicion, tamano):
+			posicion = _find_first_space(items, tamano)
+			if posicion.x < 0:
+				continue
+		items.append({
+			"item": item,
+			"count": maxi(1, int(registro.get("cantidad", 1))),
+			"position": posicion,
+			"size": tamano,
+		})
 	selected_index = 0
 	inventory_changed.emit()
 	selection_changed.emit()

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="FichaMapa" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://codigo/mapa/ficha_mapa.gd" id="1_ficha"]
+[ext_resource type="Texture2D" path="res://arte/mapa/postal_n1.png" id="2_img"]
+
+[resource]
+script = ExtResource("1_ficha")
+nivel_id = "region_bajio"
+nombre = "El Bajío"
+fecha = "Nueva España · 1810"
+contexto = "Dolores y Guanajuato están a un paso. El Bajío es la cuna del movimiento insurgente; acércate para ver la región ampliada."
+imagen = ExtResource("2_img")
+escena = "res://escenas/mapa_general/mapa_bajio.tscn"
+spawn_id = "AparicionInicial"
+accion = "Entrar"
+requisito = ""
+requisito_nombre = ""
+punto_mapa = Vector2(527, 362)
+punto_inset = Vector2(0, 0)
+esta_en_inset = false

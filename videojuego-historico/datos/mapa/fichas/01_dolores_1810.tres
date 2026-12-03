@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="FichaMapa" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://codigo/mapa/ficha_mapa.gd" id="1_ficha"]
+[ext_resource type="Texture2D" path="res://arte/mapa/postal_n1.png" id="2_img"]
+
+[resource]
+script = ExtResource("1_ficha")
+nivel_id = "nivel_1"
+nombre = "Plaza de Dolores"
+fecha = "Guanajuato · 16 de septiembre de 1810"
+contexto = "La madrugada del 16 de septiembre de 1810, Miguel Hidalgo convoca al pueblo desde el atrio de la parroquia de Dolores. El movimiento que empieza aquí cambiará la historia de la Nueva España."
+imagen = ExtResource("2_img")
+escena = "res://escenas/niveles/nivel_01_plaza_dolores/nivel_01_plaza_dolores.tscn"
+spawn_id = "AparicionInicial"
+accion = "Viajar"
+requisito = ""
+requisito_nombre = ""
+punto_mapa = Vector2(503, 336)
+punto_inset = Vector2(496, 256)
+esta_en_inset = true

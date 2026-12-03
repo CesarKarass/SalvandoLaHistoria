@@ -28,16 +28,16 @@ Versión 1 — 3 de diciembre de 2026. Basado en el prompt del equipo («Lead Ga
 
 > **Para cualquier agente (Claude, DSH, Codex…):** lee `AGENTS.md` y esta sección, y continúa con el **siguiente paso**. Al terminar un paso, actualiza esta sección en el mismo PR: márcalo como hecho, anota su PR y lo que quedó pendiente, y deja escrito cuál es el siguiente.
 
-Última actualización: 3-dic-2026.
+Última actualización: 3-dic-2026 (paso 3 hecho).
 
 | Paso (Anexo B) | Estado | Rama / PR |
 |---|---|---|
 | Plan maestro (este documento) | Hecho | `docs/plan-maestro-niveles`, PR #6 |
 | 1. Base común | Hecho | `feature/base-comun-y-mapas`, PR #7 |
 | 2. Nivel 1 rediseñado | Hecho, con pendientes (abajo) | `feature/nivel1-villa`, PR #8 |
-| **3. Mapa general de México** | **Siguiente** | — |
-| 4. Niveles 2 y 3 | Mapas hechos; falta la lógica | — |
-| 5. Nivel 4 (conectar) | Pendiente | — |
+| 3. Mapa general de México | Hecho | `feature/mapa-general-mexico` (PR pendiente) |
+| **4. Niveles 2 y 3** | **Siguiente**: mapas hechos, falta la lógica | — |
+| 5. Nivel 4 (conectar) | Hecho con el paso 3 (ficha en el mapa + desbloqueo por `is_pipila_saved`) | `feature/mapa-general-mexico` |
 | 6. Nivel 5 y créditos | Mapa hecho; falta la lógica | — |
 
 **Cadena de PR:** #6 → #7 → #8. Si todavía no están fusionados en `desarollo`, la rama del siguiente paso sale de la rama del **último** PR (si sale de `desarollo` no verá este plan ni el trabajo hecho), y el PR dice de cuál depende.
@@ -52,7 +52,7 @@ Versión 1 — 3 de diciembre de 2026. Basado en el prompt del equipo («Lead Ga
   - **Diálogos:** `DialogueManager.choice_selected`.
   - **Datos:** en `datos/{misiones,debates,intrusos}/`. El Nivel 1 (`Event1`) es el ejemplo de cómo se conectan.
 - **Mapas de los niveles 2, 3 y 5:** los genera `herramientas/construir_mapas_niveles.gd` (con `constructor_mapas_base.gd`). Cada escena trae `PuntosClave` con los lugares del diseño (sección 6) y un script de nivel mínimo (`EventBase` con su bandera de victoria).
-- **Mapa general:** tiene entradas **provisionales** a los niveles 2, 3 y 5 (`EntradaNivel2/3/5` en `mapa_general_terreno.tscn`). El paso 3 las reemplaza.
+- **Mapa general (paso 3):** pergamino de México de 960×544 (`arte/mapa/mapa_mexico.png`, generado por `herramientas/construir_mapa_mexico.gd`), `FichaLugar`, `Desbloqueos` y fichas en `datos/mapa/fichas/`. El recuadro del Bajío es `escenas/mapa_general/mapa_bajio.tscn` (N1 y N3). Las entradas provisionales `EntradaNivel2/3/5` se eliminaron con la plaza vieja.
 
 ### 0.2 Pendientes del paso 2 (se pueden hacer en cualquier paso)
 
@@ -63,18 +63,27 @@ Versión 1 — 3 de diciembre de 2026. Basado en el prompt del equipo («Lead Ga
 - **Iconos del maletín:** el gallo y el recado (`datos/objetos/`) no tienen icono; el gallo se dibuja como un círculo amarillo provisional.
 - **Opcional:** la parroquia del mapa tiene una torre; la real tiene dos.
 
-### 0.3 Siguiente paso: 3. Mapa general de México
+### 0.3 Paso 3 hecho: mapa general de México
 
-Ver Anexo B, la sección 3.2 (coordenadas en el mapa general) y la sección 7.5 (`FichaLugar`):
-- **Mapa:** mapa de México con recuadro del Bajío.
-- **Ficha del lugar:** antes de entrar a cada nivel, una ficha con su fecha y lugar.
-- **Desbloqueos:** cada nivel se abre con la bandera del anterior: `is_hidalgo_saved` → N2, `is_juarez_constitution_done` → N3, `is_pipila_saved` → N4, `is_nacozari_saved` → N5.
-- **Entradas:** reemplazar las provisionales.
-- **Pruebas:** prueba nueva de desbloqueos y accesibilidad del mapa.
+Lo que quedó (commit en `feature/mapa-general-mexico`; PR pendiente de abrir):
+- **Mapa caminable:** `escenas/mapa_general/mapa_general.tscn` con `mapa_mexico.gd` (`MapaMexico extends LevelBase`), fondo `arte/mapa/mapa_mexico.png` (960×544) y el jugador caminando por el pergamino; la cámara se limita a mano a 0..960 × 0..544.
+- **Recuadro del Bajío:** `escenas/mapa_general/mapa_bajio.tscn` (misma clase, `es_inset = true`) con Dolores, Guanajuato y CDMX a ×4, y un `Volver` que regresa al mapa grande en `AparicionDesdeBajio`.
+- **Ficha del lugar:** `FichaLugar` (`codigo/interfaz/mapa/ficha_lugar.gd` + `escenas/interfaz/mapa/ficha_lugar.tscn`) con lugar, fecha, ilustración, contexto y botón «Viajar»; si el destino está cerrado, explica qué falta.
+- **Desbloqueos:** `codigo/mapa/desbloqueos.gd` aplica la cadena `is_hidalgo_saved` → N2, `is_juarez_constitution_done` → N3, `is_pipila_saved` → N4, `is_nacozari_saved` → N5.
+- **Datos:** seis `FichaMapa` en `datos/mapa/fichas/` (N1..N5 y el Bajío); `MarcadorNivel` dibuja el sello (abierto/cerrado) y su etiqueta.
+- **Pruebas:** `pruebas/prueba_mapa_desbloqueos.gd` (cadena de banderas, escenas y spawns reales) y `pruebas/prueba_mapa_accesible.gd` (cámara, sellos, ficha que abre y bloquea, spawns y regreso del Bajío); `prueba_arte` y `prueba_nivel4_accesible` actualizadas.
+- **Desvíos respecto a §3.3:** el mapa se juega con **zoom 2** (regla del equipo) en vez de zoom 1, así que la vista es desplazable y no se ve México entero de una vez; el arte es un PNG generado (más simple que un tilemap) y las «postales» de cada ficha son siluetas provisorias del mismo generador. Pendiente de arte real si el equipo lo pide.
+
+### 0.3.1 Siguiente paso: 4. Niveles 2 y 3 (lógica)
+
+Ver la sección 6 (diseño de N2 y N3) y el Anexo B:
+- Conectar las escenas generadas (`nivel_02_congreso_1857`, `nivel_03_alhondiga_granaditas`) con sus misiones, debates y banderas de victoria (`is_juarez_constitution_done`, `is_pipila_saved`).
+- Añadir su `prueba_nivelN_rutas` y `prueba_nivelN_accesible`, como el Nivel 1.
+- Los mapas ya se generan con `herramientas/construir_mapas_niveles.gd`; no editar la escena a mano.
 
 ### 0.4 Notas prácticas (aprendidas en los pasos 1 y 2)
 
-- **Pruebas:** antes del PR, toda la suite de `pruebas/` en verde, sin errores ni advertencias. La única advertencia permitida es la del `project.godot` duplicado en `videojuego-historico/SalvandoLaHistoria/`, que subió `9ffe4bf` y no se toca.
+- **Pruebas:** antes del PR, toda la suite de `pruebas/` en verde, sin errores ni advertencias. La copia anidada `videojuego-historico/SalvandoLaHistoria/` que subió `9ffe4bf` ya se eliminó (`41314ba`), así que no debe quedar ninguna advertencia.
 - **gdtoolkit:**
   - Instalar con `pip install "gdtoolkit==4.*"`.
   - La base de `desarollo` **no** pasa `gdformat` (la mayoría de los archivos se reformatearían): formatear **sólo los archivos nuevos**.

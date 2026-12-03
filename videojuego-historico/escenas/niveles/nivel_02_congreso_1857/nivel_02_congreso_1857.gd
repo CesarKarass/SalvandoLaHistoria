@@ -1,6 +1,7 @@
 class_name NivelCongreso1857
 extends EventBase
-## Nivel 2 — Ciudad de México, 5 de febrero de 1857: jura de la Constitución en el salón de sesiones del Congreso (Palacio Nacional).
+## Nivel 2 — Ciudad de México, 5 de febrero de 1857: jura de la Constitución
+## en el salón de sesiones del Congreso (Palacio Nacional).
 ##
 ## Por ahora es sólo el mapa: lo genera `herramientas/construir_mapas_niveles.gd`
 ## (no editar la escena a mano: cambiar el constructor y volver a correrlo).

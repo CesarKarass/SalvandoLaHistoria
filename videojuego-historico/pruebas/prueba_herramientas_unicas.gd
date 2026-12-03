@@ -54,8 +54,17 @@ func _run() -> void:
 	r.append("mesa_puede_fabricar=" + str(mesa.puede_fabricar()))
 	mesa.interact()
 	r.append("martillo_fabricado=" + str(Inventory.has_item(&"martillo")))
-	r.append("materiales_gastados=" + str(not Inventory.has_item(&"cabeza_de_hierro") \
-			and not Inventory.has_item(&"mango_de_madera")))
+	r.append(
+		(
+			"materiales_gastados="
+			+ str(
+				(
+					not Inventory.has_item(&"cabeza_de_hierro")
+					and not Inventory.has_item(&"mango_de_madera")
+				)
+			)
+		)
+	)
 	r.append("martillo_registrado=" + str(GameManager.herramienta_obtenida(&"martillo")))
 	r.append("mesa_se_apaga=" + str(not mesa.activa))
 

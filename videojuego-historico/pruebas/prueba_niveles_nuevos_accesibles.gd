@@ -1,7 +1,8 @@
 extends Node2D
 ## Niveles 2, 3 y 5 (mapas generados por herramientas/construir_mapas_niveles.gd):
 ## desde la aparición inicial se llega a cada lugar de `PuntosClave` y a la
-## salida al mapa general, igual que cada objeto con el que se interactúa. Misma técnica que prueba_nivel1_accesible: cuadrícula
+## salida al mapa general, igual que cada objeto con el que se interactúa.
+## Misma técnica que prueba_nivel1_accesible: cuadrícula
 ## de 8 px con las colisiones fijas (capa 2) engordadas con el radio del jugador.
 ## También revisa el tamaño (similar o mayor al Nivel 1, 172x96 tiles).
 ##
@@ -15,7 +16,8 @@ const TAMANO_NIVEL_1 := Vector2i(172, 96)
 
 const NIVELES: Dictionary = {
 	"nivel2": "res://escenas/niveles/nivel_02_congreso_1857/nivel_02_congreso_1857.tscn",
-	"nivel3": "res://escenas/niveles/nivel_03_alhondiga_granaditas/nivel_03_alhondiga_granaditas.tscn",
+	"nivel3":
+	"res://escenas/niveles/nivel_03_alhondiga_granaditas/nivel_03_alhondiga_granaditas.tscn",
 	"nivel5": "res://escenas/niveles/nivel_05_convergencia/nivel_05_convergencia.tscn",
 }
 
@@ -44,8 +46,15 @@ func _revisar(clave: String, nivel: Node2D) -> Array[String]:
 	var r: Array[String] = []
 	var suelo := nivel.get_node("CapaSuelo") as TileMapLayer
 	var usado := suelo.get_used_rect()
-	r.append("%s_tamano_minimo=%s" % [clave, str(usado.size.x >= TAMANO_NIVEL_1.x and usado.size.y >= TAMANO_NIVEL_1.y)])
-	r.append("%s_es_evento=%s" % [clave, str(nivel is EventBase and not (nivel as EventBase).use_timer)])
+	r.append(
+		(
+			"%s_tamano_minimo=%s"
+			% [clave, str(usado.size.x >= TAMANO_NIVEL_1.x and usado.size.y >= TAMANO_NIVEL_1.y)]
+		)
+	)
+	r.append(
+		"%s_es_evento=%s" % [clave, str(nivel is EventBase and not (nivel as EventBase).use_timer)]
+	)
 	var limites := Rect2(Vector2(usado.position * 16), Vector2(usado.size * 16))
 	var ancho := int(limites.size.x / CELDA)
 	var alto := int(limites.size.y / CELDA)
@@ -60,7 +69,12 @@ func _revisar(clave: String, nivel: Node2D) -> Array[String]:
 
 	var spawn := (nivel.get_node("PuntosDeAparicion/AparicionInicial") as Node2D).global_position
 	var jugador := nivel.find_child("Jugador", true, false) as Node2D
-	r.append("%s_jugador_en_aparicion=%s" % [clave, str(jugador != null and jugador.global_position.distance_to(spawn) < 1.0)])
+	r.append(
+		(
+			"%s_jugador_en_aparicion=%s"
+			% [clave, str(jugador != null and jugador.global_position.distance_to(spawn) < 1.0)]
+		)
+	)
 	var alcanzable := _recorrer(_celda_de(spawn), bloqueada, ancho, alto)
 	r.append("%s_aparicion_libre=%s" % [clave, str(alcanzable.size() > 0)])
 
@@ -71,7 +85,10 @@ func _revisar(clave: String, nivel: Node2D) -> Array[String]:
 			faltan.append(punto.name)
 	# Objetos con los que se interactúa (recogibles, mesas de fabricación).
 	for nodo in nivel.get_node("CapaObjetos").find_children("*", "Area2D", true, false):
-		if nodo.has_method("interact") and not _cerca_de_alcanzable((nodo as Node2D).global_position, alcanzable):
+		if (
+			nodo.has_method("interact")
+			and not _cerca_de_alcanzable((nodo as Node2D).global_position, alcanzable)
+		):
 			faltan.append(nodo.name)
 	var salida := nivel.get_node_or_null("Salida") as Node2D
 	if salida == null or not _cerca_de_alcanzable(salida.global_position, alcanzable):

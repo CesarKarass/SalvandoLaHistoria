@@ -23,13 +23,13 @@ const ESCALA_MAX := 6.0
 const MARGEN_IZQ := 0.05            # 5% del ancho de pantalla
 const MARGEN_ABAJO := 0.07          # 7% del alto de pantalla
 
+var botones: Array[BotonMenu] = []
+var escala := 1.0
+
 @onready var columna: Control = $Columna
 @onready var vigneta: TextureRect = $Vineta
 @onready var oscurecer_izq: TextureRect = $OscurecerIzq
 @onready var musica: AudioStreamPlayer = $MusicaMenu
-
-var botones: Array[BotonMenu] = []
-var escala := 1.0
 
 
 func _ready() -> void:

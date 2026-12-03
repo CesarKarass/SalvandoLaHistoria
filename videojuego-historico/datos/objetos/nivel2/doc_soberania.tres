@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Item" format=3]
+
+[ext_resource type="Script" path="res://codigo/objetos/objeto.gd" id="1_x1ok7"]
+
+[resource]
+script = ExtResource("1_x1ok7")
+id = &"doc_soberania"
+display_name = "Artículo 39: soberanía popular"
+description = "«La soberanía nacional reside esencial y originariamente en el pueblo.»"
+valid_for = Array[StringName]([&"documento_nivel2"])

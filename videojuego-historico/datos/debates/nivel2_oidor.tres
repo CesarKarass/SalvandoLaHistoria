@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="DebateHistorico" format=3]
+
+[ext_resource type="Script" path="res://codigo/misiones/ronda_debate.gd" id="1_0ydhc"]
+[ext_resource type="Script" path="res://codigo/misiones/debate_historico.gd" id="2_kdaxs"]
+
+[sub_resource type="Resource" id="Resource_ef5ta"]
+script = ExtResource("1_0ydhc")
+pregunta = "¿Con qué derecho juran una Constitución sin la sanción del Rey?"
+opciones = Array[String](["El virreinato terminó en 1821: en 1857 México es una república y no hay rey que sancione.", "Con el derecho que nos da la fuerza de las armas.", "Esperaremos a que el Rey autorice la Constitución."])
+reacciones = Array[String](["Exacto: la independencia se consumó en 1821. Ningún monarca gobierna México desde entonces.", "La fuerza no funda una ley; la Constitución se apoya en la soberanía del pueblo.", "El Rey no tiene autoridad en México desde 1821."])
+
+[sub_resource type="Resource" id="Resource_2th5b"]
+script = ExtResource("1_0ydhc")
+pregunta = "Esas cédulas de 1760 todavía rigen: toda ley necesita el sello real."
+opciones = Array[String](["Las cédulas virreinales caducaron con el imperio; hoy manda la Constitución.", "Las cédulas se mantienen hasta que el Rey diga lo contrario.", "Da igual: el Congreso puede legislar sin fundamento."])
+reacciones = Array[String](["Correcto: el orden virreinal terminó con la independencia. Las cédulas de 1760 no son ley vigente.", "No: no hay Rey que diga nada en México desde 1821.", "No es indiferente: la ley se funda en la soberanía del pueblo, no en la fuerza."])
+clave = true
+
+[sub_resource type="Resource" id="Resource_wljk6"]
+script = ExtResource("1_0ydhc")
+pregunta = "¿Y si el pueblo se equivoca al darse esa Constitución?"
+opciones = Array[String](["El pueblo es soberano y puede reformar su Constitución por los cauces que ella misma fija.", "Por eso conviene que un monarca ilustrado decida por él.", "El pueblo nunca se equivoca: no hace falta reformar nada."])
+reacciones = Array[String](["Eso dice el artículo 39: la soberanía reside en el pueblo, y la Constitución prevé su reforma.", "Eso es precisamente lo que la Constitución de 1857 vino a terminar.", "La Constitución sí prevé reformas; la soberanía no significa infalibilidad."])
+
+[resource]
+script = ExtResource("2_kdaxs")
+hablante = "El oidor"
+rondas = Array[ExtResource("1_0ydhc")]([SubResource("Resource_ef5ta"), SubResource("Resource_2th5b"), SubResource("Resource_wljk6")])

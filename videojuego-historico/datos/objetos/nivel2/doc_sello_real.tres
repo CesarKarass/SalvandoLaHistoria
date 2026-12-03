@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" format=3]
+
+[ext_resource type="Script" path="res://codigo/objetos/objeto.gd" id="1_ghxao"]
+
+[resource]
+script = ExtResource("1_ghxao")
+id = &"doc_sello_real"
+display_name = "Sello real de la Audiencia"
+description = "«Sin el sello real ningún acuerdo del Congreso tendrá valor.»
+
+(Fuera de época: el virreinato terminó en 1821.)"
+valid_for = Array[StringName]([&"documento_nivel2"])

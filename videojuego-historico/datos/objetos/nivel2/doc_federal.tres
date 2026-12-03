@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Item" format=3]
+
+[ext_resource type="Script" path="res://codigo/objetos/objeto.gd" id="1_k6htr"]
+
+[resource]
+script = ExtResource("1_k6htr")
+id = &"doc_federal"
+display_name = "Artículo 40: república federal"
+description = "«Es voluntad del pueblo mexicano constituirse en una república representativa, democrática, federal…»"
+valid_for = Array[StringName]([&"documento_nivel2"])

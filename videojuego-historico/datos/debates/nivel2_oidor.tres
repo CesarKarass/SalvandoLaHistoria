@@ -20,7 +20,7 @@ clave = true
 script = ExtResource("1_0ydhc")
 pregunta = "¿Y si el pueblo se equivoca al darse esa Constitución?"
 opciones = Array[String](["El pueblo es soberano y puede reformar su Constitución por los cauces que ella misma fija.", "Por eso conviene que un monarca ilustrado decida por él.", "El pueblo nunca se equivoca: no hace falta reformar nada."])
-reacciones = Array[String](["Eso dice el artículo 39: la soberanía reside en el pueblo, y la Constitución prevé su reforma.", "Eso es precisamente lo que la Constitución de 1857 vino a terminar.", "La Constitución sí prevé reformas; la soberanía no significa infalibilidad."])
+reacciones = Array[String](["Eso dice el artículo 39: la soberanía reside en el pueblo, y el artículo 127 dice cómo reformar la Constitución.", "Eso es precisamente lo que la Constitución de 1857 vino a terminar.", "La Constitución sí prevé reformas; la soberanía no significa infalibilidad."])
 
 [resource]
 script = ExtResource("2_kdaxs")

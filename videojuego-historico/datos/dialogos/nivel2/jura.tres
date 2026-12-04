@@ -6,7 +6,7 @@
 
 [sub_resource type="Resource" id="Resource_60wr5"]
 script = ExtResource("1_akv7u")
-text = "«En el nombre de Dios y por la voluntad del pueblo, la Constitución de 1857 queda jurada.»"
+text = "«En el nombre de Dios y con la autoridad del pueblo mexicano…»: así empieza la Constitución de 1857, que hoy queda jurada."
 
 [sub_resource type="Resource" id="Resource_yusim"]
 script = ExtResource("1_akv7u")
@@ -14,7 +14,7 @@ text = "Gómez Farías firma. Comonfort la expide. El oidor, sin cédulas que lo
 
 [sub_resource type="Resource" id="Resource_5pfx8"]
 script = ExtResource("1_akv7u")
-text = "El Viajero lleva un ejemplar a Oaxaca. Benito Juárez lo recibe: «Me apresuraré a ponerla en práctica.»"
+text = "El Viajero lleva un ejemplar a Oaxaca. Años después, Juárez escribirá en sus Apuntes: «me apresuré a ponerla en práctica»."
 
 [resource]
 script = ExtResource("3_rvpoh")

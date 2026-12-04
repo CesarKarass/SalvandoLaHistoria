@@ -10,8 +10,7 @@ extends Node2D
 ## Ejecuta: godot --headless --path <proyecto> res://pruebas/prueba_nivel3_rutas.tscn
 
 const ESCENA := (
-	"res://escenas/niveles/nivel_03_alhondiga_granaditas/"
-	+ "nivel_03_alhondiga_granaditas.tscn"
+	"res://escenas/niveles/nivel_03_alhondiga_granaditas/" + "nivel_03_alhondiga_granaditas.tscn"
 )
 const RUTA_MATERIALES := "res://datos/objetos/nivel3/"
 
@@ -39,15 +38,18 @@ func _limpiar_dialogos() -> void:
 func _nueva_instancia() -> NivelAlhondiga1810:
 	GameManager.reset_progress()
 	Inventory.clear()
-	var nivel: NivelAlhondiga1810 = (load(ESCENA) as PackedScene).instantiate() as NivelAlhondiga1810
+	var nivel: NivelAlhondiga1810 = (
+		(load(ESCENA) as PackedScene).instantiate() as NivelAlhondiga1810
+	)
 	add_child(nivel)
 	return nivel
 
 
 func _dar(id: StringName, qty: int = 1) -> void:
-	var item := load(RUTA_MATERIALES + String(id) + ".tres") as Item
-	if item == null:
-		item = load("res://datos/objetos/" + String(id) + ".tres") as Item
+	var ruta := RUTA_MATERIALES + String(id) + ".tres"
+	if not ResourceLoader.exists(ruta):
+		ruta = "res://datos/objetos/" + String(id) + ".tres"
+	var item := load(ruta) as Item
 	for i: int in qty:
 		Inventory.add_item(item, 1)
 
@@ -161,10 +163,7 @@ func _run() -> void:
 	nivel._al_llegar_pipila()
 	await _esperar(2)
 	_ok("victoria", nivel.completado())
-	_ok(
-		"bandera_pipila",
-		GameManager.get_flag(NivelAlhondiga1810.BANDERA_VICTORIA)
-	)
+	_ok("bandera_pipila", GameManager.get_flag(NivelAlhondiga1810.BANDERA_VICTORIA))
 
 	for linea: String in _resultados:
 		print(linea)

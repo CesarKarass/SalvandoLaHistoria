@@ -20,6 +20,9 @@ const NIVELES: Dictionary = {
 	"res://escenas/niveles/nivel_03_alhondiga_granaditas/nivel_03_alhondiga_granaditas.tscn",
 	"nivel5": "res://escenas/niveles/nivel_05_convergencia/nivel_05_convergencia.tscn",
 }
+## Niveles que usan el temporizador del evento a propósito (Nivel 3: 240 s,
+## sección 6.3 del plan). Los demás no deben tenerlo.
+const CON_TEMPORIZADOR: Array[String] = ["nivel3"]
 
 
 func _ready() -> void:
@@ -52,9 +55,13 @@ func _revisar(clave: String, nivel: Node2D) -> Array[String]:
 			% [clave, str(usado.size.x >= TAMANO_NIVEL_1.x and usado.size.y >= TAMANO_NIVEL_1.y)]
 		)
 	)
-	r.append(
-		"%s_es_evento=%s" % [clave, str(nivel is EventBase and not (nivel as EventBase).use_timer)]
-	)
+	var es_evento := nivel is EventBase
+	r.append("%s_es_evento=%s" % [clave, str(es_evento)])
+	if es_evento:
+		var temporizador := (nivel as EventBase).use_timer
+		r.append(
+			"%s_temporizador_esperado=%s" % [clave, str(temporizador == (clave in CON_TEMPORIZADOR))]
+		)
 	var limites := Rect2(Vector2(usado.position * 16), Vector2(usado.size * 16))
 	var ancho := int(limites.size.x / CELDA)
 	var alto := int(limites.size.y / CELDA)

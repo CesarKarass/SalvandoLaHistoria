@@ -12,15 +12,21 @@ const DOCS: Array[Dictionary] = [
 	{
 		"id": &"doc_derechos",
 		"nombre": "Artículo 1.º: derechos del hombre",
-		"texto": "«El pueblo mexicano reconoce que los derechos del "
-		+ "hombre son la base y el objeto de las instituciones sociales.»",
+		"texto":
+		(
+			"«El pueblo mexicano reconoce que los derechos del "
+			+ "hombre son la base y el objeto de las instituciones sociales.»"
+		),
 		"correcto": true,
 	},
 	{
 		"id": &"doc_federal",
 		"nombre": "Artículo 40: república federal",
-		"texto": "«Es voluntad del pueblo mexicano constituirse "
-		+ "en una república representativa, democrática, federal…»",
+		"texto":
+		(
+			"«Es voluntad del pueblo mexicano constituirse "
+			+ "en una república representativa, democrática, federal…»"
+		),
 		"correcto": true,
 	},
 	{
@@ -32,7 +38,8 @@ const DOCS: Array[Dictionary] = [
 	{
 		"id": &"doc_imprenta",
 		"nombre": "Artículo 7.º: libertad de imprenta",
-		"texto": "«Es inviolable la libertad de escribir y publicar escritos sobre cualquier materia.»",
+		"texto":
+		"«Es inviolable la libertad de escribir y publicar escritos en cualquiera materia.»",
 		"correcto": true,
 	},
 	{
@@ -67,41 +74,88 @@ func _init() -> void:
 		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(ruta))
 	for datos: Dictionary in DOCS:
 		_guardar_item(datos)
-	_guardar_dialogo("gomez_farias", "Valentín Gómez Farías", [
-		"Joven, esta Constitución reconoce los derechos del "
-		+ "hombre. No permitiremos que nadie nos impida jurarla.",
-		"Un oidor de la Real Audiencia levantó una barricada "
-		+ "frente a la mesa y exige «obedecer a Su Majestad».",
-		"Necesitamos abrir el paso. Consigue un martillo o una palanca en "
-		+ "el taller, o desarma su argumento con los documentos del archivo.",
-	])
-	_guardar_dialogo("gomez_listo", "Valentín Gómez Farías", [
-		"¡El paso está libre! Diputados, tomemos la mesa: hoy jura la Constitución.",
-	])
-	_guardar_dialogo("comonfort", "Ignacio Comonfort", [
-		"Yo también quiero la Constitución… pero me preocupan los desórdenes que puedan venir.",
-		"Los documentos del archivo prueban lo que somos: una república. "
-		+ "Llévalos a las columnas: «Ley de 1857» y «Fuera de época».",
-	])
-	_guardar_dialogo("oidor_intro", "El oidor", [
-		"¡Insolentes! Ninguna ley vale sin la sanción de Su Majestad Católica.",
-		"Si traen papeles de esa Constitución, los espero. "
-		+ "Pero cada cédula real que presenten, la defenderé.",
-	])
-	_guardar_dialogo("oidor_sin_documentos", "El oidor", [
-		"¿Vienen a debatir con las manos vacías? Ordenen los documentos del archivo primero.",
-	])
-	_guardar_dialogo("jura", "El Congreso", [
-		"«En el nombre de Dios y por la voluntad del pueblo, la Constitución de 1857 queda jurada.»",
-		"Gómez Farías firma. Comonfort la expide. El oidor, "
-		+ "sin cédulas que lo sostengan, se desvanece hacia 1760.",
-		"El Viajero lleva un ejemplar a Oaxaca. Benito Juárez "
-		+ "lo recibe: «Me apresuraré a ponerla en práctica.»",
-	])
-	_guardar_dialogo("objeto_incorrecto", "Valentín Gómez Farías", [
-		"Eso no abre la barricada, joven. Prueba con un "
-		+ "martillo, una palanca o con los documentos del archivo.",
-	])
+	_guardar_dialogo(
+		"gomez_farias",
+		"Valentín Gómez Farías",
+		[
+			(
+				"Joven, esta Constitución reconoce los derechos del "
+				+ "hombre. No permitiremos que nadie nos impida jurarla."
+			),
+			(
+				"Un oidor de la Real Audiencia levantó una barricada "
+				+ "frente a la mesa y exige «obedecer a Su Majestad»."
+			),
+			(
+				"Necesitamos abrir el paso. Consigue un martillo o una palanca en "
+				+ "el taller, o desarma su argumento con los documentos del archivo."
+			),
+		]
+	)
+	_guardar_dialogo(
+		"gomez_listo",
+		"Valentín Gómez Farías",
+		[
+			"¡El paso está libre! Diputados, tomemos la mesa: hoy jura la Constitución.",
+		]
+	)
+	_guardar_dialogo(
+		"comonfort",
+		"Ignacio Comonfort",
+		[
+			"Yo también quiero la Constitución… pero me preocupan los desórdenes que puedan venir.",
+			(
+				"Los documentos del archivo prueban lo que somos: una república. "
+				+ "Llévalos a las columnas: «Ley de 1857» y «Fuera de época»."
+			),
+		]
+	)
+	_guardar_dialogo(
+		"oidor_intro",
+		"El oidor",
+		[
+			"¡Insolentes! Ninguna ley vale sin la sanción de Su Majestad Católica.",
+			(
+				"Si traen papeles de esa Constitución, los espero. "
+				+ "Pero cada cédula real que presenten, la defenderé."
+			),
+		]
+	)
+	_guardar_dialogo(
+		"oidor_sin_documentos",
+		"El oidor",
+		[
+			"¿Vienen a debatir con las manos vacías? Ordenen los documentos del archivo primero.",
+		]
+	)
+	_guardar_dialogo(
+		"jura",
+		"El Congreso",
+		[
+			(
+				"«En el nombre de Dios y con la autoridad del pueblo mexicano…»: así empieza"
+				+ " la Constitución de 1857, que hoy queda jurada."
+			),
+			(
+				"Gómez Farías firma. Comonfort la expide. El oidor, "
+				+ "sin cédulas que lo sostengan, se desvanece hacia 1760."
+			),
+			(
+				"El Viajero lleva un ejemplar a Oaxaca. Años después, Juárez "
+				+ "escribirá en sus Apuntes: «me apresuré a ponerla en práctica»."
+			),
+		]
+	)
+	_guardar_dialogo(
+		"objeto_incorrecto",
+		"Valentín Gómez Farías",
+		[
+			(
+				"Eso no abre la barricada, joven. Prueba con un "
+				+ "martillo, una palanca o con los documentos del archivo."
+			),
+		]
+	)
 	_guardar_debate()
 	print("CONTENIDO_NIVEL2_OK")
 	quit()
@@ -159,8 +213,10 @@ func _guardar_debate() -> void:
 			],
 			0,
 			[
-				"Correcto: el orden virreinal terminó con la "
-				+ "independencia. Las cédulas de 1760 no son ley vigente.",
+				(
+					"Correcto: el orden virreinal terminó con la "
+					+ "independencia. Las cédulas de 1760 no son ley vigente."
+				),
 				"No: no hay Rey que diga nada en México desde 1821.",
 				"No es indiferente: la ley se funda en la soberanía del pueblo, no en la fuerza.",
 			],
@@ -175,8 +231,10 @@ func _guardar_debate() -> void:
 			],
 			0,
 			[
-				"Eso dice el artículo 39: la soberanía reside en "
-				+ "el pueblo, y la Constitución prevé su reforma.",
+				(
+					"Eso dice el artículo 39: la soberanía reside en el pueblo, "
+					+ "y el artículo 127 dice cómo reformar la Constitución."
+				),
 				"Eso es precisamente lo que la Constitución de 1857 vino a terminar.",
 				"La Constitución sí prevé reformas; la soberanía no significa infalibilidad.",
 			],

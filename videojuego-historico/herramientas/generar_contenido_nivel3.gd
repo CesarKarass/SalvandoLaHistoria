@@ -11,7 +11,8 @@ const ITEMS: Array[Dictionary] = [
 	{
 		"id": &"losa_piedra",
 		"nombre": "Losa de piedra",
-		"texto": (
+		"texto":
+		(
 			"Una losa plana de cantera: la tradición dice que el Pípila"
 			+ " la usó como escudo en la espalda."
 		),
@@ -46,53 +47,107 @@ func _init() -> void:
 		item.valid_for = [&"material_nivel3"]
 		_guardar(item, RUTA_ITEMS + "/" + String(datos["id"]) + ".tres")
 
-	_guardar_dialogo("pipila_intro", "El Pípila", [
-		"Dicen que soy barretero y que la puerta no aguantará… si me cubren la espalda.",
-		"Tráeme una losa para el pecho, brea para la puerta y una tea encendida.",
-		"Cubre la cuesta mientras subo: la trinchera y el agua sirven; el saboteador, no.",
-	])
-	_guardar_dialogo("pipila_sin_materiales", "El Pípila", [
-		"Todavía no tengo lo que necesito: losa, brea y tea encendida.",
-	])
-	_guardar_dialogo("pipila_listo", "El Pípila", [
-		"Con esto me cubro. ¡Quédate atrás y cúbreme la espalda!",
-	])
-	_guardar_dialogo("hidalgo_contexto", "Miguel Hidalgo", [
-		(
-			"La Alhóndiga es un fortín: Riaño y los suyos se atrincheraron"
-			+ " con el maíz y la plata de la ciudad."
-		),
-		"Allende quiere rendirla; yo prefiero evitar más sangre. Pero si no se rinde, habrá que entrar.",
-	])
-	_guardar_dialogo("barretero_ayuda", "El barretero", [
-		"¿Sin palanca? Yo te ayudo con la losa; conozco la cantera mejor que nadie.",
-	])
-	_guardar_dialogo("aguador", "El aguador", [
-		"Lleva esta cubeta al pozo y llénala. Con agua se apagan las chispas del saboteador.",
-	])
-	_guardar_dialogo("tendero", "El tendero", [
-		"La brea está en el barril. Y si buscas la tea, ya sabes: el fuego está en el fogón.",
-	])
-	_guardar_dialogo("saboteador", "El saboteador", [
-		"¡Ni un paso más! Esta puerta no se quema en esta guerra.",
-		"Con mi extintor apago sus teas y bloqueo al barretero.",
-	])
-	_guardar_dialogo("derrota_agua", "El Pípila", [
-		"¡El agua no protege de las balas! Necesito una losa en la espalda.",
-	])
-	_guardar_dialogo("derrota_losa", "El narrador", [
-		(
-			"La tradición cuenta que el Pípila usó una losa sobre la espalda"
-			+ " para llegar a la puerta… y que no lo logró sin ella."
-		),
-	])
-	_guardar_dialogo("derrota_tiempo", "El narrador", [
-		"El asalto se prolongó demasiado. La Alhóndiga siguió cerrada y la ciudad pagó el precio.",
-	])
-	_guardar_dialogo("victoria", "El narrador", [
-		"La puerta arde y los insurgentes entran. El saboteador regresa a su guerra.",
-		"Guanajuato cae ese día; después vendrán el saqueo y las represalias, que la historia no oculta.",
-	])
+	_guardar_dialogo(
+		"pipila_intro",
+		"El Pípila",
+		[
+			"Dicen que soy barretero y que la puerta no aguantará… si me cubren la espalda.",
+			"Tráeme una losa para la espalda, brea para la puerta y una tea encendida.",
+			"Cubre la cuesta mientras subo: la trinchera y el agua sirven; el saboteador, no.",
+		]
+	)
+	_guardar_dialogo(
+		"pipila_sin_materiales",
+		"El Pípila",
+		[
+			"Todavía no tengo lo que necesito: losa, brea y tea encendida.",
+		]
+	)
+	_guardar_dialogo(
+		"pipila_listo",
+		"El Pípila",
+		[
+			"Con esto me cubro. ¡Quédate atrás y cúbreme la espalda!",
+		]
+	)
+	_guardar_dialogo(
+		"hidalgo_contexto",
+		"Miguel Hidalgo",
+		[
+			(
+				"La Alhóndiga es un granero, no un fuerte. Pero Riaño se encerró"
+				+ " ahí con los españoles de la ciudad para resistir."
+			),
+			(
+				"Le escribí a Riaño: que los españoles reunidos ahí se rindan como"
+				+ " prisioneros o se declaren enemigos. Si no aceptan, habrá que entrar."
+			),
+		]
+	)
+	_guardar_dialogo(
+		"barretero_ayuda",
+		"El barretero",
+		[
+			"¿Sin palanca? Yo te ayudo con la losa; conozco la cantera mejor que nadie.",
+		]
+	)
+	_guardar_dialogo(
+		"aguador",
+		"El aguador",
+		[
+			"Lleva esta cubeta al pozo y llénala. Con agua se apagan las chispas del saboteador.",
+		]
+	)
+	_guardar_dialogo(
+		"tendero",
+		"El tendero",
+		[
+			"La brea está en el barril. Y si buscas la tea, ya sabes: el fuego está en el fogón.",
+		]
+	)
+	_guardar_dialogo(
+		"saboteador",
+		"El saboteador",
+		[
+			"¡Ni un paso más! Esta puerta no se quema en esta guerra.",
+			"Con mi extintor apago sus teas y bloqueo al barretero.",
+		]
+	)
+	_guardar_dialogo(
+		"derrota_agua",
+		"El Pípila",
+		[
+			"¡El agua no protege de las balas! Necesito una losa en la espalda.",
+		]
+	)
+	_guardar_dialogo(
+		"derrota_losa",
+		"El narrador",
+		[
+			(
+				"La tradición cuenta que el Pípila usó una losa sobre la espalda"
+				+ " para llegar a la puerta… y que no lo logró sin ella."
+			),
+		]
+	)
+	_guardar_dialogo(
+		"derrota_tiempo",
+		"El narrador",
+		[
+			"El asalto se prolongó demasiado. La Alhóndiga siguió cerrada y la ciudad pagó el precio.",
+		]
+	)
+	_guardar_dialogo(
+		"victoria",
+		"El narrador",
+		[
+			"La puerta arde y los insurgentes entran. El saboteador regresa a su guerra.",
+			(
+				"Guanajuato cae ese día; después vendrán el saqueo y las represalias,"
+				+ " que la historia no oculta."
+			),
+		]
+	)
 	print("CONTENIDO_NIVEL3_OK")
 	quit()
 

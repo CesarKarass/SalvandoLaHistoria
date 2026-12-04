@@ -6,5 +6,5 @@
 script = ExtResource("1_vfxuv")
 id = &"doc_imprenta"
 display_name = "Artículo 7.º: libertad de imprenta"
-description = "«Es inviolable la libertad de escribir y publicar escritos sobre cualquier materia.»"
+description = "«Es inviolable la libertad de escribir y publicar escritos en cualquiera materia.»"
 valid_for = Array[StringName]([&"documento_nivel2"])

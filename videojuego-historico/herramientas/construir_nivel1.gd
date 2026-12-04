@@ -13,7 +13,9 @@ extends SceneTree
 ##   3. mueve edificios, NPC, duelo, objetos y decoración a su lugar según las
 ##      anotaciones de la imagen (entrada, Personajes 1 y 2, lugar del objeto,
 ##      NPC con objeto, NPC interacción, dúo, secreto);
-##   4. quita los `scale` de los sprites (regla: un pixel del arte = un pixel).
+##   4. quita los `scale` de los sprites (regla: un pixel del arte = un pixel);
+##   5. pone la salida al mapa general al final del camino del este, por donde
+##      entra el jugador (como la `Salida` de los demás niveles).
 ##
 ## Las coordenadas se escriben en pixeles de la imagen mostrada a 2000 px de
 ## ancho (como se ven en el visor) y se convierten con `K`.
@@ -27,6 +29,9 @@ const TILE := 16
 const ANCHO := 172                   ## tiles (2752 px)
 const ALTO := 96                     ## tiles (1536 px)
 const CAPA_MUROS := 2                ## la misma que usan edificios y árboles
+const MAPA_GENERAL := "res://escenas/mapa_general/mapa_general.tscn"
+## Ancho y alto de la zona de salida en el borde este, en px.
+const SALIDA_TAMANO := Vector2(24, 64)
 
 # ------------------------------------------------------------ atlas del tileset
 ## Sólo los tiles naranjas: los rojizos (2,0), (7,0), (3,4)... manchaban el desierto.
@@ -79,6 +84,7 @@ func _initialize() -> void:
 	_acomodar_personas(capa)
 	_decoracion(capa, generado)
 	_sin_escalas(capa)
+	_salida_al_mapa()
 
 	var salida := PackedScene.new()
 	var err := salida.pack(_raiz)
@@ -460,6 +466,41 @@ func _acomodar_personas(capa: Node) -> void:
 	var entrada := _d(1955, 585)
 	(_raiz.get_node("PuntosDeAparicion/AparicionInicial") as Node2D).position = entrada
 	_mover(capa, "Jugador", entrada)
+
+
+## Salida al mapa general en el borde este, a la altura del camino de entrada.
+## Se borra y rehace en cada corrida.
+func _salida_al_mapa() -> void:
+	var previa := _raiz.get_node_or_null("Salida")
+	if previa != null:
+		_raiz.remove_child(previa)
+		previa.free()
+	var entrada := (_raiz.get_node("PuntosDeAparicion/AparicionInicial") as Node2D).position
+	var zona := Area2D.new()
+	zona.name = "Salida"
+	zona.set_script(load("res://codigo/niveles/entrada_evento.gd"))
+	zona.set("scene_path", MAPA_GENERAL)
+	zona.set("spawn_id", "AparicionDesdeNivel1")
+	zona.position = Vector2(ANCHO * TILE - SALIDA_TAMANO.x / 2.0, entrada.y)
+	_raiz.add_child(zona)
+	zona.owner = _raiz
+	var forma := CollisionShape2D.new()
+	forma.name = "Colision"
+	var rect := RectangleShape2D.new()
+	rect.size = SALIDA_TAMANO
+	forma.shape = rect
+	zona.add_child(forma)
+	forma.owner = _raiz
+	var etiqueta := Label.new()
+	etiqueta.name = "Label"
+	etiqueta.text = "Mapa general"
+	etiqueta.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	etiqueta.add_theme_font_size_override("font_size", 10)
+	# Termina antes de la zona, para que no quede pegado al borde de la pantalla.
+	etiqueta.position = Vector2(-120 - SALIDA_TAMANO.x / 2.0 - 4.0, -SALIDA_TAMANO.y / 2.0 - 26.0)
+	etiqueta.size = Vector2(120, 24)
+	zona.add_child(etiqueta)
+	etiqueta.owner = _raiz
 
 
 func _decoracion(capa: Node, generado: Node) -> void:

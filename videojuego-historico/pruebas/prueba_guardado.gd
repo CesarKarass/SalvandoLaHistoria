@@ -54,6 +54,33 @@ func _run() -> void:
 	r.append("unicidad_tras_cargar=" + str(not Inventory.add_item(load(MARTILLO) as Item)))
 	r.append("sin_archivo_no_carga=" + str(not GameManager.cargar("user://no_existe.save")))
 
+	# «Nuevo juego» borra el guardado viejo: «Continuar» ya no lo revive, ni en
+	# esta sesión (partida en memoria sin banderas) ni al volver a abrir el juego.
+	GameManager.partida_en_curso = false
+	GameManager.nueva_partida(RUTA)
+	r.append("nueva_vacia=" + str(GameManager.flags.is_empty() and Inventory.items.is_empty()))
+	r.append("nueva_borra_guardado=" + str(not GameManager.hay_partida_guardada(RUTA)))
+	# Aunque haya un guardado en disco, «Continuar» sigue la partida en memoria
+	# (que todavía no tiene banderas): antes cargaba el disco y la revivía.
+	GameManager.set_flag("is_hidalgo_saved", true)
+	GameManager.guardar(RUTA)
+	GameManager.reset_progress()
+	r.append("continuar_sigue_la_nueva=" + str(not GameManager.continuar_partida(RUTA)))
+	r.append("continuar_sin_revivir=" + str(not GameManager.get_flag("is_hidalgo_saved")))
+	# Al abrir el juego, «Continuar» carga el guardado del disco.
+	GameManager.set_flag("is_hidalgo_saved", true)
+	GameManager.guardar(RUTA)
+	GameManager.reset_progress()
+	GameManager.partida_en_curso = false
+	r.append("continuar_al_abrir_carga=" + str(GameManager.continuar_partida(RUTA)))
+	r.append("continuar_trae_banderas=" + str(GameManager.get_flag("is_hidalgo_saved")))
+	# Sin guardado, «Continuar» empieza vacío en vez de fallar.
+	GameManager.borrar_partida(RUTA)
+	GameManager.partida_en_curso = false
+	var sin_guardado := not GameManager.continuar_partida(RUTA)
+	r.append("continuar_sin_guardado_vacio=" + str(sin_guardado and GameManager.flags.is_empty()))
+	GameManager.partida_en_curso = false
+
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(RUTA))
 	GameManager.reset_progress()
 	Inventory.clear()

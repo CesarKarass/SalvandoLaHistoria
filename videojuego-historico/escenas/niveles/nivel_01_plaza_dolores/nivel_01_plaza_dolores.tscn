@@ -80,6 +80,7 @@
 [ext_resource type="TileSet" path="res://arte/tilesets/tileset_colonial.tres" id="tileset"]
 [ext_resource type="PackedScene" path="res://escenas/interfaz/controles_tactiles/controles_tactiles.tscn" id="touch_controls"]
 [ext_resource type="Script" path="res://codigo/niveles/zona_anomalia.gd" id="zona_anomalia"]
+[ext_resource type="Script" path="res://codigo/niveles/entrada_evento.gd" id="81_bxqha"]
 
 [sub_resource type="RectangleShape2D" id="RectWallH"]
 size = Vector2(2752, 16)
@@ -395,6 +396,9 @@ size = Vector2(80, 16)
 
 [sub_resource type="RectangleShape2D" id="RectHazard"]
 size = Vector2(76, 92)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d6g4m"]
+size = Vector2(24, 64)
 
 [node name="Nivel01PlazaDolores" type="Node2D" unique_id=1962442552]
 texture_filter = 1
@@ -2237,3 +2241,21 @@ texture = ExtResource("tex_destello")
 [node name="MenuPausa" parent="." unique_id=392698175 instance=ExtResource("pause_menu")]
 
 [node name="ControlesTactiles" parent="." unique_id=1577325170 instance=ExtResource("touch_controls")]
+
+[node name="Salida" type="Area2D" parent="." unique_id=38501434]
+position = Vector2(2740, 805)
+script = ExtResource("81_bxqha")
+scene_path = "res://escenas/mapa_general/mapa_general.tscn"
+spawn_id = "AparicionDesdeNivel1"
+
+[node name="Colision" type="CollisionShape2D" parent="Salida" unique_id=1456682448]
+shape = SubResource("RectangleShape2D_d6g4m")
+
+[node name="Label" type="Label" parent="Salida" unique_id=563432206]
+offset_left = -136.0
+offset_top = -58.0
+offset_right = -16.0
+offset_bottom = -34.0
+theme_override_font_sizes/font_size = 10
+text = "Mapa general"
+horizontal_alignment = 2

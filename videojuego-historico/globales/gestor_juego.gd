@@ -21,6 +21,11 @@ var pending_spawn: String = ""
 ## así ningún nivel vuelve a ofrecer otra igual.
 var collected_unique_tools: Array[StringName] = []
 
+## true desde que el jugador empezó o retomó una partida en esta sesión. Así
+## «Continuar» sigue con la partida en memoria (aunque todavía no tenga
+## banderas) en vez de cargar del disco una partida vieja.
+var partida_en_curso: bool = false
+
 
 func set_flag(key: String, value: bool = true) -> void:
 	flags[key] = value
@@ -50,6 +55,34 @@ func reset_progress() -> void:
 	flags.clear()
 	pending_spawn = ""
 	collected_unique_tools.clear()
+
+
+## «Nuevo juego»: progreso y maletín vacíos, y se borra el guardado anterior
+## para que «Continuar» no lo reviva después.
+func nueva_partida(ruta: String = RUTA_GUARDADO) -> void:
+	reset_progress()
+	Inventory.clear()
+	borrar_partida(ruta)
+	partida_en_curso = true
+
+
+## «Continuar»: sigue la partida en memoria; si el juego se acaba de abrir,
+## carga la del disco. Sin guardado válido empieza una partida vacía.
+## Devuelve true si cargó una partida del disco.
+func continuar_partida(ruta: String = RUTA_GUARDADO) -> bool:
+	if partida_en_curso:
+		return false
+	var cargada := cargar(ruta)
+	if not cargada:
+		reset_progress()
+		Inventory.clear()
+	partida_en_curso = true
+	return cargada
+
+
+func borrar_partida(ruta: String = RUTA_GUARDADO) -> void:
+	if FileAccess.file_exists(ruta):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(ruta))
 
 
 ## Guarda banderas, herramientas y maletín. Devuelve true si se escribió.

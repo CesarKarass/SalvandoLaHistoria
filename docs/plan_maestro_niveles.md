@@ -28,7 +28,7 @@ Versión 1 — 3 de diciembre de 2026. Basado en el prompt del equipo («Lead Ga
 
 > **Para cualquier agente (Claude, DSH, Codex…):** lee `AGENTS.md` y esta sección, y continúa con el **siguiente paso**. Al terminar un paso, actualiza esta sección en el mismo PR: márcalo como hecho, anota su PR y lo que quedó pendiente, y deja escrito cuál es el siguiente.
 
-Última actualización: 4-dic-2026 (paso 6: Nivel 5 y créditos, PR #10; el plan maestro queda completo).
+Última actualización: 4-dic-2026 (PR #9 y #10 fusionados; pulido: partida nueva y salida del Nivel 1).
 
 | Paso (Anexo B) | Estado | Rama / PR |
 |---|---|---|
@@ -40,9 +40,9 @@ Versión 1 — 3 de diciembre de 2026. Basado en el prompt del equipo («Lead Ga
 | 4b. Nivel 3 (Alhóndiga) | Hecho | `feature/mapa-general-mexico`, PR #9 |
 | 5. Nivel 4 (conectar) | Hecho con el paso 3 (ficha en el mapa + desbloqueo por `is_pipila_saved`) | `feature/mapa-general-mexico`, PR #9 |
 | 6. Nivel 5 y créditos | Hecho | `feature/nivel5-creditos`, PR #10 |
-| **Cierre y pulido** | **Siguiente** (ver 0.3.4) | — |
+| **Cierre y pulido** | **En curso** (ver 0.3.4) | `fix/partida-nueva-y-salida-nivel1` |
 
-**Cadena de PR:** #6 → #7 → #8 (fusionados el 3-dic) → #9 → #10. Si todavía no están fusionados en `desarollo`, la rama del siguiente paso sale de la rama del **último** PR (si sale de `desarollo` no verá este plan ni el trabajo hecho), y el PR dice de cuál depende.
+**Cadena de PR:** #6 → #7 → #8 (fusionados el 3-dic) → #9 → #10 (fusionados el 4-dic). Las ramas nuevas salen de `desarollo`.
 
 ### 0.1 Lo que ya existe (reutilizar, no rehacer)
 
@@ -134,8 +134,15 @@ En `feature/nivel5-creditos` (PR #10; sale de `feature/mapa-general-mexico`, PR 
   - `prueba_nivel5_accesible`: todo, incluidos los 20 focos, se alcanza a pie y está en la capa 3.
   - `prueba_creditos`: cada pack de `docs/creditos_assets.md` aparece en pantalla.
 
-### 0.3.4 Siguiente: cierre y pulido (el plan maestro ya está completo)
+### 0.3.4 En curso: cierre y pulido (el plan maestro ya está completo)
 
+**Hecho (4-dic):**
+- **Mapa** (PR #10): la ficha del lugar va en una CanvasLayer (antes no se veía y el juego parecía trabado); apariciones fuera del mar y de los sellos; el jugador no camina sobre el mar (`datos/mapa/contorno_tierra.tres`, de `herramientas/generar_costas_mapa.gd`).
+- **Partida nueva:** `GameManager.nueva_partida()` borra el guardado anterior y `continuar_partida()` sigue la partida en memoria (`partida_en_curso`); antes «Continuar» podía revivir una partida vieja.
+- **Nivel 1:** salida al mapa general al final del camino del este (`construir_nivel1.gd` → `_salida_al_mapa()`).
+- **Prueba de todo el juego:** `pruebas/prueba_recorrido_juego.gd` (viajes, capa 3, muros, alcance a pie, salidas, apariciones en tierra y fuera de sellos). Correrla después de cambiar cualquier mapa.
+
+**Falta:**
 - **Probar a mano en el teléfono:** el equilibrio del Nivel 5 (intervalos, daño, cargas), el debate del Nivel 2 y la escolta del Nivel 3.
 - **Créditos:**
   - Poner los **nombres reales del equipo** (hoy salen los usuarios de GitHub) en `herramientas/generar_contenido_nivel5.gd` y volver a correrlo.

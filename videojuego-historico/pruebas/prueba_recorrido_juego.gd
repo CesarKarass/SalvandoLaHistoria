@@ -141,6 +141,17 @@ func _revisar_escena(ruta: String) -> void:
 		_ok(nombre + "_jugador_libre_al_aparecer", not _en_muro(jugador.global_position))
 		var suelo := escena.get_node_or_null("CapaSuelo") as TileMapLayer
 		if suelo != null and ruta in NIVELES:
+			# Cada nivel cenital deja volver al mapa a pie, y el jugador no
+			# aparece encima de la salida (si no, se iría al llegar).
+			var salidas := 0
+			var encima := false
+			for nodo: Node in escena.find_children("*", "Area2D", true, false):
+				var salida := nodo as EventEntry
+				if salida != null and salida.scene_path == MAPA:
+					salidas += 1
+					encima = encima or _toca_area(salida, jugador.global_position)
+			_ok(nombre + "_tiene_salida_al_mapa", salidas > 0)
+			_ok(nombre + "_jugador_fuera_de_la_salida", not encima)
 			var lejos := _no_alcanzables(escena, suelo, jugador.global_position)
 			_ok(nombre + "_todo_alcanzable", lejos.is_empty(), lejos)
 	escena.queue_free()
@@ -306,4 +317,15 @@ func _cerca_de_alcanzable(p: Vector2, alcanzable: Dictionary) -> bool:
 			var n := c + Vector2i(dx, dy)
 			if alcanzable.has(n) and Vector2(n * int(CELDA)).distance_to(p) <= RADIO_INTERACCION:
 				return true
+	return false
+
+
+func _toca_area(area: Area2D, p: Vector2) -> bool:
+	for forma: Node in area.find_children("*", "CollisionShape2D", false, false):
+		var rect := (forma as CollisionShape2D).shape as RectangleShape2D
+		if rect == null:
+			continue
+		var caja := Rect2((forma as Node2D).global_position - rect.size / 2.0, rect.size)
+		if caja.grow(RADIO_JUGADOR).has_point(p):
+			return true
 	return false

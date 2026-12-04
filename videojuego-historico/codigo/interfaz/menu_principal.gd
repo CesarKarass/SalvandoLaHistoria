@@ -123,12 +123,10 @@ func _on_boton_activado(id: String) -> void:
 	match id:
 		"continuar":
 			# Retoma la partida en curso; si el juego se acaba de abrir, la del disco.
-			if GameManager.flags.is_empty() and Inventory.items.is_empty():
-				GameManager.cargar()
+			GameManager.continuar_partida()
 			SceneTransition.change_scene(OVERWORLD, "")
 		"nuevo_juego":
-			GameManager.reset_progress()
-			Inventory.clear()
+			GameManager.nueva_partida()
 			SceneTransition.change_scene(OVERWORLD, "")
 		"opciones":
 			var opts: PackedScene = load(OPTIONS)

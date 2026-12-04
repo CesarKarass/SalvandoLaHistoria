@@ -7,16 +7,22 @@ extends LevelBase
 
 const TAMANO_MAPA := Vector2(960.0, 544.0)
 const RUTA_FICHAS := "res://datos/mapa/fichas"
+## Tierra firme del pergamino: el jugador no sale de ella (no camina sobre el mar).
+const RUTA_TIERRA := "res://datos/mapa/contorno_tierra.tres"
+## Corre después del jugador, para corregir su paso en el mismo cuadro.
+const PRIORIDAD_COSTA := 10
 
 ## Si es true, esta escena es el recuadro ampliado del Bajío.
 @export var es_inset: bool = false
 
 var _ficha_abierta: bool = false
 var _marcador_actual: MarcadorNivel
+var _tierra: ContornoTierra = null
+var _ultima_en_tierra: Vector2 = Vector2.ZERO
 
 @onready var _jugador: Node2D = $Jugador
 @onready var _marcadores: Node2D = $CapaMarcadores
-@onready var _ficha_lugar: FichaLugar = $FichaLugar
+@onready var _ficha_lugar: FichaLugar = $CapaFicha/FichaLugar
 
 
 func _ready() -> void:
@@ -25,6 +31,27 @@ func _ready() -> void:
 	_crear_marcadores()
 	_ficha_lugar.ocultada.connect(_cerrar_ficha)
 	_ficha_lugar.viajar_pedido.connect(_viajar)
+	if not es_inset and ResourceLoader.exists(RUTA_TIERRA):
+		_tierra = load(RUTA_TIERRA) as ContornoTierra
+		_ultima_en_tierra = _jugador.global_position
+		process_physics_priority = PRIORIDAD_COSTA
+
+
+## Si el paso del jugador lo deja en el mar, se queda con la parte del paso que
+## sí cae en tierra (se desliza a lo largo de la costa) o vuelve atrás.
+func _physics_process(_delta: float) -> void:
+	if _tierra == null:
+		return
+	var p := _jugador.global_position
+	if _tierra.es_tierra(p):
+		_ultima_en_tierra = p
+		return
+	var q := _ultima_en_tierra
+	if _tierra.es_tierra(Vector2(p.x, q.y)):
+		_ultima_en_tierra = Vector2(p.x, q.y)
+	elif _tierra.es_tierra(Vector2(q.x, p.y)):
+		_ultima_en_tierra = Vector2(q.x, p.y)
+	_jugador.global_position = _ultima_en_tierra
 
 
 ## La cámara se limita al pergamino (no hay TileMapLayer que medir).

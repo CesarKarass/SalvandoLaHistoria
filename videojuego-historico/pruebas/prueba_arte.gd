@@ -42,24 +42,22 @@ func _run() -> void:
 	var npc_sprite := npc.get_node("Sprite2D") as Sprite2D
 	results.append("npc_sprite_ok=" + str(npc_sprite.texture != null))
 
-	# Sala del overworld: tiles + colisiones de muros.
+	# Mapa general de México (pergamino) y sus sellos.
 	var ow: Node2D = (load("res://escenas/mapa_general/mapa_general.tscn") as PackedScene).instantiate() as Node2D
 	add_child(ow)
 	await get_tree().process_frame
-	var room := ow.get_node_or_null("Mapa/CapaSuelo") as TileMapLayer
-	if room == null:
-		room = ow.get_node_or_null("Mapa/Room") as TileMapLayer
-	var cells := 0
-	if room != null:
-		cells = room.get_used_cells().size()
-	results.append("overworld_room_cells=" + str(cells))
-	results.append("overworld_wall_colliders=" + str(
-			ow.get_node_or_null("Mapa/Perimetro") != null
-			or ow.get_node_or_null("Mapa/WallColliders") != null))
-	var buildings := ow.get_node_or_null("Mapa/CapaEdificios") as Node2D
-	results.append("overworld_props=" + str(buildings != null and buildings.get_child_count() > 5))
-	results.append("overworld_arquero=" + str(
-			ow.get_node_or_null("Mapa/CapaEdificios/EntradaNivel1/ArcoMision") != null))
+	var fondo := ow.get_node_or_null("Fondo") as Sprite2D
+	var fondo_ok: bool = fondo != null and fondo.texture != null \
+			and fondo.texture.get_size() == Vector2(960.0, 544.0)
+	results.append("mapa_fondo=" + str(fondo_ok))
+	var rotulos := ow.get_node_or_null("Rotulos") as Node2D
+	results.append("mapa_rotulos=" + str(rotulos != null and rotulos.get_child_count() >= 4))
+	var marcadores := ow.get_node_or_null("CapaMarcadores") as Node2D
+	results.append("mapa_marcadores=" + str(marcadores != null and marcadores.get_child_count() >= 4))
+	var perimetro := ow.get_node_or_null("Perimetro") as StaticBody2D
+	results.append("mapa_perimetro=" + str(perimetro != null and perimetro.get_child_count() == 4))
+	ow.queue_free()
+	await get_tree().process_frame
 
 	for line: String in results:
 		print("TEST: ", line)

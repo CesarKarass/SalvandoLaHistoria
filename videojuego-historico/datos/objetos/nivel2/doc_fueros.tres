@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Item" format=3]
+
+[ext_resource type="Script" path="res://codigo/objetos/objeto.gd" id="1_vxy6g"]
+
+[resource]
+script = ExtResource("1_vxy6g")
+id = &"doc_fueros"
+display_name = "Artículo 13: sin fueros"
+description = "«Nadie puede ser juzgado por leyes privativas ni por tribunales especiales.»"
+valid_for = Array[StringName]([&"documento_nivel2"])

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="Dialogue" format=3]
+
+[ext_resource type="Script" path="res://codigo/dialogos/linea_dialogo.gd" id="1_b8r0o"]
+[ext_resource type="Script" path="res://codigo/dialogos/opcion_dialogo.gd" id="2_vtvu2"]
+[ext_resource type="Script" path="res://codigo/dialogos/dialogo.gd" id="3_4oob2"]
+
+[sub_resource type="Resource" id="Resource_5c3pr"]
+script = ExtResource("1_b8r0o")
+text = "Joven, esta Constitución reconoce los derechos del hombre. No permitiremos que nadie nos impida jurarla."
+
+[sub_resource type="Resource" id="Resource_eb6q4"]
+script = ExtResource("1_b8r0o")
+text = "Un oidor de la Real Audiencia levantó una barricada frente a la mesa y exige «obedecer a Su Majestad»."
+
+[sub_resource type="Resource" id="Resource_onlnt"]
+script = ExtResource("1_b8r0o")
+text = "Necesitamos abrir el paso. Consigue un martillo o una palanca en el taller, o desarma su argumento con los documentos del archivo."
+
+[resource]
+script = ExtResource("3_4oob2")
+npc_name = "Valentín Gómez Farías"
+lines = Array[ExtResource("1_b8r0o")]([SubResource("Resource_5c3pr"), SubResource("Resource_eb6q4"), SubResource("Resource_onlnt")])

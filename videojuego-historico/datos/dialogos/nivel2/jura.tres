@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="Dialogue" format=3]
+
+[ext_resource type="Script" path="res://codigo/dialogos/linea_dialogo.gd" id="1_akv7u"]
+[ext_resource type="Script" path="res://codigo/dialogos/opcion_dialogo.gd" id="2_e73yn"]
+[ext_resource type="Script" path="res://codigo/dialogos/dialogo.gd" id="3_rvpoh"]
+
+[sub_resource type="Resource" id="Resource_60wr5"]
+script = ExtResource("1_akv7u")
+text = "«En el nombre de Dios y con la autoridad del pueblo mexicano…»: así empieza la Constitución de 1857, que hoy queda jurada."
+
+[sub_resource type="Resource" id="Resource_yusim"]
+script = ExtResource("1_akv7u")
+text = "Gómez Farías firma. Comonfort la expide. El oidor, sin cédulas que lo sostengan, se desvanece hacia 1760."
+
+[sub_resource type="Resource" id="Resource_5pfx8"]
+script = ExtResource("1_akv7u")
+text = "El Viajero lleva un ejemplar a Oaxaca. Años después, Juárez escribirá en sus Apuntes: «me apresuré a ponerla en práctica»."
+
+[resource]
+script = ExtResource("3_rvpoh")
+npc_name = "El Congreso"
+lines = Array[ExtResource("1_akv7u")]([SubResource("Resource_60wr5"), SubResource("Resource_yusim"), SubResource("Resource_5pfx8")])

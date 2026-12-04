@@ -28,19 +28,20 @@ Versión 1 — 3 de diciembre de 2026. Basado en el prompt del equipo («Lead Ga
 
 > **Para cualquier agente (Claude, DSH, Codex…):** lee `AGENTS.md` y esta sección, y continúa con el **siguiente paso**. Al terminar un paso, actualiza esta sección en el mismo PR: márcalo como hecho, anota su PR y lo que quedó pendiente, y deja escrito cuál es el siguiente.
 
-Última actualización: 3-dic-2026.
+Última actualización: 4-dic-2026 (pasos 3 a 5 en el PR #9, con revisión de textos históricos).
 
 | Paso (Anexo B) | Estado | Rama / PR |
 |---|---|---|
 | Plan maestro (este documento) | Hecho | `docs/plan-maestro-niveles`, PR #6 |
 | 1. Base común | Hecho | `feature/base-comun-y-mapas`, PR #7 |
 | 2. Nivel 1 rediseñado | Hecho, con pendientes (abajo) | `feature/nivel1-villa`, PR #8 |
-| **3. Mapa general de México** | **Siguiente** | — |
-| 4. Niveles 2 y 3 | Mapas hechos; falta la lógica | — |
-| 5. Nivel 4 (conectar) | Pendiente | — |
-| 6. Nivel 5 y créditos | Mapa hecho; falta la lógica | — |
+| 3. Mapa general de México | Hecho | `feature/mapa-general-mexico`, PR #9 |
+| 4a. Nivel 2 (Congreso de 1857) | Hecho | `feature/mapa-general-mexico`, PR #9 |
+| 4b. Nivel 3 (Alhóndiga) | Hecho | `feature/mapa-general-mexico`, PR #9 |
+| 5. Nivel 4 (conectar) | Hecho con el paso 3 (ficha en el mapa + desbloqueo por `is_pipila_saved`) | `feature/mapa-general-mexico`, PR #9 |
+| **6. Nivel 5 y créditos** | **Siguiente**: mapa hecho, falta la lógica | — |
 
-**Cadena de PR:** #6 → #7 → #8. Si todavía no están fusionados en `desarollo`, la rama del siguiente paso sale de la rama del **último** PR (si sale de `desarollo` no verá este plan ni el trabajo hecho), y el PR dice de cuál depende.
+**Cadena de PR:** #6 → #7 → #8 (fusionados el 3-dic) → #9. Si todavía no están fusionados en `desarollo`, la rama del siguiente paso sale de la rama del **último** PR (si sale de `desarollo` no verá este plan ni el trabajo hecho), y el PR dice de cuál depende.
 
 ### 0.1 Lo que ya existe (reutilizar, no rehacer)
 
@@ -52,7 +53,7 @@ Versión 1 — 3 de diciembre de 2026. Basado en el prompt del equipo («Lead Ga
   - **Diálogos:** `DialogueManager.choice_selected`.
   - **Datos:** en `datos/{misiones,debates,intrusos}/`. El Nivel 1 (`Event1`) es el ejemplo de cómo se conectan.
 - **Mapas de los niveles 2, 3 y 5:** los genera `herramientas/construir_mapas_niveles.gd` (con `constructor_mapas_base.gd`). Cada escena trae `PuntosClave` con los lugares del diseño (sección 6) y un script de nivel mínimo (`EventBase` con su bandera de victoria).
-- **Mapa general:** tiene entradas **provisionales** a los niveles 2, 3 y 5 (`EntradaNivel2/3/5` en `mapa_general_terreno.tscn`). El paso 3 las reemplaza.
+- **Mapa general (paso 3):** pergamino de México de 960×544 (`arte/mapa/mapa_mexico.png`, generado por `herramientas/construir_mapa_mexico.gd`), `FichaLugar`, `Desbloqueos` y fichas en `datos/mapa/fichas/`. El recuadro del Bajío es `escenas/mapa_general/mapa_bajio.tscn` (N1 y N3). Las entradas provisionales `EntradaNivel2/3/5` se eliminaron con la plaza vieja.
 
 ### 0.2 Pendientes del paso 2 (se pueden hacer en cualquier paso)
 
@@ -63,18 +64,58 @@ Versión 1 — 3 de diciembre de 2026. Basado en el prompt del equipo («Lead Ga
 - **Iconos del maletín:** el gallo y el recado (`datos/objetos/`) no tienen icono; el gallo se dibuja como un círculo amarillo provisional.
 - **Opcional:** la parroquia del mapa tiene una torre; la real tiene dos.
 
-### 0.3 Siguiente paso: 3. Mapa general de México
+### 0.3 Paso 3 hecho: mapa general de México
 
-Ver Anexo B, la sección 3.2 (coordenadas en el mapa general) y la sección 7.5 (`FichaLugar`):
-- **Mapa:** mapa de México con recuadro del Bajío.
-- **Ficha del lugar:** antes de entrar a cada nivel, una ficha con su fecha y lugar.
-- **Desbloqueos:** cada nivel se abre con la bandera del anterior: `is_hidalgo_saved` → N2, `is_juarez_constitution_done` → N3, `is_pipila_saved` → N4, `is_nacozari_saved` → N5.
-- **Entradas:** reemplazar las provisionales.
-- **Pruebas:** prueba nueva de desbloqueos y accesibilidad del mapa.
+Lo que quedó (en `feature/mapa-general-mexico`, PR #9):
+- **Mapa caminable:** `escenas/mapa_general/mapa_general.tscn` con `mapa_mexico.gd` (`MapaMexico extends LevelBase`), fondo `arte/mapa/mapa_mexico.png` (960×544) y el jugador caminando por el pergamino; la cámara se limita a mano a 0..960 × 0..544.
+- **Recuadro del Bajío:** `escenas/mapa_general/mapa_bajio.tscn` (misma clase, `es_inset = true`) con Dolores, Guanajuato y CDMX a ×4, y un `Volver` que regresa al mapa grande en `AparicionDesdeBajio`.
+- **Ficha del lugar:** `FichaLugar` (`codigo/interfaz/mapa/ficha_lugar.gd` + `escenas/interfaz/mapa/ficha_lugar.tscn`) con lugar, fecha, ilustración, contexto y botón «Viajar»; si el destino está cerrado, explica qué falta.
+- **Desbloqueos:** `codigo/mapa/desbloqueos.gd` aplica la cadena `is_hidalgo_saved` → N2, `is_juarez_constitution_done` → N3, `is_pipila_saved` → N4, `is_nacozari_saved` → N5.
+- **Datos:** seis `FichaMapa` en `datos/mapa/fichas/` (N1..N5 y el Bajío); `MarcadorNivel` dibuja el sello (abierto/cerrado) y su etiqueta.
+- **Pruebas:** `pruebas/prueba_mapa_desbloqueos.gd` (cadena de banderas, escenas y spawns reales) y `pruebas/prueba_mapa_accesible.gd` (cámara, sellos, ficha que abre y bloquea, spawns y regreso del Bajío); `prueba_arte` y `prueba_nivel4_accesible` actualizadas.
+- **Desvíos respecto a §3.3:** el mapa se juega con **zoom 2** (regla del equipo) en vez de zoom 1, así que la vista es desplazable y no se ve México entero de una vez; el arte es un PNG generado (más simple que un tilemap) y las «postales» de cada ficha son siluetas provisorias del mismo generador. Pendiente de arte real si el equipo lo pide.
+
+### 0.3.1 Paso 4a hecho: Nivel 2 (Congreso de 1857)
+
+- **Contenido en runtime:** `escenas/niveles/nivel_02_congreso_1857/nivel_02_congreso_1857.gd` construye el nivel sobre los `PuntosClave` del mapa generado (no se edita la escena a mano).
+- **Ruta 1 (barricada):** cuatro bloques cierran el paso central; se retiran con `martillo` o `palanca` (`codigo/niveles/barricada_nivel2.gd`). Si no hay herramienta, la mesa del carpintero (`MesaFabricacion` + `datos/recetas/martillo.tres`) arma el martillo con `cabeza_de_hierro` + `mango_de_madera`. Al caer los cuatro, Gómez Farías llega a la mesa.
+- **Ruta 2 (documentos y debate):** 8 documentos en el mapa (5 de la Constitución, 3 anacrónicos) se clasifican en dos columnas (`codigo/niveles/columna_documentos.gd`); el que va mal no se consume. Con los 8 bien clasificados se abre el debate de 3 rondas con el oidor (`DebateEnCurso`: retroceso en la ronda clave y reinicio tras 2 fallos).
+- **Recursos generados:** `herramientas/generar_contenido_nivel2.gd` crea `datos/objetos/nivel2/doc_*.tres`, `datos/dialogos/nivel2/*.tres` y `datos/debates/nivel2_oidor.tres` (reproducible).
+- **Cierre:** hablar con Gómez Farías cuando hay ruta abierta dispara la jura → `win()` → bandera `is_juarez_constitution_done` → regreso al mapa en `AparicionDesdeNivel2`.
+- **Pruebas:** `pruebas/prueba_nivel2_rutas.gd` (estructura, barricada con y sin herramienta, clasificación correcta/incorrecta, cierre y bandera) y `pruebas/prueba_nivel2_accesible.gd` (contenido dentro del mapa y fuera de muros).
+- **Pendiente de probar a mano:** el debate usa la caja de diálogo real, que no corre en headless; la prueba lo simula con `simular_debate_ganado()`. Conviene jugarlo una vez en el teléfono.
+
+
+### 0.3.2 Paso 4b hecho: Nivel 3 (Alhóndiga de Granaditas)
+
+- **Contenido en runtime:** `escenas/niveles/nivel_03_alhondiga_granaditas/nivel_03_alhondiga_granaditas.gd` (`NivelAlhondiga1810 extends EventBase`) arma el nivel sobre los `PuntosClave` del mapa generado. Usa el temporizador del evento (`time_limit = 240`), que sólo se detiene al ganar.
+- **Materiales:** `losa_piedra` (cantera con `palanca`; si no hay, el barretero la entrega), `brea` (tienda) y `tea` que se vuelve `tea_encendida` al usarla en el fogón (hay que seleccionarla en el maletín). Generados por `herramientas/generar_contenido_nivel3.gd` en `datos/objetos/nivel3/` y `datos/dialogos/nivel3/`.
+- **Escolta:** `codigo/niveles/pipila_escolta.gd` recorre una `Curve2D` con `hp = 100`; `codigo/niveles/zona_fuego.gd` le hace daño periódico si no está cubierta. La trinchera (con `pala`) cubre la zona oeste y la `cubeta_agua` frena al `saboteador` (`codigo/niveles/saboteador.gd`) y cubre la este.
+- **Cierre:** al llegar a la puerta, `win()` deja `is_pipila_saved` y regresa en `AparicionDesdeNivel3`.
+- **Derrotas:** darle un objeto incorrecto (`cubeta_agua`, `pala` o `palanca`), dejar que el Pípila caiga o agotar el tiempo; el HUD explica el motivo y a los 3 s vuelve al mapa.
+- **Pruebas:** `pruebas/prueba_nivel3_rutas.gd` (cantera, respaldo del barretero, fogón, entrega incompleta, trinchera, derrotas y victoria con bandera) y `pruebas/prueba_nivel3_accesible.gd` (contenido dentro del mapa, fuera de muros, ruta y cámara).
+- **Pendientes de arte/ajuste:** el saboteador es un bloque con aviso «Frenar» (sin animación), no camina por un `Path2D`; probar a mano la escolta en el teléfono (el daño de las zonas en 20 s de juego real) y decidir si el Pípila debe esperar o caminar más lento.
+
+### 0.3.2.1 Revisión de textos (4-dic, PR #9)
+
+- Se corrigieron textos sin fuente o equivocados: el preámbulo de 1857, la cita de Juárez (de sus *Apuntes*, escrita después), el artículo 7.º, la Alhóndiga como «fortín», la losa «para el pecho» y una opinión de Allende inventada. Las fuentes están en `docs/fuentes_historicas.md`.
+- **Regla para lo que sigue:** toda cita entre comillas «…» de un personaje real o de un documento debe ser textual y tener fuente; si no, se cuenta sin comillas.
+- Los documentos anacrónicos del Nivel 2 (cédula de 1760, título de nobleza, sello real) son textos inventados del intruso, a propósito: el juego los presenta como «fuera de época».
+
+### 0.3.3 Siguiente paso: 6. Nivel 5 (Convergencia) y créditos
+
+Ver la sección 6.5 y el Anexo B: conectar `nivel_05_convergencia` (mapa ya generado) con su lógica, la bandera `is_nacozari_saved` ya desbloquea su ficha en el mapa, y cerrar los créditos (`docs/creditos_assets.md`, escena de créditos).
+
+### 0.3.4 Siguiente paso (histórico): 4b. Nivel 3
+
+Ver la sección 6.3 y el Anexo B:
+- Conectar `nivel_03_alhondiga_granaditas` con la ruta del Pípila (losa, brea, tea encendida, escolta y zonas de fuego) y la bandera `is_pipila_saved`.
+- Añadir `prueba_nivel3_rutas` y `prueba_nivel3_accesible`, como el Nivel 1 y el 2.
+- Los mapas ya se generan con `herramientas/construir_mapas_niveles.gd`; no editar la escena a mano.
 
 ### 0.4 Notas prácticas (aprendidas en los pasos 1 y 2)
 
-- **Pruebas:** antes del PR, toda la suite de `pruebas/` en verde, sin errores ni advertencias. La única advertencia permitida es la del `project.godot` duplicado en `videojuego-historico/SalvandoLaHistoria/`, que subió `9ffe4bf` y no se toca.
+- **Pruebas:** antes del PR, toda la suite de `pruebas/` en verde, sin errores ni advertencias. La copia anidada `videojuego-historico/SalvandoLaHistoria/` que subió `9ffe4bf` ya se eliminó (`41314ba`), así que no debe quedar ninguna advertencia.
 - **gdtoolkit:**
   - Instalar con `pip install "gdtoolkit==4.*"`.
   - La base de `desarollo` **no** pasa `gdformat` (la mayoría de los archivos se reformatearían): formatear **sólo los archivos nuevos**.

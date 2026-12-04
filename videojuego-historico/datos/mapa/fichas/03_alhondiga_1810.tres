@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="FichaMapa" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://codigo/mapa/ficha_mapa.gd" id="1_ficha"]
+[ext_resource type="Texture2D" path="res://arte/mapa/postal_n3.png" id="2_img"]
+
+[resource]
+script = ExtResource("1_ficha")
+nivel_id = "nivel_3"
+nombre = "Alhóndiga de Granaditas"
+fecha = "Guanajuato · 28 de septiembre de 1810"
+contexto = "Las tropas insurgentes toman la Alhóndiga de Granaditas. El «Pipila», con una losa a la espalda, prende fuego a la puerta y abre paso al ejército de Hidalgo."
+imagen = ExtResource("2_img")
+escena = "res://escenas/niveles/nivel_03_alhondiga_granaditas/nivel_03_alhondiga_granaditas.tscn"
+spawn_id = "AparicionInicial"
+accion = "Viajar"
+requisito = "is_juarez_constitution_done"
+requisito_nombre = "Congreso de 1857"
+punto_mapa = Vector2(495, 340)
+punto_inset = Vector2(464, 272)
+esta_en_inset = true

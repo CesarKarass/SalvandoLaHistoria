@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Item" format=3]
+
+[ext_resource type="Script" path="res://codigo/objetos/objeto.gd" id="1_1eb23"]
+
+[resource]
+script = ExtResource("1_1eb23")
+id = &"brea"
+display_name = "Brea"
+description = "Pegajosa y oscura. Sirve para pegar el fuego a la puerta de la Alhóndiga."
+valid_for = Array[StringName]([&"material_nivel3"])

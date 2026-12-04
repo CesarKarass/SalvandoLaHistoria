@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Item" format=3]
+
+[ext_resource type="Script" path="res://codigo/objetos/objeto.gd" id="1_33s2b"]
+
+[resource]
+script = ExtResource("1_33s2b")
+id = &"tea"
+display_name = "Tea sin encender"
+description = "Un manojo de trapos con brea. Hay que encenderlo en el fogón."
+valid_for = Array[StringName]([&"material_nivel3"])

@@ -23,13 +23,14 @@ func _run() -> void:
 	var map_root: Node2D = map_scene.instantiate() as Node2D
 	add_child(map_root)
 	await _wait_frames()
-	var portal: EventEntry = map_root.find_child("EntradaNivel4", true, false) as EventEntry
+	var marcador := map_root.find_child("Marcador_nivel_4", true, false) as MarcadorNivel
 	var return_marker: Marker2D = map_root.get_node_or_null(
 		"PuntosDeAparicion/AparicionDesdeNivel4") as Marker2D
-	results.append("portal_nacozari=" + str(portal != null and portal.scene_path == LEVEL_PATH
-			and portal.get_node_or_null("CollisionShape2D") != null))
+	results.append("marcador_nacozari=" + str(marcador != null and marcador.ficha != null
+			and marcador.ficha.escena == LEVEL_PATH
+			and marcador.get_node_or_null("Colision") != null))
 	results.append("marcador_de_regreso=" + str(return_marker != null
-			and return_marker.global_position == Vector2(760.0, 195.0)))
+			and return_marker.global_position == Vector2(290.0, 120.0)))
 	map_root.queue_free()
 	await _wait_frames(2)
 

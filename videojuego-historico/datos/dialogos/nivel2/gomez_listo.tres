@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Dialogue" format=3]
+
+[ext_resource type="Script" path="res://codigo/dialogos/linea_dialogo.gd" id="1_u6rw8"]
+[ext_resource type="Script" path="res://codigo/dialogos/opcion_dialogo.gd" id="2_prc0p"]
+[ext_resource type="Script" path="res://codigo/dialogos/dialogo.gd" id="3_nrkh3"]
+
+[sub_resource type="Resource" id="Resource_7xtct"]
+script = ExtResource("1_u6rw8")
+text = "¡El paso está libre! Diputados, tomemos la mesa: hoy jura la Constitución."
+
+[resource]
+script = ExtResource("3_nrkh3")
+npc_name = "Valentín Gómez Farías"
+lines = Array[ExtResource("1_u6rw8")]([SubResource("Resource_7xtct")])

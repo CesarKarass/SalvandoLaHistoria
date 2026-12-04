@@ -1,0 +1,134 @@
+[gd_scene load_steps=11 format=3 uid="uid://bajio0mapa0001"]
+
+[ext_resource type="Script" path="res://escenas/mapa_general/mapa_mexico.gd" id="1_mapa"]
+[ext_resource type="Texture2D" path="res://arte/mapa/mapa_bajio.png" id="2_fondo"]
+[ext_resource type="PackedScene" path="res://escenas/personajes/jugador/jugador.tscn" id="3_jugador"]
+[ext_resource type="PackedScene" path="res://escenas/interfaz/hud/hud.tscn" id="4_hud"]
+[ext_resource type="PackedScene" path="res://escenas/interfaz/maletin/maletin.tscn" id="5_maletin"]
+[ext_resource type="PackedScene" path="res://escenas/interfaz/menus/menu_pausa.tscn" id="6_pausa"]
+[ext_resource type="PackedScene" path="res://escenas/interfaz/controles_tactiles/controles_tactiles.tscn" id="7_tactil"]
+[ext_resource type="PackedScene" path="res://escenas/interfaz/mapa/ficha_lugar.tscn" id="8_ficha"]
+[ext_resource type="Script" path="res://codigo/niveles/entrada_evento.gd" id="9_entrada"]
+
+[sub_resource type="RectangleShape2D" id="RectWallH"]
+size = Vector2(992, 16)
+
+[sub_resource type="RectangleShape2D" id="RectWallV"]
+size = Vector2(16, 560)
+
+[sub_resource type="RectangleShape2D" id="RectVolver"]
+size = Vector2(180, 44)
+
+[node name="MapaBajio" type="Node2D"]
+script = ExtResource("1_mapa")
+es_inset = true
+
+[node name="Fondo" type="Sprite2D" parent="."]
+position = Vector2(480, 272)
+texture = ExtResource("2_fondo")
+
+[node name="Rotulos" type="Node2D" parent="."]
+
+[node name="Titulo" type="Label" parent="Rotulos"]
+offset_left = 28.0
+offset_top = 20.0
+offset_right = 500.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(0.356863, 0.270588, 0.188235, 1)
+theme_override_font_sizes/font_size = 16
+text = "EL BAJÍO · RECUADRO AMPLIADO ×4"
+
+[node name="Dolores" type="Label" parent="Rotulos"]
+offset_left = 416.0
+offset_top = 212.0
+offset_right = 576.0
+offset_bottom = 236.0
+theme_override_colors/font_color = Color(0.356863, 0.270588, 0.188235, 1)
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 1
+text = "DOLORES"
+
+[node name="Guanajuato" type="Label" parent="Rotulos"]
+offset_left = 368.0
+offset_top = 298.0
+offset_right = 560.0
+offset_bottom = 322.0
+theme_override_colors/font_color = Color(0.356863, 0.270588, 0.188235, 1)
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 1
+text = "GUANAJUATO"
+
+[node name="CiudadMexico" type="Label" parent="Rotulos"]
+offset_left = 590.0
+offset_top = 452.0
+offset_right = 790.0
+offset_bottom = 476.0
+theme_override_colors/font_color = Color(0.356863, 0.270588, 0.188235, 1)
+theme_override_font_sizes/font_size = 14
+text = "CIUDAD DE MÉXICO ›"
+
+[node name="CapaMarcadores" type="Node2D" parent="."]
+z_index = 2
+
+[node name="Volver" type="Area2D" parent="."]
+position = Vector2(120, 486)
+script = ExtResource("9_entrada")
+scene_path = "res://escenas/mapa_general/mapa_general.tscn"
+spawn_id = "AparicionDesdeBajio"
+
+[node name="Colision" type="CollisionShape2D" parent="Volver"]
+shape = SubResource("RectVolver")
+
+[node name="Label" type="Label" parent="Volver"]
+offset_left = -110.0
+offset_top = -34.0
+offset_right = 110.0
+offset_bottom = -12.0
+theme_override_colors/font_color = Color(0.356863, 0.270588, 0.188235, 1)
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 1
+text = "‹ Volver al mapa"
+
+[node name="PuntosDeAparicion" type="Node2D" parent="."]
+
+[node name="AparicionInicial" type="Marker2D" parent="PuntosDeAparicion"]
+position = Vector2(496, 300)
+
+[node name="AparicionDesdeNivel1" type="Marker2D" parent="PuntosDeAparicion"]
+position = Vector2(520, 300)
+
+[node name="AparicionDesdeNivel3" type="Marker2D" parent="PuntosDeAparicion"]
+position = Vector2(440, 300)
+
+[node name="Perimetro" type="StaticBody2D" parent="."]
+collision_layer = 2
+collision_mask = 0
+
+[node name="MuroNorte" type="CollisionShape2D" parent="Perimetro"]
+position = Vector2(480, -8)
+shape = SubResource("RectWallH")
+
+[node name="MuroSur" type="CollisionShape2D" parent="Perimetro"]
+position = Vector2(480, 552)
+shape = SubResource("RectWallH")
+
+[node name="MuroOeste" type="CollisionShape2D" parent="Perimetro"]
+position = Vector2(-8, 272)
+shape = SubResource("RectWallV")
+
+[node name="MuroEste" type="CollisionShape2D" parent="Perimetro"]
+position = Vector2(968, 272)
+shape = SubResource("RectWallV")
+
+[node name="Jugador" parent="." instance=ExtResource("3_jugador")]
+position = Vector2(496, 300)
+
+[node name="HUD" parent="." instance=ExtResource("4_hud")]
+
+[node name="Maletin" parent="." instance=ExtResource("5_maletin")]
+
+[node name="MenuPausa" parent="." instance=ExtResource("6_pausa")]
+
+[node name="ControlesTactiles" parent="." instance=ExtResource("7_tactil")]
+
+[node name="FichaLugar" parent="." instance=ExtResource("8_ficha")]

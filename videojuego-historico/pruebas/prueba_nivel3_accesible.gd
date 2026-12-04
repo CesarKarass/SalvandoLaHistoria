@@ -56,6 +56,7 @@ func _run() -> void:
 			print("AVISO: ", hijo.name, " cae sobre un cuerpo en ", pos)
 
 	_resultados.append("contenido_total=" + str(total > 0))
+	_resultados.append("interactuables_en_capa_3=" + str(_interactuables_fuera_de_capa(nivel) == 0))
 	_resultados.append("todo_dentro_del_mapa=" + str(fuera == 0))
 	_resultados.append("personajes_fuera_de_muros=" + str(en_muro == 0))
 	var jugador := nivel.get_node("CapaObjetos/Jugador") as Node2D
@@ -93,3 +94,14 @@ func _camara_limitada(nivel: NivelAlhondiga1810) -> bool:
 	if cam == null or not cam.limit_bottom > 0:
 		return false
 	return cam.limit_right == int(LIMITES.size.x) and cam.limit_bottom == int(LIMITES.size.y)
+
+## El jugador sólo detecta lo que está en la capa 3 (AreaInteraccion: collision_mask = 4).
+## Algo interactuable fuera de esa capa existe en las pruebas, pero no en el juego.
+func _interactuables_fuera_de_capa(nivel: Node) -> int:
+	var fuera := 0
+	for nodo: Node in nivel.find_children("*", "Area2D", true, false):
+		var area := nodo as Area2D
+		if area.has_method("interact") and (area.collision_layer & 4) == 0:
+			fuera += 1
+			print("SIN CAPA 3: ", area.name)
+	return fuera

@@ -12,6 +12,7 @@ extends EventBase
 ##   2) Clasificar 8 documentos en las dos columnas y ganar el debate al oidor.
 ## Cierre: hablar con Gómez Farías cuando haya paso → jura → `win()`.
 
+const CAPA_INTERACCION := 4
 const BANDERA_VICTORIA := "is_juarez_constitution_done"
 const MAPA_GENERAL := "res://escenas/mapa_general/mapa_general.tscn"
 const APARICION_REGRESO := "AparicionDesdeNivel2"
@@ -207,6 +208,9 @@ func _crear_personajes() -> void:
 func _crear_personaje(nombre: String, pos: Vector2, etiqueta: String) -> InteractTarget:
 	var objetivo := InteractTarget.new()
 	objetivo.name = nombre
+	# Capa 3: la única que detecta el área de interacción del jugador.
+	objetivo.collision_layer = CAPA_INTERACCION
+	objetivo.collision_mask = 0
 	objetivo.position = pos
 	objetivo.prompt_text = "Hablar"
 	var forma := CollisionShape2D.new()

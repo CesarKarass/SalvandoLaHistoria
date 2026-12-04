@@ -24,6 +24,7 @@ No crear un `CLAUDE.md` ni otro archivo de reglas aparte: este es el único. Reg
 | `arte/{personajes,edificios,decoracion,objetos,efectos,tilesets,interfaz}/` | PNG; la fuente `.pxo` de Pixelorama va en su subcarpeta `pixelorama/` |
 | `sonido/{efectos,musica}/` | Audio |
 | `arte/terceros/<pack>/` | Assets de otros autores, cada pack con su `LICENSE.txt` (registro en `docs/creditos_assets.md`) |
+| `arte/generado/` | Arte provisional de los niveles 2, 3 y 5; lo escribe `herramientas/generar_arte_provisional.gd` (ver `docs/inventario_arte.md`) |
 | `pruebas/` | Pruebas (`prueba_*.tscn`) |
 | `herramientas/` | Scripts para generar o revisar contenido (`construir_nivel1.gd`, `generar_edificios_nivel1.gd`, `construir_mapas_niveles.gd` con su base `constructor_mapas_base.gd`, `construir_mapa_mexico.gd` y `generar_contenido_nivel2/3/5.gd`) |
 
@@ -45,6 +46,7 @@ No crear un `CLAUDE.md` ni otro archivo de reglas aparte: este es el único. Reg
   - De preferencia, generarlo con un script reproducible en `herramientas/`.
   - Los assets de otros autores van en `arte/terceros/<pack>/`, con su `LICENSE.txt` y registrados en `docs/creditos_assets.md`; sólo CC0 o CC-BY, y los CC-BY con crédito.
 - **No** reemplazar ni modificar arte que ya hizo un integrante, ni audio ni la paleta, sin que lo pida su responsable: el arte nuevo va en archivos nuevos.
+- **Antes de cambiar cualquier arte, leer `docs/inventario_arte.md`**: dice de quién es cada archivo, si es un PNG a mano o lo genera un script de `herramientas/` (entonces se cambia el script, no sólo el PNG) y cómo se reemplaza. Al cambiar arte, actualizarlo en el mismo PR.
 
 ## GDScript (el proyecto ya lo cumple: no romperlo)
 - Tipado estático en todo: variables, parámetros y `-> tipo` en cada función.

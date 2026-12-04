@@ -50,10 +50,14 @@ func _probar_mapa(ruta: String, esperados: int, es_inset: bool) -> Array[String]
 	results.append("sellos_en_sitio=" + str(todos_en_sitio))
 	results.append("sellos_alcanzables=" + str(todos_alcanzables))
 	results.append("es_inset=" + str(mapa.es_inset == es_inset))
+	# La ficha es interfaz: debe ir en una CanvasLayer. Colgada del mapa (Node2D) se
+	# dibuja en coordenadas del mundo, fuera de la cámara, y el juego parece trabado.
+	var ficha_mapa := mapa.find_child("FichaLugar", true, false) as FichaLugar
+	results.append("ficha_en_capa_de_interfaz=" + str(_en_canvas_layer(ficha_mapa)))
 
 	if not es_inset:
 		# La ficha se abre al pisar un sello y deja viajar sólo si toca.
-		var ficha_ui := mapa.get_node_or_null("FichaLugar") as FichaLugar
+		var ficha_ui := mapa.find_child("FichaLugar", true, false) as FichaLugar
 		var marcador := capa.get_node_or_null("Marcador_nivel_2") as MarcadorNivel
 		if ficha_ui != null and marcador != null:
 			marcador.ficha_tocada.emit(marcador.ficha, marcador)
@@ -96,3 +100,16 @@ func _run() -> void:
 		print("TEST: ", linea)
 	print("TEST_DONE")
 	get_tree().quit()
+
+
+func _en_canvas_layer(nodo: Node) -> bool:
+	if nodo == null:
+		return false
+	var padre := nodo.get_parent()
+	while padre != null:
+		if padre is CanvasLayer:
+			return true
+		if padre is Node2D:
+			return false
+		padre = padre.get_parent()
+	return false

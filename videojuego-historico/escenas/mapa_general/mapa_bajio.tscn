@@ -131,4 +131,7 @@ position = Vector2(496, 300)
 
 [node name="ControlesTactiles" parent="." instance=ExtResource("7_tactil")]
 
-[node name="FichaLugar" parent="." instance=ExtResource("8_ficha")]
+[node name="CapaFicha" type="CanvasLayer" parent="."]
+layer = 18
+
+[node name="FichaLugar" parent="CapaFicha" instance=ExtResource("8_ficha")]

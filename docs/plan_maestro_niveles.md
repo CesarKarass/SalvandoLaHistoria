@@ -28,20 +28,20 @@ Versión 1 — 3 de diciembre de 2026. Basado en el prompt del equipo («Lead Ga
 
 > **Para cualquier agente (Claude, DSH, Codex…):** lee `AGENTS.md` y esta sección, y continúa con el **siguiente paso**. Al terminar un paso, actualiza esta sección en el mismo PR: márcalo como hecho, anota su PR y lo que quedó pendiente, y deja escrito cuál es el siguiente.
 
-Última actualización: 3-dic-2026 (paso 4b: Nivel 3 hecho).
+Última actualización: 4-dic-2026 (pasos 3 a 5 en el PR #9, con revisión de textos históricos).
 
 | Paso (Anexo B) | Estado | Rama / PR |
 |---|---|---|
 | Plan maestro (este documento) | Hecho | `docs/plan-maestro-niveles`, PR #6 |
 | 1. Base común | Hecho | `feature/base-comun-y-mapas`, PR #7 |
 | 2. Nivel 1 rediseñado | Hecho, con pendientes (abajo) | `feature/nivel1-villa`, PR #8 |
-| 3. Mapa general de México | Hecho | `feature/mapa-general-mexico` (PR pendiente) |
-| 4a. Nivel 2 (Congreso de 1857) | Hecho | `feature/mapa-general-mexico` |
-| 4b. Nivel 3 (Alhóndiga) | Hecho | `feature/mapa-general-mexico` |
-| 5. Nivel 4 (conectar) | Hecho con el paso 3 (ficha en el mapa + desbloqueo por `is_pipila_saved`) | `feature/mapa-general-mexico` |
+| 3. Mapa general de México | Hecho | `feature/mapa-general-mexico`, PR #9 |
+| 4a. Nivel 2 (Congreso de 1857) | Hecho | `feature/mapa-general-mexico`, PR #9 |
+| 4b. Nivel 3 (Alhóndiga) | Hecho | `feature/mapa-general-mexico`, PR #9 |
+| 5. Nivel 4 (conectar) | Hecho con el paso 3 (ficha en el mapa + desbloqueo por `is_pipila_saved`) | `feature/mapa-general-mexico`, PR #9 |
 | **6. Nivel 5 y créditos** | **Siguiente**: mapa hecho, falta la lógica | — |
 
-**Cadena de PR:** #6 → #7 → #8. Si todavía no están fusionados en `desarollo`, la rama del siguiente paso sale de la rama del **último** PR (si sale de `desarollo` no verá este plan ni el trabajo hecho), y el PR dice de cuál depende.
+**Cadena de PR:** #6 → #7 → #8 (fusionados el 3-dic) → #9. Si todavía no están fusionados en `desarollo`, la rama del siguiente paso sale de la rama del **último** PR (si sale de `desarollo` no verá este plan ni el trabajo hecho), y el PR dice de cuál depende.
 
 ### 0.1 Lo que ya existe (reutilizar, no rehacer)
 
@@ -66,7 +66,7 @@ Versión 1 — 3 de diciembre de 2026. Basado en el prompt del equipo («Lead Ga
 
 ### 0.3 Paso 3 hecho: mapa general de México
 
-Lo que quedó (commit en `feature/mapa-general-mexico`; PR pendiente de abrir):
+Lo que quedó (en `feature/mapa-general-mexico`, PR #9):
 - **Mapa caminable:** `escenas/mapa_general/mapa_general.tscn` con `mapa_mexico.gd` (`MapaMexico extends LevelBase`), fondo `arte/mapa/mapa_mexico.png` (960×544) y el jugador caminando por el pergamino; la cámara se limita a mano a 0..960 × 0..544.
 - **Recuadro del Bajío:** `escenas/mapa_general/mapa_bajio.tscn` (misma clase, `es_inset = true`) con Dolores, Guanajuato y CDMX a ×4, y un `Volver` que regresa al mapa grande en `AparicionDesdeBajio`.
 - **Ficha del lugar:** `FichaLugar` (`codigo/interfaz/mapa/ficha_lugar.gd` + `escenas/interfaz/mapa/ficha_lugar.tscn`) con lugar, fecha, ilustración, contexto y botón «Viajar»; si el destino está cerrado, explica qué falta.
@@ -95,6 +95,12 @@ Lo que quedó (commit en `feature/mapa-general-mexico`; PR pendiente de abrir):
 - **Derrotas:** darle un objeto incorrecto (`cubeta_agua`, `pala` o `palanca`), dejar que el Pípila caiga o agotar el tiempo; el HUD explica el motivo y a los 3 s vuelve al mapa.
 - **Pruebas:** `pruebas/prueba_nivel3_rutas.gd` (cantera, respaldo del barretero, fogón, entrega incompleta, trinchera, derrotas y victoria con bandera) y `pruebas/prueba_nivel3_accesible.gd` (contenido dentro del mapa, fuera de muros, ruta y cámara).
 - **Pendientes de arte/ajuste:** el saboteador es un bloque con aviso «Frenar» (sin animación), no camina por un `Path2D`; probar a mano la escolta en el teléfono (el daño de las zonas en 20 s de juego real) y decidir si el Pípila debe esperar o caminar más lento.
+
+### 0.3.2.1 Revisión de textos (4-dic, PR #9)
+
+- Se corrigieron textos sin fuente o equivocados: el preámbulo de 1857, la cita de Juárez (de sus *Apuntes*, escrita después), el artículo 7.º, la Alhóndiga como «fortín», la losa «para el pecho» y una opinión de Allende inventada. Las fuentes están en `docs/fuentes_historicas.md`.
+- **Regla para lo que sigue:** toda cita entre comillas «…» de un personaje real o de un documento debe ser textual y tener fuente; si no, se cuenta sin comillas.
+- Los documentos anacrónicos del Nivel 2 (cédula de 1760, título de nobleza, sello real) son textos inventados del intruso, a propósito: el juego los presenta como «fuera de época».
 
 ### 0.3.3 Siguiente paso: 6. Nivel 5 (Convergencia) y créditos
 

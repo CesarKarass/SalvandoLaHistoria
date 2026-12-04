@@ -28,7 +28,7 @@ Versión 1 — 3 de diciembre de 2026. Basado en el prompt del equipo («Lead Ga
 
 > **Para cualquier agente (Claude, DSH, Codex…):** lee `AGENTS.md` y esta sección, y continúa con el **siguiente paso**. Al terminar un paso, actualiza esta sección en el mismo PR: márcalo como hecho, anota su PR y lo que quedó pendiente, y deja escrito cuál es el siguiente.
 
-Última actualización: 3-dic-2026 (paso 4a: Nivel 2 hecho).
+Última actualización: 3-dic-2026 (paso 4b: Nivel 3 hecho).
 
 | Paso (Anexo B) | Estado | Rama / PR |
 |---|---|---|
@@ -37,9 +37,9 @@ Versión 1 — 3 de diciembre de 2026. Basado en el prompt del equipo («Lead Ga
 | 2. Nivel 1 rediseñado | Hecho, con pendientes (abajo) | `feature/nivel1-villa`, PR #8 |
 | 3. Mapa general de México | Hecho | `feature/mapa-general-mexico` (PR pendiente) |
 | 4a. Nivel 2 (Congreso de 1857) | Hecho | `feature/mapa-general-mexico` |
-| **4b. Nivel 3 (Alhóndiga)** | **Siguiente**: mapa hecho, falta la lógica | — |
+| 4b. Nivel 3 (Alhóndiga) | Hecho | `feature/mapa-general-mexico` |
 | 5. Nivel 4 (conectar) | Hecho con el paso 3 (ficha en el mapa + desbloqueo por `is_pipila_saved`) | `feature/mapa-general-mexico` |
-| 6. Nivel 5 y créditos | Mapa hecho; falta la lógica | — |
+| **6. Nivel 5 y créditos** | **Siguiente**: mapa hecho, falta la lógica | — |
 
 **Cadena de PR:** #6 → #7 → #8. Si todavía no están fusionados en `desarollo`, la rama del siguiente paso sale de la rama del **último** PR (si sale de `desarollo` no verá este plan ni el trabajo hecho), y el PR dice de cuál depende.
 
@@ -85,7 +85,22 @@ Lo que quedó (commit en `feature/mapa-general-mexico`; PR pendiente de abrir):
 - **Pruebas:** `pruebas/prueba_nivel2_rutas.gd` (estructura, barricada con y sin herramienta, clasificación correcta/incorrecta, cierre y bandera) y `pruebas/prueba_nivel2_accesible.gd` (contenido dentro del mapa y fuera de muros).
 - **Pendiente de probar a mano:** el debate usa la caja de diálogo real, que no corre en headless; la prueba lo simula con `simular_debate_ganado()`. Conviene jugarlo una vez en el teléfono.
 
-### 0.3.2 Siguiente paso: 4b. Nivel 3 (Alhóndiga de Granaditas)
+
+### 0.3.2 Paso 4b hecho: Nivel 3 (Alhóndiga de Granaditas)
+
+- **Contenido en runtime:** `escenas/niveles/nivel_03_alhondiga_granaditas/nivel_03_alhondiga_granaditas.gd` (`NivelAlhondiga1810 extends EventBase`) arma el nivel sobre los `PuntosClave` del mapa generado. Usa el temporizador del evento (`time_limit = 240`), que sólo se detiene al ganar.
+- **Materiales:** `losa_piedra` (cantera con `palanca`; si no hay, el barretero la entrega), `brea` (tienda) y `tea` que se vuelve `tea_encendida` al usarla en el fogón (hay que seleccionarla en el maletín). Generados por `herramientas/generar_contenido_nivel3.gd` en `datos/objetos/nivel3/` y `datos/dialogos/nivel3/`.
+- **Escolta:** `codigo/niveles/pipila_escolta.gd` recorre una `Curve2D` con `hp = 100`; `codigo/niveles/zona_fuego.gd` le hace daño periódico si no está cubierta. La trinchera (con `pala`) cubre la zona oeste y la `cubeta_agua` frena al `saboteador` (`codigo/niveles/saboteador.gd`) y cubre la este.
+- **Cierre:** al llegar a la puerta, `win()` deja `is_pipila_saved` y regresa en `AparicionDesdeNivel3`.
+- **Derrotas:** darle un objeto incorrecto (`cubeta_agua`, `pala` o `palanca`), dejar que el Pípila caiga o agotar el tiempo; el HUD explica el motivo y a los 3 s vuelve al mapa.
+- **Pruebas:** `pruebas/prueba_nivel3_rutas.gd` (cantera, respaldo del barretero, fogón, entrega incompleta, trinchera, derrotas y victoria con bandera) y `pruebas/prueba_nivel3_accesible.gd` (contenido dentro del mapa, fuera de muros, ruta y cámara).
+- **Pendientes de arte/ajuste:** el saboteador es un bloque con aviso «Frenar» (sin animación), no camina por un `Path2D`; probar a mano la escolta en el teléfono (el daño de las zonas en 20 s de juego real) y decidir si el Pípila debe esperar o caminar más lento.
+
+### 0.3.3 Siguiente paso: 6. Nivel 5 (Convergencia) y créditos
+
+Ver la sección 6.5 y el Anexo B: conectar `nivel_05_convergencia` (mapa ya generado) con su lógica, la bandera `is_nacozari_saved` ya desbloquea su ficha en el mapa, y cerrar los créditos (`docs/creditos_assets.md`, escena de créditos).
+
+### 0.3.4 Siguiente paso (histórico): 4b. Nivel 3
 
 Ver la sección 6.3 y el Anexo B:
 - Conectar `nivel_03_alhondiga_granaditas` con la ruta del Pípila (losa, brea, tea encendida, escolta y zonas de fuego) y la bandera `is_pipila_saved`.

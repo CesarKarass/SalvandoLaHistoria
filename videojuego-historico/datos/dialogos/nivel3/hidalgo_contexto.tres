@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Dialogue" format=3]
+
+[ext_resource type="Script" path="res://codigo/dialogos/linea_dialogo.gd" id="1_sclft"]
+[ext_resource type="Script" path="res://codigo/dialogos/opcion_dialogo.gd" id="2_by7i6"]
+[ext_resource type="Script" path="res://codigo/dialogos/dialogo.gd" id="3_t3xjs"]
+
+[sub_resource type="Resource" id="Resource_1scd4"]
+script = ExtResource("1_sclft")
+text = "La Alhóndiga es un fortín: Riaño y los suyos se atrincheraron con el maíz y la plata de la ciudad."
+
+[sub_resource type="Resource" id="Resource_v5hjm"]
+script = ExtResource("1_sclft")
+text = "Allende quiere rendirla; yo prefiero evitar más sangre. Pero si no se rinde, habrá que entrar."
+
+[resource]
+script = ExtResource("3_t3xjs")
+npc_name = "Miguel Hidalgo"
+lines = Array[ExtResource("1_sclft")]([SubResource("Resource_1scd4"), SubResource("Resource_v5hjm")])

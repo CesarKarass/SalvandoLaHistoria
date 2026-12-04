@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Dialogue" format=3]
+
+[ext_resource type="Script" path="res://codigo/dialogos/linea_dialogo.gd" id="1_1aqag"]
+[ext_resource type="Script" path="res://codigo/dialogos/opcion_dialogo.gd" id="2_0rab0"]
+[ext_resource type="Script" path="res://codigo/dialogos/dialogo.gd" id="3_awwmj"]
+
+[sub_resource type="Resource" id="Resource_ru6e8"]
+script = ExtResource("1_1aqag")
+text = "El asalto se prolongó demasiado. La Alhóndiga siguió cerrada y la ciudad pagó el precio."
+
+[resource]
+script = ExtResource("3_awwmj")
+npc_name = "El narrador"
+lines = Array[ExtResource("1_1aqag")]([SubResource("Resource_ru6e8")])

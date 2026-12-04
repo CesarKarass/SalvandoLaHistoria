@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Dialogue" format=3]
+
+[ext_resource type="Script" path="res://codigo/dialogos/linea_dialogo.gd" id="1_47r0d"]
+[ext_resource type="Script" path="res://codigo/dialogos/opcion_dialogo.gd" id="2_dx0ut"]
+[ext_resource type="Script" path="res://codigo/dialogos/dialogo.gd" id="3_2dei2"]
+
+[sub_resource type="Resource" id="Resource_b5kww"]
+script = ExtResource("1_47r0d")
+text = "¿Sin palanca? Yo te ayudo con la losa; conozco la cantera mejor que nadie."
+
+[resource]
+script = ExtResource("3_2dei2")
+npc_name = "El barretero"
+lines = Array[ExtResource("1_47r0d")]([SubResource("Resource_b5kww")])

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Item" format=3]
+
+[ext_resource type="Script" path="res://codigo/objetos/objeto.gd" id="1_7tsk6"]
+
+[resource]
+script = ExtResource("1_7tsk6")
+id = &"losa_piedra"
+display_name = "Losa de piedra"
+description = "Una losa plana de cantera: la tradición dice que el Pípila la usó como escudo en la espalda."
+valid_for = Array[StringName]([&"material_nivel3"])

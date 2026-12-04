@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Dialogue" format=3]
+
+[ext_resource type="Script" path="res://codigo/dialogos/linea_dialogo.gd" id="1_cjx4w"]
+[ext_resource type="Script" path="res://codigo/dialogos/opcion_dialogo.gd" id="2_j6c7p"]
+[ext_resource type="Script" path="res://codigo/dialogos/dialogo.gd" id="3_fxs0e"]
+
+[sub_resource type="Resource" id="Resource_ad5ed"]
+script = ExtResource("1_cjx4w")
+text = "¡Ni un paso más! Esta puerta no se quema en esta guerra."
+
+[sub_resource type="Resource" id="Resource_a5rx3"]
+script = ExtResource("1_cjx4w")
+text = "Con mi extintor apago sus teas y bloqueo al barretero."
+
+[resource]
+script = ExtResource("3_fxs0e")
+npc_name = "El saboteador"
+lines = Array[ExtResource("1_cjx4w")]([SubResource("Resource_ad5ed"), SubResource("Resource_a5rx3")])

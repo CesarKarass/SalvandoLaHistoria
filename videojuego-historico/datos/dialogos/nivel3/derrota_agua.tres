@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Dialogue" format=3]
+
+[ext_resource type="Script" path="res://codigo/dialogos/linea_dialogo.gd" id="1_n7x2p"]
+[ext_resource type="Script" path="res://codigo/dialogos/opcion_dialogo.gd" id="2_m8ik0"]
+[ext_resource type="Script" path="res://codigo/dialogos/dialogo.gd" id="3_neif1"]
+
+[sub_resource type="Resource" id="Resource_hbqju"]
+script = ExtResource("1_n7x2p")
+text = "¡El agua no protege de las balas! Necesito una losa en la espalda."
+
+[resource]
+script = ExtResource("3_neif1")
+npc_name = "El Pípila"
+lines = Array[ExtResource("1_n7x2p")]([SubResource("Resource_hbqju")])

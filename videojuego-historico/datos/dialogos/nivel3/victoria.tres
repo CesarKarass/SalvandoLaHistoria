@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Dialogue" format=3]
+
+[ext_resource type="Script" path="res://codigo/dialogos/linea_dialogo.gd" id="1_t772r"]
+[ext_resource type="Script" path="res://codigo/dialogos/opcion_dialogo.gd" id="2_4e7qc"]
+[ext_resource type="Script" path="res://codigo/dialogos/dialogo.gd" id="3_h2y46"]
+
+[sub_resource type="Resource" id="Resource_6nriy"]
+script = ExtResource("1_t772r")
+text = "La puerta arde y los insurgentes entran. El saboteador regresa a su guerra."
+
+[sub_resource type="Resource" id="Resource_htpgx"]
+script = ExtResource("1_t772r")
+text = "Guanajuato cae ese día; después vendrán el saqueo y las represalias, que la historia no oculta."
+
+[resource]
+script = ExtResource("3_h2y46")
+npc_name = "El narrador"
+lines = Array[ExtResource("1_t772r")]([SubResource("Resource_6nriy"), SubResource("Resource_htpgx")])

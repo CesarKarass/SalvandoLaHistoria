@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Dialogue" format=3]
+
+[ext_resource type="Script" path="res://codigo/dialogos/linea_dialogo.gd" id="1_gd7pl"]
+[ext_resource type="Script" path="res://codigo/dialogos/opcion_dialogo.gd" id="2_wcqku"]
+[ext_resource type="Script" path="res://codigo/dialogos/dialogo.gd" id="3_0xoep"]
+
+[sub_resource type="Resource" id="Resource_rawr7"]
+script = ExtResource("1_gd7pl")
+text = "La tradición cuenta que el Pípila usó una losa sobre la espalda para llegar a la puerta… y que no lo logró sin ella."
+
+[resource]
+script = ExtResource("3_0xoep")
+npc_name = "El narrador"
+lines = Array[ExtResource("1_gd7pl")]([SubResource("Resource_rawr7")])

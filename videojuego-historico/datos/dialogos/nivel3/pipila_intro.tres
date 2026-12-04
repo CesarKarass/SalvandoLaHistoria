@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="Dialogue" format=3]
+
+[ext_resource type="Script" path="res://codigo/dialogos/linea_dialogo.gd" id="1_4lgo2"]
+[ext_resource type="Script" path="res://codigo/dialogos/opcion_dialogo.gd" id="2_6juc8"]
+[ext_resource type="Script" path="res://codigo/dialogos/dialogo.gd" id="3_43tad"]
+
+[sub_resource type="Resource" id="Resource_kslrh"]
+script = ExtResource("1_4lgo2")
+text = "Dicen que soy barretero y que la puerta no aguantará… si me cubren la espalda."
+
+[sub_resource type="Resource" id="Resource_0ex6h"]
+script = ExtResource("1_4lgo2")
+text = "Tráeme una losa para el pecho, brea para la puerta y una tea encendida."
+
+[sub_resource type="Resource" id="Resource_p47f2"]
+script = ExtResource("1_4lgo2")
+text = "Cubre la cuesta mientras subo: la trinchera y el agua sirven; el saboteador, no."
+
+[resource]
+script = ExtResource("3_43tad")
+npc_name = "El Pípila"
+lines = Array[ExtResource("1_4lgo2")]([SubResource("Resource_kslrh"), SubResource("Resource_0ex6h"), SubResource("Resource_p47f2")])

@@ -28,7 +28,7 @@ Versión 1 — 3 de diciembre de 2026. Basado en el prompt del equipo («Lead Ga
 
 > **Para cualquier agente (Claude, DSH, Codex…):** lee `AGENTS.md` y esta sección, y continúa con el **siguiente paso**. Al terminar un paso, actualiza esta sección en el mismo PR: márcalo como hecho, anota su PR y lo que quedó pendiente, y deja escrito cuál es el siguiente.
 
-Última actualización: 4-dic-2026 (pasos 3 a 5 en el PR #9, con revisión de textos históricos).
+Última actualización: 4-dic-2026 (paso 6: Nivel 5 y créditos, PR #10; el plan maestro queda completo).
 
 | Paso (Anexo B) | Estado | Rama / PR |
 |---|---|---|
@@ -39,9 +39,10 @@ Versión 1 — 3 de diciembre de 2026. Basado en el prompt del equipo («Lead Ga
 | 4a. Nivel 2 (Congreso de 1857) | Hecho | `feature/mapa-general-mexico`, PR #9 |
 | 4b. Nivel 3 (Alhóndiga) | Hecho | `feature/mapa-general-mexico`, PR #9 |
 | 5. Nivel 4 (conectar) | Hecho con el paso 3 (ficha en el mapa + desbloqueo por `is_pipila_saved`) | `feature/mapa-general-mexico`, PR #9 |
-| **6. Nivel 5 y créditos** | **Siguiente**: mapa hecho, falta la lógica | — |
+| 6. Nivel 5 y créditos | Hecho | `feature/nivel5-creditos`, PR #10 |
+| **Cierre y pulido** | **Siguiente** (ver 0.3.4) | — |
 
-**Cadena de PR:** #6 → #7 → #8 (fusionados el 3-dic) → #9. Si todavía no están fusionados en `desarollo`, la rama del siguiente paso sale de la rama del **último** PR (si sale de `desarollo` no verá este plan ni el trabajo hecho), y el PR dice de cuál depende.
+**Cadena de PR:** #6 → #7 → #8 (fusionados el 3-dic) → #9 → #10. Si todavía no están fusionados en `desarollo`, la rama del siguiente paso sale de la rama del **último** PR (si sale de `desarollo` no verá este plan ni el trabajo hecho), y el PR dice de cuál depende.
 
 ### 0.1 Lo que ya existe (reutilizar, no rehacer)
 
@@ -102,16 +103,45 @@ Lo que quedó (en `feature/mapa-general-mexico`, PR #9):
 - **Regla para lo que sigue:** toda cita entre comillas «…» de un personaje real o de un documento debe ser textual y tener fuente; si no, se cuenta sin comillas.
 - Los documentos anacrónicos del Nivel 2 (cédula de 1760, título de nobleza, sello real) son textos inventados del intruso, a propósito: el juego los presenta como «fuera de época».
 
-### 0.3.3 Siguiente paso: 6. Nivel 5 (Convergencia) y créditos
+### 0.3.3 Paso 6 hecho: Nivel 5 (Convergencia) y créditos
 
-Ver la sección 6.5 y el Anexo B: conectar `nivel_05_convergencia` (mapa ya generado) con su lógica, la bandera `is_nacozari_saved` ya desbloquea su ficha en el mapa, y cerrar los créditos (`docs/creditos_assets.md`, escena de créditos).
+En `feature/nivel5-creditos` (PR #10; sale de `feature/mapa-general-mexico`, PR #9).
 
-### 0.3.4 Siguiente paso (histórico): 4b. Nivel 3
+- **Contenido en runtime:** `escenas/niveles/nivel_05_convergencia/nivel_05_convergencia.gd` (`NivelConvergencia extends EventBase`) arma el nivel en `CapaObjetos/ContenidoConvergencia` sobre los `PuntosClave` del mapa generado. Sin temporizador: el reloj es la salud de la plaza.
+- **Supervivencia:** cada 9 s aparece un fuego (`codigo/niveles/convergencia/fuego_convergencia.gd`) en uno de 5 focos de un cuadrante.
+  - El fuego daña primero la barricada de su cuadrante (`barricada_convergencia.gd`, empieza en 30 %) y luego la plaza (100).
+  - A los 12 s se propaga.
+  - La **cubeta** lo apaga y gasta 1 de 3 cargas; la **fuente** la vuelve a llenar.
+  - La **pala** lo contiene: ya no se propaga y hace la mitad de daño.
+  - El **martillo** repara la barricada (+50).
+  - La simulación se detiene mientras hay un diálogo abierto.
+- **Estación de respaldo** (`estacion_respaldo.gd`): presta, una por vez, la cubeta, el martillo o la pala que falte; nunca duplica.
+- **Aliados** (`aliado.gd`): sólo los salvados, cada uno con la bonificación de la tabla 6.5.
+  - **Hidalgo:** el fuego se propaga 25 % más lento en Dolores.
+  - **Juárez:** +10 a todas las barricadas cada 15 s.
+  - **Jesús García:** +2 s entre fuegos.
+  - **Pípila:** el primer fuego no hace daño. **Desvío:** la tabla decía «no daña al Viajero», pero el Viajero no tiene salud; el escudo protege a la plaza.
+- **Reliquias:** son tres repasos de 4 rondas con `DebateHistorico` / `DebateEnCurso` (ronda clave con retroceso y reinicio tras 2 fallos): ordenar 1810-1811, artículos de 1857 y devolver anomalías a su época. Datos en `datos/debates/nivel5_reliquia_*.tres` y objetos en `datos/objetos/nivel5/`.
+- **Cierre:** con las 3 reliquias, la fuente-portal cierra el aura, apaga los fuegos y lanza el gran cierre. Pone `juego_terminado` y lleva a la **pantalla de créditos**.
+- **Derrota:** si la plaza llega a 0, sale un diálogo de repaso y a los 4 s se reintenta el nivel. Las reliquias del maletín se conservan.
+- **Créditos:** `escenas/interfaz/menus/creditos.tscn` (`PantallaCreditos`): texto que sube solo y botón «Volver al menú». El texto está en `datos/interfaz/creditos.tres` (`DatosCreditos`).
+- **Recursos generados:** `herramientas/generar_contenido_nivel5.gd` crea diálogos, reliquias, debates y créditos (no editar los `.tres` a mano).
+- **Objetivos por código:** `ObjetivoMundo.preparar()` (`codigo/niveles/convergencia/objetivo_mundo.gd`) arma cualquier `InteractTarget` creado por código y lo pone en la capa 3. Sin eso el jugador no lo detecta (error que tuvieron los niveles 2 y 3; corregido en el PR #9).
+- **Pruebas:**
+  - `prueba_nivel5_rutas`: fuegos, herramientas, reliquias con la caja de diálogo real, derrota, reintento y victoria.
+  - `prueba_nivel5_aliados`: cada bandera, su bonificación.
+  - `prueba_nivel5_respaldo`: unicidad de la estación.
+  - `prueba_nivel5_accesible`: todo, incluidos los 20 focos, se alcanza a pie y está en la capa 3.
+  - `prueba_creditos`: cada pack de `docs/creditos_assets.md` aparece en pantalla.
 
-Ver la sección 6.3 y el Anexo B:
-- Conectar `nivel_03_alhondiga_granaditas` con la ruta del Pípila (losa, brea, tea encendida, escolta y zonas de fuego) y la bandera `is_pipila_saved`.
-- Añadir `prueba_nivel3_rutas` y `prueba_nivel3_accesible`, como el Nivel 1 y el 2.
-- Los mapas ya se generan con `herramientas/construir_mapas_niveles.gd`; no editar la escena a mano.
+### 0.3.4 Siguiente: cierre y pulido (el plan maestro ya está completo)
+
+- **Probar a mano en el teléfono:** el equilibrio del Nivel 5 (intervalos, daño, cargas), el debate del Nivel 2 y la escolta del Nivel 3.
+- **Créditos:**
+  - Poner los **nombres reales del equipo** (hoy salen los usuarios de GitHub) en `herramientas/generar_contenido_nivel5.gd` y volver a correrlo.
+  - Un botón «Créditos» en el menú principal necesita el arte de botón de su responsable: no se tocó.
+- **Arte provisional:** los fuegos, barricadas, reliquias, aliados, la estación y la fuente del Nivel 5 son cuadros de color, igual que los personajes de los niveles 2 y 3. También faltan los pendientes del paso 2 (0.2).
+- **Opcional:** mensaje del mapa general cuando `juego_terminado` ya está puesto.
 
 ### 0.4 Notas prácticas (aprendidas en los pasos 1 y 2)
 

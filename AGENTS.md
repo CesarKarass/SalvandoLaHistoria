@@ -10,21 +10,22 @@ No crear un `CLAUDE.md` ni otro archivo de reglas aparte: este es el único. Reg
 | Carpeta | Qué guarda |
 |---|---|
 | `escenas/niveles/nivel_01_plaza_dolores/` | Nivel 1 (escena y su script) |
-| `escenas/niveles/nivel_02_congreso_1857/`, `nivel_03_alhondiga_granaditas/`, `nivel_05_convergencia/` | Niveles 2, 3 y 5: mapas generados con `herramientas/construir_mapas_niveles.gd` (no editar la escena a mano) |
+| `escenas/niveles/nivel_02_congreso_1857/`, `nivel_03_alhondiga_granaditas/`, `nivel_05_convergencia/` | Niveles 2, 3 y 5: mapas generados con `herramientas/construir_mapas_niveles.gd` (no editar la escena a mano); el contenido de cada uno lo arma su script en runtime |
 | `escenas/niveles/nivel_04_nacozari/` | Nivel 4 |
 | `escenas/mapa_general/` | Mapa general (overworld) y su terreno |
 | `escenas/personajes/{jugador,npc}/` | Escenas del jugador y del NPC base |
 | `escenas/objetos/` | Objeto recogible |
-| `escenas/interfaz/{menus,maletin,dialogo,hud,controles_tactiles,transicion}/` | Interfaz |
+| `escenas/interfaz/{menus,maletin,dialogo,hud,controles_tactiles,transicion,mapa}/` | Interfaz (en `menus/` también la pantalla de créditos) |
 | `codigo/{niveles,personajes,objetos,dialogos,maletin,interfaz,mundo}/` | Scripts que no van junto a una escena |
 | `globales/` | Autoloads (singletons) |
+| `codigo/niveles/convergencia/` | Piezas del Nivel 5 (fuego, barricada, aliado, estación de respaldo) y `ObjetivoMundo`, que arma un `InteractTarget` creado por código |
 | `codigo/misiones/` | Recursos de misión: `Mision`, `DebateHistorico` (+ `RondaDebate`, `DebateEnCurso`), `RecetaFabricacion`, `IntrusoTemporal` |
 | `datos/{dialogos,objetos,recetas,misiones,debates,intrusos,jugador,interfaz}/` | Recursos `.tres`: diálogos, objetos, recetas de fabricación, misiones de NPC, debates, intrusos temporales, animaciones, estilo |
 | `arte/{personajes,edificios,decoracion,objetos,efectos,tilesets,interfaz}/` | PNG; la fuente `.pxo` de Pixelorama va en su subcarpeta `pixelorama/` |
 | `sonido/{efectos,musica}/` | Audio |
 | `arte/terceros/<pack>/` | Assets de otros autores, cada pack con su `LICENSE.txt` (registro en `docs/creditos_assets.md`) |
 | `pruebas/` | Pruebas (`prueba_*.tscn`) |
-| `herramientas/` | Scripts para generar o revisar contenido (`construir_nivel1.gd`, `generar_edificios_nivel1.gd`, `construir_mapas_niveles.gd` con su base `constructor_mapas_base.gd`) |
+| `herramientas/` | Scripts para generar o revisar contenido (`construir_nivel1.gd`, `generar_edificios_nivel1.gd`, `construir_mapas_niveles.gd` con su base `constructor_mapas_base.gd`, `construir_mapa_mexico.gd` y `generar_contenido_nivel2/3/5.gd`) |
 
 ## Idioma y nombres
 - Respuestas, commits y descripciones de PR en español.
@@ -51,6 +52,7 @@ No crear un `CLAUDE.md` ni otro archivo de reglas aparte: este es el único. Reg
 - Llamadas hacia abajo, señales hacia arriba. No agregar `get_parent()` encadenados ni rutas a `/root/`.
 - Autoloads existentes (en `globales/`): `GameManager`, `UISkin`, `Settings`, `DialogueManager`, `Inventory`, `SceneTransition`. No crear otros sin preguntar.
 - Niveles heredan de `codigo/niveles/nivel_base.gd`. Objetos como `Resource` en `datos/objetos/`.
+- Todo lo interactuable va en la **capa 3** (`collision_layer = 4`): el área de interacción del jugador sólo ve esa capa. Un `InteractTarget` creado por código se arma con `ObjetivoMundo.preparar()`; si no, existe en las pruebas pero el jugador no puede usarlo.
 - Maletín: estado en `globales/inventario_global.gd` (8×6), vista en `escenas/interfaz/maletin/` con `codigo/maletin/`. No mezclar la lógica con la vista.
 - Entrada sólo por acciones del Input Map (`move_*`, `interact`, `inventory`, `confirm`, `cancel`, `quick_1..4`) y sus controles táctiles.
 - Sin números mágicos: zoom, tiempos y velocidades como constantes o `@export`.

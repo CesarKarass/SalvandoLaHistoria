@@ -13,6 +13,7 @@ extends EventBase
 ## Derrotas: darle un objeto incorrecto, dejar que el Pípila caiga o agotar el
 ## tiempo. Cierre: la puerta arde y regresa al mapa con `is_pipila_saved`.
 
+const CAPA_INTERACCION := 4
 const BANDERA_VICTORIA := "is_pipila_saved"
 const MAPA_GENERAL := "res://escenas/mapa_general/mapa_general.tscn"
 const APARICION_REGRESO := "AparicionDesdeNivel3"
@@ -185,6 +186,9 @@ func _crear_zona(curva: Curve2D, fraccion: float) -> ZonaFuego:
 func _crear_personaje(nombre: String, pos: Vector2, etiqueta: String) -> InteractTarget:
 	var objetivo := InteractTarget.new()
 	objetivo.name = nombre
+	# Capa 3: la única que detecta el área de interacción del jugador.
+	objetivo.collision_layer = CAPA_INTERACCION
+	objetivo.collision_mask = 0
 	objetivo.position = pos
 	objetivo.prompt_text = "Hablar"
 	var forma := CollisionShape2D.new()

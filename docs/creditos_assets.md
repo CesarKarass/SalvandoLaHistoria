@@ -4,6 +4,8 @@ Regla: todo asset que no sea del equipo va en `videojuego-historico/arte/tercero
 
 Catálogo de packs recomendados y sus licencias: `docs/plan_maestro_niveles.md`, sección 4.
 
+Pantalla de créditos del juego: `escenas/interfaz/menus/creditos.tscn`. Su texto lo genera `herramientas/generar_contenido_nivel5.gd`: al agregar un pack aquí, agrégalo también ahí y vuelve a correrlo. `pruebas/prueba_creditos` falla si un pack del Registro no aparece en pantalla.
+
 ## Formato
 
 | Asset / pack | Autor | Licencia | Enlace | Carpeta en el proyecto | Dónde se usa | ¿Pide crédito? |

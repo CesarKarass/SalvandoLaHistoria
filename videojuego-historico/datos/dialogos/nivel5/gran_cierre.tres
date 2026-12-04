@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="Dialogue" format=3]
+
+[ext_resource type="Script" path="res://codigo/dialogos/linea_dialogo.gd" id="1_6y3vm"]
+[ext_resource type="Script" path="res://codigo/dialogos/opcion_dialogo.gd" id="2_tnrq0"]
+[ext_resource type="Script" path="res://codigo/dialogos/dialogo.gd" id="3_jkq55"]
+
+[sub_resource type="Resource" id="Resource_y5rtx"]
+script = ExtResource("1_6y3vm")
+text = "Las tres reliquias encajan en la fuente y la plaza se queda en silencio."
+
+[sub_resource type="Resource" id="Resource_uwty7"]
+script = ExtResource("1_6y3vm")
+text = "Cada héroe regresa a su época, y cada intruso a la suya."
+
+[sub_resource type="Resource" id="Resource_8o0l5"]
+script = ExtResource("1_6y3vm")
+text = "La historia vuelve a su lugar. Gracias por salvarla."
+
+[resource]
+script = ExtResource("3_jkq55")
+npc_name = "El narrador"
+lines = Array[ExtResource("1_6y3vm")]([SubResource("Resource_y5rtx"), SubResource("Resource_uwty7"), SubResource("Resource_8o0l5")])

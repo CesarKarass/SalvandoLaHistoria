@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Item" format=3]
+
+[ext_resource type="Script" path="res://codigo/objetos/objeto.gd" id="1_dq5fe"]
+
+[resource]
+script = ExtResource("1_dq5fe")
+id = &"reliquia_reforma"
+display_name = "Reliquia de la Reforma"
+description = "Guarda los artículos de la Constitución de 1857."
+valid_for = Array[StringName]([&"portal_nivel5"])
+grid_color = Color(0.5411765, 0.41568628, 0.18431373, 1)

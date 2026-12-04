@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Dialogue" format=3]
+
+[ext_resource type="Script" path="res://codigo/dialogos/linea_dialogo.gd" id="1_ketc0"]
+[ext_resource type="Script" path="res://codigo/dialogos/opcion_dialogo.gd" id="2_yc2a6"]
+[ext_resource type="Script" path="res://codigo/dialogos/dialogo.gd" id="3_cd23j"]
+
+[sub_resource type="Resource" id="Resource_epy5u"]
+script = ExtResource("1_ketc0")
+text = "Conozco el fuego de cerca: lo voy a retrasar para que tengas más tiempo."
+
+[resource]
+script = ExtResource("3_cd23j")
+npc_name = "Jesús García"
+lines = Array[ExtResource("1_ketc0")]([SubResource("Resource_epy5u")])

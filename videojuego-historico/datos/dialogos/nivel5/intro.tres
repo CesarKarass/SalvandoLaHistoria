@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="Dialogue" format=3]
+
+[ext_resource type="Script" path="res://codigo/dialogos/linea_dialogo.gd" id="1_i2xrs"]
+[ext_resource type="Script" path="res://codigo/dialogos/opcion_dialogo.gd" id="2_q40dm"]
+[ext_resource type="Script" path="res://codigo/dialogos/dialogo.gd" id="3_mai7x"]
+
+[sub_resource type="Resource" id="Resource_53hy2"]
+script = ExtResource("1_i2xrs")
+text = "La Plaza de la Convergencia: aquí chocan las cuatro épocas que salvaste."
+
+[sub_resource type="Resource" id="Resource_3vpyl"]
+script = ExtResource("1_i2xrs")
+text = "Los fuegos dañan la plaza. La cubeta los apaga, la pala los contiene y el martillo repara las barricadas."
+
+[sub_resource type="Resource" id="Resource_7n7mp"]
+script = ExtResource("1_i2xrs")
+text = "Resuelve las tres reliquias de las esquinas y llévalas a la fuente-portal."
+
+[resource]
+script = ExtResource("3_mai7x")
+npc_name = "El narrador"
+lines = Array[ExtResource("1_i2xrs")]([SubResource("Resource_53hy2"), SubResource("Resource_3vpyl"), SubResource("Resource_7n7mp")])

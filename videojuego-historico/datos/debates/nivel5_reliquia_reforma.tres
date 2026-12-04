@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="DebateHistorico" format=3]
+
+[ext_resource type="Script" path="res://codigo/misiones/ronda_debate.gd" id="1_32p2u"]
+[ext_resource type="Script" path="res://codigo/misiones/debate_historico.gd" id="2_4sp7f"]
+
+[sub_resource type="Resource" id="Resource_cit0o"]
+script = ExtResource("1_32p2u")
+pregunta = "¿De qué trata el artículo 1.º de la Constitución de 1857?"
+opciones = Array[String](["De los derechos del hombre, base de las instituciones sociales.", "De la libertad de imprenta.", "De la forma de gobierno."])
+reacciones = Array[String](["Correcto: los derechos del hombre son la base y el objeto de las instituciones.", "Ése es el artículo 7.º.", "Ése es el artículo 40."])
+
+[sub_resource type="Resource" id="Resource_il3dk"]
+script = ExtResource("1_32p2u")
+pregunta = "¿Y el artículo 7.º?"
+opciones = Array[String](["De los tribunales especiales.", "De la libertad de escribir y publicar.", "De la soberanía del pueblo."])
+correcta = 1
+reacciones = Array[String](["Ése es el artículo 13.", "Correcto: declara inviolable la libertad de escribir y publicar.", "Ése es el artículo 39."])
+
+[sub_resource type="Resource" id="Resource_e3ykm"]
+script = ExtResource("1_32p2u")
+pregunta = "¿Qué dice el artículo 13?"
+opciones = Array[String](["Que la soberanía reside en el pueblo.", "Que hay libertad de imprenta.", "Que nadie puede ser juzgado por leyes privativas ni por tribunales especiales."])
+correcta = 2
+reacciones = Array[String](["Ése es el artículo 39.", "Ése es el artículo 7.º.", "Correcto: la ley tiene que ser igual para todos."])
+clave = true
+
+[sub_resource type="Resource" id="Resource_pb1r0"]
+script = ExtResource("1_32p2u")
+pregunta = "¿Y el artículo 39?"
+opciones = Array[String](["Que la soberanía nacional reside esencial y originariamente en el pueblo.", "Que México es un imperio.", "Que toda ley necesita el sello del rey."])
+reacciones = Array[String](["Correcto: todo poder público viene del pueblo.", "No: el artículo 40 dice que México es una república.", "Ése era el argumento del oidor: en 1857 ya no hay rey."])
+
+[resource]
+script = ExtResource("2_4sp7f")
+hablante = "Reliquia de la Reforma"
+rondas = Array[ExtResource("1_32p2u")]([SubResource("Resource_cit0o"), SubResource("Resource_il3dk"), SubResource("Resource_e3ykm"), SubResource("Resource_pb1r0")])

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Item" format=3]
+
+[ext_resource type="Script" path="res://codigo/objetos/objeto.gd" id="1_rvhtr"]
+
+[resource]
+script = ExtResource("1_rvhtr")
+id = &"reliquia_anomalias"
+display_name = "Reliquia de las anomalías"
+description = "Guarda a cada intruso en su época."
+valid_for = Array[StringName]([&"portal_nivel5"])
+grid_color = Color(0.41568628, 0.29803923, 0.54901963, 1)

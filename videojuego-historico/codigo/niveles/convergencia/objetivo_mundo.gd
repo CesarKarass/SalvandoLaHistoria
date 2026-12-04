@@ -1,6 +1,7 @@
 class_name ObjetivoMundo
 extends RefCounted
-## Arma un `InteractTarget` creado por código: forma, sprite provisional,
+## Arma un `InteractTarget` creado por código: forma, sprite (arte de
+## `ArteGenerado` si se indica `arte`; si no, un cuadro de color),
 ## aviso y nombre, en la capa 3 (la única que detecta el jugador:
 ## `AreaInteraccion.collision_mask = 4`). Sin esto, el objetivo existe en las
 ## pruebas pero el jugador no puede usarlo.
@@ -11,7 +12,12 @@ const TAMANO_NOMBRE := 10
 
 
 static func preparar(
-	objetivo: InteractTarget, nombre: String, etiqueta: String, aviso: String, color: Color
+	objetivo: InteractTarget,
+	nombre: String,
+	etiqueta: String,
+	aviso: String,
+	color: Color,
+	arte: String = "",
 ) -> InteractTarget:
 	objetivo.name = nombre
 	objetivo.collision_layer = CAPA_INTERACCION
@@ -42,4 +48,8 @@ static func preparar(
 	texto_nombre.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	texto_nombre.add_theme_font_size_override("font_size", TAMANO_NOMBRE)
 	objetivo.add_child(texto_nombre)
+	var tex := ArteGenerado.textura(arte)
+	if tex != null:
+		objetivo.sprite_texture = tex
+		ArteGenerado.subir_letreros(objetivo, ArteGenerado.colocar(sprite, tex))
 	return objetivo

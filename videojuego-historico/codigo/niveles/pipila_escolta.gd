@@ -44,6 +44,9 @@ func _ready() -> void:
 	_sprite.name = "Sprite"
 	_sprite.texture = PlaceholderArt.circle(int(RADIO), COLOR_PIPILA)
 	_sprite.position = Vector2(0, -18)
+	var tex := ArteGenerado.textura("personajes/pipila")
+	if tex != null:
+		ArteGenerado.colocar(_sprite, tex)
 	add_child(_sprite)
 
 

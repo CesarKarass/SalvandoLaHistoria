@@ -1,10 +1,12 @@
 [gd_resource type="Resource" script_class="Item" format=3]
 
+[ext_resource type="Texture2D" path="res://arte/generado/iconos/doc_imprenta.png" id="1_kpppe"]
 [ext_resource type="Script" path="res://codigo/objetos/objeto.gd" id="1_vfxuv"]
 
 [resource]
 script = ExtResource("1_vfxuv")
 id = &"doc_imprenta"
 display_name = "Artículo 7.º: libertad de imprenta"
+icon = ExtResource("1_kpppe")
 description = "«Es inviolable la libertad de escribir y publicar escritos en cualquiera materia.»"
 valid_for = Array[StringName]([&"documento_nivel2"])

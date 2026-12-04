@@ -168,6 +168,8 @@ func _guardar_item(datos: Dictionary) -> void:
 	item.description = datos["texto"]
 	item.grid_size = Vector2i(1, 1)
 	item.valid_for = [&"documento_nivel2"]
+	# Icono de herramientas/generar_arte_provisional.gd (null si todavía no existe).
+	item.icon = ArteGenerado.icono(item.id)
 	if not datos["correcto"]:
 		item.description += "\n\n(Fuera de época: el virreinato terminó en 1821.)"
 	var ruta := RUTA_DOCS + "/" + String(datos["id"]) + ".tres"

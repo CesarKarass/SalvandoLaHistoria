@@ -1,10 +1,12 @@
 [gd_resource type="Resource" script_class="Item" format=3]
 
+[ext_resource type="Texture2D" path="res://arte/generado/iconos/doc_derechos.png" id="1_5qmou"]
 [ext_resource type="Script" path="res://codigo/objetos/objeto.gd" id="1_qckrd"]
 
 [resource]
 script = ExtResource("1_qckrd")
 id = &"doc_derechos"
 display_name = "Artículo 1.º: derechos del hombre"
+icon = ExtResource("1_5qmou")
 description = "«El pueblo mexicano reconoce que los derechos del hombre son la base y el objeto de las instituciones sociales.»"
 valid_for = Array[StringName]([&"documento_nivel2"])

@@ -195,17 +195,26 @@ func _crear_pickup(id: StringName, pos: Vector2, ruta: String) -> void:
 
 
 func _crear_personajes() -> void:
-	_gomez = _crear_personaje("GomezFarias", punto_clave("LugarGomezFarias"), "Gómez Farías")
+	_gomez = _crear_personaje(
+		"GomezFarias", punto_clave("LugarGomezFarias"), "Gómez Farías", "personajes/gomez_farias"
+	)
 	_gomez.activated.connect(_on_gomez)
-	_oidor = _crear_personaje("Oidor", punto_clave("LugarOidor") + Vector2(40, 40), "El oidor")
+	_oidor = _crear_personaje(
+		"Oidor", punto_clave("LugarOidor") + Vector2(40, 40), "El oidor", "personajes/oidor"
+	)
 	_oidor.activated.connect(_on_oidor)
 	var comonfort := _crear_personaje(
-		"Comonfort", punto_clave("LugarComonfort") + Vector2(0, 40), "Comonfort"
+		"Comonfort",
+		punto_clave("LugarComonfort") + Vector2(0, 40),
+		"Comonfort",
+		"personajes/comonfort",
 	)
 	comonfort.activated.connect(_on_comonfort)
 
 
-func _crear_personaje(nombre: String, pos: Vector2, etiqueta: String) -> InteractTarget:
+func _crear_personaje(
+	nombre: String, pos: Vector2, etiqueta: String, arte: String = ""
+) -> InteractTarget:
 	var objetivo := InteractTarget.new()
 	objetivo.name = nombre
 	# Capa 3: la única que detecta el área de interacción del jugador.
@@ -238,6 +247,12 @@ func _crear_personaje(nombre: String, pos: Vector2, etiqueta: String) -> Interac
 	texto.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	texto.add_theme_font_size_override("font_size", 10)
 	objetivo.add_child(texto)
+	# InteractTarget pone `sprite_texture` en su _ready (si no, un cuadro rojo).
+	objetivo.sprite_texture = sprite.texture
+	var tex := ArteGenerado.textura(arte)
+	if tex != null:
+		objetivo.sprite_texture = tex
+		ArteGenerado.subir_letreros(objetivo, ArteGenerado.colocar(sprite, tex))
 	add_child(objetivo)
 	return objetivo
 

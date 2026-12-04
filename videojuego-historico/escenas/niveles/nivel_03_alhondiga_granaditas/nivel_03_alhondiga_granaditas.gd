@@ -14,6 +14,8 @@ extends EventBase
 ## tiempo. Cierre: la puerta arde y regresa al mapa con `is_pipila_saved`.
 
 const CAPA_INTERACCION := 4
+## Hidalgo reutiliza el sprite del Nivel 1.
+const ARTE_HIDALGO := "res://arte/personajes/npc/hidalgo.png"
 const BANDERA_VICTORIA := "is_pipila_saved"
 const MAPA_GENERAL := "res://escenas/mapa_general/mapa_general.tscn"
 const APARICION_REGRESO := "AparicionDesdeNivel3"
@@ -125,22 +127,32 @@ func _construir_contenido() -> void:
 
 
 func _crear_personajes() -> void:
-	var hidalgo := _crear_personaje("Hidalgo", Vector2(700, 1560), "Hidalgo")
+	var hidalgo := _crear_personaje("Hidalgo", Vector2(700, 1560), "Hidalgo", ARTE_HIDALGO)
 	hidalgo.activated.connect(_on_hidalgo)
-	var barretero := _crear_personaje("Barretero", Vector2(600, 1000), "El barretero")
+	var barretero := _crear_personaje(
+		"Barretero", Vector2(600, 1000), "El barretero", "personajes/barretero"
+	)
 	barretero.activated.connect(_on_barretero)
-	var tendero := _crear_personaje("Tendero", punto_clave("LugarBrea") + Vector2(56, 0), "El tendero")
+	var tendero := _crear_personaje(
+		"Tendero", punto_clave("LugarBrea") + Vector2(56, 0), "El tendero", "personajes/tendero"
+	)
 	tendero.activated.connect(_on_tendero)
 	var puesto_aguador := punto_clave("LugarAguador") + Vector2(-56, 0)
-	var aguador := _crear_personaje("Aguador", puesto_aguador, "El aguador")
+	var aguador := _crear_personaje(
+		"Aguador", puesto_aguador, "El aguador", "personajes/aguador"
+	)
 	aguador.activated.connect(_on_aguador)
-	var cantera := _crear_personaje("Cantera", punto_clave("LugarLosa2"), "Cantera")
+	var cantera := _crear_personaje(
+		"Cantera", punto_clave("LugarLosa2"), "Cantera", "objetos/cantera"
+	)
 	cantera.prompt_text = "Tomar losa"
 	cantera.activated.connect(_on_cantera)
-	var fogon := _crear_personaje("Fogon", punto_clave("Fogon"), "Fogón")
+	var fogon := _crear_personaje("Fogon", punto_clave("Fogon"), "Fogón", "objetos/fogon")
 	fogon.prompt_text = "Encender"
 	fogon.activated.connect(_on_fogon)
-	var trinchera := _crear_personaje("Trinchera", punto_clave("Trinchera"), "Trinchera")
+	var trinchera := _crear_personaje(
+		"Trinchera", punto_clave("Trinchera"), "Trinchera", "objetos/trinchera"
+	)
 	trinchera.prompt_text = "Cubrir"
 	trinchera.activated.connect(_on_trinchera)
 	saboteador = Saboteador.new()
@@ -183,7 +195,9 @@ func _crear_zona(curva: Curve2D, fraccion: float) -> ZonaFuego:
 	return zona
 
 
-func _crear_personaje(nombre: String, pos: Vector2, etiqueta: String) -> InteractTarget:
+func _crear_personaje(
+	nombre: String, pos: Vector2, etiqueta: String, arte: String = ""
+) -> InteractTarget:
 	var objetivo := InteractTarget.new()
 	objetivo.name = nombre
 	# Capa 3: la única que detecta el área de interacción del jugador.
@@ -216,6 +230,12 @@ func _crear_personaje(nombre: String, pos: Vector2, etiqueta: String) -> Interac
 	texto.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	texto.add_theme_font_size_override("font_size", 10)
 	objetivo.add_child(texto)
+	# InteractTarget pone `sprite_texture` en su _ready (si no, un cuadro rojo).
+	objetivo.sprite_texture = sprite.texture
+	var tex := ArteGenerado.textura(arte)
+	if tex != null:
+		objetivo.sprite_texture = tex
+		ArteGenerado.subir_letreros(objetivo, ArteGenerado.colocar(sprite, tex))
 	add_child(objetivo)
 	return objetivo
 

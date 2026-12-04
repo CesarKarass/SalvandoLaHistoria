@@ -35,6 +35,9 @@ func _ready() -> void:
 	_marca.name = "Sprite"
 	_marca.texture = PlaceholderArt.circle(int(RADIO), COLOR_ACTIVO)
 	_marca.position = Vector2(0, -18)
+	var tex := ArteGenerado.textura("personajes/saboteador")
+	if tex != null:
+		ArteGenerado.colocar(_marca, tex)
 	add_child(_marca)
 	_aviso = Label.new()
 	_aviso.name = "Aviso"

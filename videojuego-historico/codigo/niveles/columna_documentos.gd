@@ -78,4 +78,9 @@ func _construir_sprite() -> void:
 	sprite.name = "Sprite2D"
 	sprite.texture = PlaceholderArt.square(20, color)
 	sprite.position = Vector2(0, -20)
+	var tex := ArteGenerado.textura(
+		"objetos/caja_documentos_" + ("ley" if espera_correctos else "epoca")
+	)
+	if tex != null:
+		ArteGenerado.colocar(sprite, tex)
 	add_child(sprite)

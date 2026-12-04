@@ -22,6 +22,8 @@ const COLOR_CUBIERTA := Color(0.55, 0.75, 0.95, 0.20)
 
 var _acumulado: float = 0.0
 var _marca: Sprite2D
+## Fogata dibujada al centro mientras la zona hace daño.
+var _llamas: Sprite2D = null
 
 
 func _ready() -> void:
@@ -39,6 +41,12 @@ func _ready() -> void:
 	_marca.name = "Marca"
 	_marca.texture = PlaceholderArt.square(int(tamano.x), COLOR_ACTIVA)
 	add_child(_marca)
+	var tex := ArteGenerado.textura("objetos/fuego")
+	if tex != null:
+		_llamas = Sprite2D.new()
+		_llamas.name = "Llamas"
+		_llamas.texture = tex
+		add_child(_llamas)
 	z_index = -1
 	_refrescar()
 
@@ -71,3 +79,5 @@ func _refrescar() -> void:
 	_marca.texture = PlaceholderArt.square(
 		int(tamano.x), COLOR_CUBIERTA if cubierta else COLOR_ACTIVA
 	)
+	if _llamas != null:
+		_llamas.visible = not cubierta

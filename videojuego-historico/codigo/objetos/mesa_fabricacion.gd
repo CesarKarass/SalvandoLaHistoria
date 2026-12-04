@@ -7,6 +7,9 @@ extends Area2D
 
 signal fabricado(item: Item)
 
+## Arte de herramientas/generar_arte_provisional.gd si no hay `sprite_texture`.
+const ARTE_MESA := "objetos/mesa_carpintero"
+
 @export var receta: RecetaFabricacion
 @export var sprite_texture: Texture2D
 
@@ -20,6 +23,8 @@ func _ready() -> void:
 	_aviso.visible = false
 	if sprite_texture != null:
 		_sprite.texture = sprite_texture
+	elif ArteGenerado.textura(ARTE_MESA) != null:
+		_sprite.texture = ArteGenerado.textura(ARTE_MESA)
 	else:
 		_sprite.texture = PlaceholderArt.square(24, Color(0.55, 0.38, 0.22))
 	GameManager.herramienta_registrada.connect(_on_herramienta_registrada)

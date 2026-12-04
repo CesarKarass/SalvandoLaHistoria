@@ -53,6 +53,8 @@ func _guardar_objetos() -> void:
 		item.display_name = datos["nombre"]
 		item.description = datos["texto"]
 		item.valid_for = [&"portal_nivel5"]
+		# Icono de herramientas/generar_arte_provisional.gd (null si todavía no existe).
+		item.icon = ArteGenerado.icono(item.id)
 		item.grid_color = datos["color"]
 		_guardar(item, RUTA_ITEMS + "/" + String(datos["id"]) + ".tres")
 

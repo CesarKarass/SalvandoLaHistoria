@@ -140,6 +140,7 @@ En `feature/nivel5-creditos` (PR #10; sale de `feature/mapa-general-mexico`, PR 
 - **Mapa** (PR #10): la ficha del lugar va en una CanvasLayer (antes no se veía y el juego parecía trabado); apariciones fuera del mar y de los sellos; el jugador no camina sobre el mar (`datos/mapa/contorno_tierra.tres`, de `herramientas/generar_costas_mapa.gd`).
 - **Partida nueva:** `GameManager.nueva_partida()` borra el guardado anterior y `continuar_partida()` sigue la partida en memoria (`partida_en_curso`); antes «Continuar» podía revivir una partida vieja.
 - **Nivel 1:** salida al mapa general al final del camino del este (`construir_nivel1.gd` → `_salida_al_mapa()`).
+- **Arte provisional dibujado** (rama `feature/arte-provisional-generado`): `herramientas/generar_arte_provisional.gd` crea en `arte/generado/` 10 personajes (recoloreados de los NPC del Nivel 1, con accesorios), 17 objetos (fuegos, barricadas, cantera, fogón, trinchera, reliquias, portal, fuente, estación, mesa, cajas de documentos) y 17 iconos del maletín (documentos, materiales del N3, reliquias, gallo y recado). `ArteGenerado` los carga; si falta un PNG, vuelve al cuadro de color. Se corre, se importa y se corre otra vez (la segunda vuelta pone los iconos en los `.tres`). Hidalgo reutiliza `arte/personajes/npc/hidalgo.png`.
 - **Prueba de todo el juego:** `pruebas/prueba_recorrido_juego.gd` (viajes, capa 3, muros, alcance a pie, salidas, apariciones en tierra y fuera de sellos). Correrla después de cambiar cualquier mapa.
 
 **Falta:**
@@ -147,7 +148,7 @@ En `feature/nivel5-creditos` (PR #10; sale de `feature/mapa-general-mexico`, PR 
 - **Créditos:**
   - Poner los **nombres reales del equipo** (hoy salen los usuarios de GitHub) en `herramientas/generar_contenido_nivel5.gd` y volver a correrlo.
   - Un botón «Créditos» en el menú principal necesita el arte de botón de su responsable: no se tocó.
-- **Arte provisional:** los fuegos, barricadas, reliquias, aliados, la estación y la fuente del Nivel 5 son cuadros de color, igual que los personajes de los niveles 2 y 3. También faltan los pendientes del paso 2 (0.2).
+- **Arte definitivo:** el arte de `arte/generado/` es provisional (sin animación de caminar; los fuegos no parpadean). Si el equipo dibuja el suyo, basta con poner el PNG con el mismo nombre. También faltan los pendientes del paso 2 (0.2).
 - **Opcional:** mensaje del mapa general cuando `juego_terminado` ya está puesto.
 
 ### 0.4 Notas prácticas (aprendidas en los pasos 1 y 2)

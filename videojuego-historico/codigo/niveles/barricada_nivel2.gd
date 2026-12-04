@@ -69,4 +69,9 @@ func _construir_sprite() -> void:
 	sprite.name = "Sprite2D"
 	sprite.texture = PlaceholderArt.square(int(tamano.x), color)
 	sprite.position = Vector2(0, -tamano.y * 0.5)
+	var tex := ArteGenerado.textura("objetos/barricada_muebles")
+	if tex != null:
+		# Encima de su colisión (centrada en el origen).
+		sprite.texture = tex
+		sprite.position = Vector2.ZERO
 	add_child(sprite)

@@ -63,6 +63,7 @@ const DESPLAZAMIENTO_ALIADO := Vector2(40, 0)
 const ALIADOS: Array[Dictionary] = [
 	{
 		"nombre": "Hidalgo",
+		"arte": "res://arte/personajes/npc/hidalgo.png",
 		"etiqueta": "Miguel Hidalgo",
 		"bandera": "is_hidalgo_saved",
 		"cuadrante": Cuadrante.DOLORES,
@@ -71,6 +72,7 @@ const ALIADOS: Array[Dictionary] = [
 	},
 	{
 		"nombre": "Juarez",
+		"arte": "personajes/juarez",
 		"etiqueta": "Benito Juárez",
 		"bandera": "is_juarez_constitution_done",
 		"cuadrante": Cuadrante.CONGRESO,
@@ -79,6 +81,7 @@ const ALIADOS: Array[Dictionary] = [
 	},
 	{
 		"nombre": "Pipila",
+		"arte": "personajes/pipila",
 		"etiqueta": "El Pípila",
 		"bandera": "is_pipila_saved",
 		"cuadrante": Cuadrante.GRANADITAS,
@@ -87,6 +90,7 @@ const ALIADOS: Array[Dictionary] = [
 	},
 	{
 		"nombre": "JesusGarcia",
+		"arte": "personajes/jesus_garcia",
 		"etiqueta": "Jesús García",
 		"bandera": "is_nacozari_saved",
 		"cuadrante": Cuadrante.NACOZARI,
@@ -98,18 +102,21 @@ const ALIADOS: Array[Dictionary] = [
 const RELIQUIAS: Array[Dictionary] = [
 	{
 		"id": &"reliquia_independencia",
+		"arte": "objetos/reliquia_campana",
 		"punto": "Reliquia1",
 		"debate": "nivel5_reliquia_independencia",
 		"etiqueta": "Reliquia de la Independencia",
 	},
 	{
 		"id": &"reliquia_reforma",
+		"arte": "objetos/reliquia_libro",
 		"punto": "Reliquia2",
 		"debate": "nivel5_reliquia_reforma",
 		"etiqueta": "Reliquia de la Reforma",
 	},
 	{
 		"id": &"reliquia_anomalias",
+		"arte": "objetos/reliquia_reloj_arena",
 		"punto": "Reliquia3",
 		"debate": "nivel5_reliquia_anomalias",
 		"etiqueta": "Reliquia de las anomalías",
@@ -244,7 +251,8 @@ func aparecer_fuego(cuadrante: int) -> FuegoConvergencia:
 			"Fuego%d_%d" % [cuadrante, fuegos.size()],
 			"Fuego",
 			"Apagar",
-			FuegoConvergencia.COLOR_ARDE
+			FuegoConvergencia.COLOR_ARDE,
+			FuegoConvergencia.ARTE_ARDE,
 		)
 		fuego.position = posicion
 		fuego.cuadrante = cuadrante
@@ -475,7 +483,12 @@ func _crear_barricadas() -> void:
 	for cuadrante: int in CENTROS.size():
 		var barricada := BarricadaConvergencia.new()
 		ObjetivoMundo.preparar(
-			barricada, "Barricada%d" % cuadrante, "Barricada", "Reparar", Color("#6b4a2f")
+			barricada,
+			"Barricada%d" % cuadrante,
+			"Barricada",
+			"Reparar",
+			Color("#6b4a2f"),
+			"objetos/barricada_tablas",
 		)
 		barricada.position = punto_clave(CENTROS[cuadrante]) + DESPLAZAMIENTO_BARRICADA
 		barricada.cuadrante = cuadrante
@@ -495,7 +508,8 @@ func _crear_aliados() -> void:
 			"Aliado" + String(datos["nombre"]),
 			datos["etiqueta"],
 			"Hablar",
-			Color("#d8b26a")
+			Color("#d8b26a"),
+			String(datos.get("arte", "")),
 		)
 		aliado.position = punto_clave(CENTROS[datos["cuadrante"]]) + DESPLAZAMIENTO_ALIADO
 		aliado.bandera = datos["bandera"]
@@ -518,7 +532,12 @@ func _crear_reliquias() -> void:
 			continue
 		var reliquia := InteractTarget.new()
 		ObjetivoMundo.preparar(
-			reliquia, _nombre_reliquia(id), datos["etiqueta"], "Examinar", Color("#9fd6e8")
+			reliquia,
+			_nombre_reliquia(id),
+			datos["etiqueta"],
+			"Examinar",
+			Color("#9fd6e8"),
+			String(datos.get("arte", "")),
 		)
 		reliquia.position = punto_clave(datos["punto"])
 		reliquia.activated.connect(_on_reliquia.bind(id))
@@ -527,18 +546,27 @@ func _crear_reliquias() -> void:
 
 func _crear_puntos_fijos() -> void:
 	var portal := InteractTarget.new()
-	ObjetivoMundo.preparar(portal, "Portal", "Fuente-portal", "Reliquias", Color("#7fb0ff"))
+	ObjetivoMundo.preparar(
+		portal, "Portal", "Fuente-portal", "Reliquias", Color("#7fb0ff"), "objetos/portal"
+	)
 	portal.position = punto_clave("Portal")
 	portal.activated.connect(_on_portal)
 	_contenido.add_child(portal)
 	var fuente := InteractTarget.new()
-	ObjetivoMundo.preparar(fuente, "FuenteAgua", "Fuente", "Llenar cubeta", Color("#4f86c6"))
+	ObjetivoMundo.preparar(
+		fuente, "FuenteAgua", "Fuente", "Llenar cubeta", Color("#4f86c6"), "objetos/fuente"
+	)
 	fuente.position = punto_clave("Portal") + DESPLAZAMIENTO_FUENTE
 	fuente.activated.connect(_on_fuente)
 	_contenido.add_child(fuente)
 	estacion = EstacionRespaldo.new()
 	ObjetivoMundo.preparar(
-		estacion, "EstacionRespaldo", "Estación de respaldo", "Pedir", Color("#8c8c8c")
+		estacion,
+		"EstacionRespaldo",
+		"Estación de respaldo",
+		"Pedir",
+		Color("#8c8c8c"),
+		"objetos/estacion_respaldo",
 	)
 	estacion.position = punto_clave("EstacionRespaldo")
 	estacion.entregada.connect(_on_estacion_entregada)

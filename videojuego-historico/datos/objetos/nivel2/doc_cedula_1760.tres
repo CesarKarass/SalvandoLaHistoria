@@ -1,11 +1,13 @@
 [gd_resource type="Resource" script_class="Item" format=3]
 
+[ext_resource type="Texture2D" path="res://arte/generado/iconos/doc_cedula_1760.png" id="1_cex1f"]
 [ext_resource type="Script" path="res://codigo/objetos/objeto.gd" id="1_fm4d8"]
 
 [resource]
 script = ExtResource("1_fm4d8")
 id = &"doc_cedula_1760"
 display_name = "Real Cédula de 1760"
+icon = ExtResource("1_cex1f")
 description = "«Toda ley de estos reinos requiere la sanción de Su Majestad Católica.»
 
 (Fuera de época: el virreinato terminó en 1821.)"

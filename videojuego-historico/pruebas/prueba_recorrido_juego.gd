@@ -32,6 +32,12 @@ const REGRESOS: Array[String] = [
 	"AparicionDesdeBajio",
 ]
 const CAPA_INTERACCION := 4
+## Niveles cuyo arte provisional ya se dibuja (herramientas/generar_arte_provisional.gd).
+const CON_ARTE: Array[String] = [
+	"nivel_02_congreso_1857",
+	"nivel_03_alhondiga_granaditas",
+	"nivel_05_convergencia",
+]
 const CAPA_MUROS := 2
 const RADIO_JUGADOR := 10.0
 const CELDA := 8.0
@@ -130,6 +136,19 @@ func _revisar_escena(ruta: String) -> void:
 		if area.has_method("interact") and (area.collision_layer & CAPA_INTERACCION) == 0:
 			fuera_de_capa.append(String(area.name))
 	_ok(nombre + "_interactuables_en_capa_3", fuera_de_capa.is_empty(), fuera_de_capa)
+	if nombre in CON_ARTE:
+		# Ningún interactuable se dibuja con un cuadro de color hecho en código
+		# (textura sin archivo): todos usan arte de arte/.
+		var cuadros: Array[String] = []
+		for nodo: Node in escena.find_children("*", "Area2D", true, false):
+			if not nodo.has_method("interact"):
+				continue
+			for hijo: Node in nodo.get_children():
+				var sprite := hijo as Sprite2D
+				if sprite != null and sprite.visible and sprite.texture != null:
+					if not sprite.texture.resource_path.begins_with("res://"):
+						cuadros.append(String(nodo.name))
+		_ok(nombre + "_sin_cuadros_provisionales", cuadros.is_empty(), cuadros)
 
 	# Por grupo: el Nivel 4 usa un corredor lateral, no la escena Jugador.
 	var jugador: Node2D = null

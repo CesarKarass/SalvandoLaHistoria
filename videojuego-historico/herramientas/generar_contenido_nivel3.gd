@@ -45,6 +45,8 @@ func _init() -> void:
 		item.description = datos["texto"]
 		item.grid_size = Vector2i(1, 1)
 		item.valid_for = [&"material_nivel3"]
+		# Icono de herramientas/generar_arte_provisional.gd (null si todavía no existe).
+		item.icon = ArteGenerado.icono(item.id)
 		_guardar(item, RUTA_ITEMS + "/" + String(datos["id"]) + ".tres")
 
 	_guardar_dialogo(

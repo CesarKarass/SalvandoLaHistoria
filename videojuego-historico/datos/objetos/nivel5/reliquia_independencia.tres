@@ -1,11 +1,13 @@
 [gd_resource type="Resource" script_class="Item" format=3]
 
+[ext_resource type="Texture2D" path="res://arte/generado/iconos/reliquia_independencia.png" id="1_i75q5"]
 [ext_resource type="Script" path="res://codigo/objetos/objeto.gd" id="1_usd1e"]
 
 [resource]
 script = ExtResource("1_usd1e")
 id = &"reliquia_independencia"
 display_name = "Reliquia de la Independencia"
+icon = ExtResource("1_i75q5")
 description = "Guarda el orden de 1810: la conspiración, el Grito, Granaditas y la captura."
 valid_for = Array[StringName]([&"portal_nivel5"])
 grid_color = Color(0.24705882, 0.49019608, 0.30588236, 1)

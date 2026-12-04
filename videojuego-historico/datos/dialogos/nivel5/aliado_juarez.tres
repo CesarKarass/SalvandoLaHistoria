@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Dialogue" format=3]
+
+[ext_resource type="Script" path="res://codigo/dialogos/linea_dialogo.gd" id="1_gtki8"]
+[ext_resource type="Script" path="res://codigo/dialogos/opcion_dialogo.gd" id="2_g06vo"]
+[ext_resource type="Script" path="res://codigo/dialogos/dialogo.gd" id="3_7pga4"]
+
+[sub_resource type="Resource" id="Resource_7uvrh"]
+script = ExtResource("1_gtki8")
+text = "Mientras haya ley habrá orden: las barricadas se irán reparando solas."
+
+[resource]
+script = ExtResource("3_7pga4")
+npc_name = "Benito Juárez"
+lines = Array[ExtResource("1_gtki8")]([SubResource("Resource_7uvrh")])

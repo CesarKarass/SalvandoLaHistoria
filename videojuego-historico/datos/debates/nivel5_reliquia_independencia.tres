@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="DebateHistorico" format=3]
+
+[ext_resource type="Script" path="res://codigo/misiones/ronda_debate.gd" id="1_51sep"]
+[ext_resource type="Script" path="res://codigo/misiones/debate_historico.gd" id="2_cxorj"]
+
+[sub_resource type="Resource" id="Resource_5jg6y"]
+script = ExtResource("1_51sep")
+pregunta = "Ordena los sucesos. ¿Qué pasó primero?"
+opciones = Array[String](["Se descubrió la conspiración de Querétaro.", "El Grito de Dolores.", "La toma de la Alhóndiga de Granaditas."])
+reacciones = Array[String](["Sí: la denunciaron el 9 y 10 de septiembre de 1810, y por eso se adelantó el levantamiento.", "Todavía no: el Grito se adelantó porque antes descubrieron la conspiración.", "Eso fue después, el 28 de septiembre de 1810."])
+
+[sub_resource type="Resource" id="Resource_t52qb"]
+script = ExtResource("1_51sep")
+pregunta = "¿Y qué siguió?"
+opciones = Array[String](["La toma de la Alhóndiga de Granaditas.", "El Grito de Dolores, la madrugada del 16 de septiembre de 1810.", "La captura de Hidalgo."])
+correcta = 1
+reacciones = Array[String](["Falta un paso antes: el Grito.", "Correcto: el levantamiento empezó en Dolores la madrugada del 16 de septiembre.", "Eso fue hasta 1811."])
+
+[sub_resource type="Resource" id="Resource_4gg1p"]
+script = ExtResource("1_51sep")
+pregunta = "Después del Grito, ¿qué vino?"
+opciones = Array[String](["La captura de Hidalgo.", "La conspiración de Querétaro.", "La toma de la Alhóndiga de Granaditas, el 28 de septiembre."])
+correcta = 2
+reacciones = Array[String](["Todavía no: la captura fue hasta marzo de 1811.", "La conspiración fue antes del Grito.", "Así es: los insurgentes tomaron Guanajuato doce días después del Grito."])
+clave = true
+
+[sub_resource type="Resource" id="Resource_lvhuy"]
+script = ExtResource("1_51sep")
+pregunta = "¿Con qué termina esta primera etapa?"
+opciones = Array[String](["Con la captura de Hidalgo, Allende, Aldama y Jiménez en Acatita de Baján, en marzo de 1811.", "Con la Constitución de 1857.", "Con el Grito de Dolores."])
+reacciones = Array[String](["Correcto: los aprehendieron en Acatita de Baján, Coahuila, en marzo de 1811.", "Eso es otra época: la Reforma, más de 40 años después.", "No: el Grito fue el principio, no el final."])
+
+[resource]
+script = ExtResource("2_cxorj")
+hablante = "Reliquia de la Independencia"
+rondas = Array[ExtResource("1_51sep")]([SubResource("Resource_5jg6y"), SubResource("Resource_t52qb"), SubResource("Resource_4gg1p"), SubResource("Resource_lvhuy")])

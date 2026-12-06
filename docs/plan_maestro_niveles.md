@@ -28,7 +28,7 @@ Versión 1 — 3 de diciembre de 2026. Basado en el prompt del equipo («Lead Ga
 
 > **Para cualquier agente (Claude, DSH, Codex…):** lee `AGENTS.md` y esta sección, y continúa con el **siguiente paso**. Al terminar un paso, actualiza esta sección en el mismo PR: márcalo como hecho, anota su PR y lo que quedó pendiente, y deja escrito cuál es el siguiente.
 
-Última actualización: 4-dic-2026 (PR #9 y #10 fusionados; pulido: partida nueva y salida del Nivel 1).
+Última actualización: 5-dic-2026 (guion del juego aplicado a los niveles 2 y 3; los niveles 4 y 5 ya coincidían). Antes: 4-dic-2026 (PR #9 y #10 fusionados; pulido: partida nueva y salida del Nivel 1).
 
 | Paso (Anexo B) | Estado | Rama / PR |
 |---|---|---|
@@ -40,7 +40,7 @@ Versión 1 — 3 de diciembre de 2026. Basado en el prompt del equipo («Lead Ga
 | 4b. Nivel 3 (Alhóndiga) | Hecho | `feature/mapa-general-mexico`, PR #9 |
 | 5. Nivel 4 (conectar) | Hecho con el paso 3 (ficha en el mapa + desbloqueo por `is_pipila_saved`) | `feature/mapa-general-mexico`, PR #9 |
 | 6. Nivel 5 y créditos | Hecho | `feature/nivel5-creditos`, PR #10 |
-| **Cierre y pulido** | **En curso** (ver 0.3.4) | `fix/partida-nueva-y-salida-nivel1` |
+| **Cierre y pulido** | **En curso** (ver 0.3.4 y 0.3.5) | `fix/partida-nueva-y-salida-nivel1` |
 
 **Cadena de PR:** #6 → #7 → #8 (fusionados el 3-dic) → #9 → #10 (fusionados el 4-dic). Las ramas nuevas salen de `desarollo`.
 
@@ -150,6 +150,24 @@ En `feature/nivel5-creditos` (PR #10; sale de `feature/mapa-general-mexico`, PR 
   - Un botón «Créditos» en el menú principal necesita el arte de botón de su responsable: no se tocó.
 - **Arte definitivo:** el arte de `arte/generado/` es provisional (sin animación de caminar; los fuegos no parpadean). Si el equipo dibuja el suyo, basta con poner el PNG con el mismo nombre. También faltan los pendientes del paso 2 (0.2).
 - **Opcional:** mensaje del mapa general cuando `juego_terminado` ya está puesto.
+
+### 0.3.5 Guion del juego aplicado a los niveles (5-dic)
+
+Fuente única de «lo que pasa y qué dice cada personaje»: **`docs/guion_del_juego.md`**. Revisión completa guion ↔ código de los cinco niveles:
+
+- **Niveles 4 y 5:** ya coincidían literalmente con el guion; no se tocó nada.
+- **Nivel 1:** textos, rutas y banderas alineados. Quedan 3 líneas cuyo `speaker` difiere de la cabecera de su sección (el guion nombra al personaje que *dispara* el diálogo, no el de cada línea): «Dicen que la campana llamó…» (guion: Hidalgo / juego: Sacristán), «Viajero: pregunta en el pueblo…» (Villa / Hidalgo) y «Mi general, esta plaza no es nuestra…» (Villa / Opositor revolucionario). **Decisión del equipo (5-dic): no cambiarlos**: el hablante por línea del juego es el correcto (la tercera es del opositor, que le habla «al general»).
+- **Nivel 2:**
+  - El oidor **presenta en la primera charla** (`oidor_intro`) antes de `oidor_sin_documentos`: antes el primer contacto sólo enseñaba «ordenen los documentos».
+  - Conectados los dos diálogos que el guion marcaba como pendientes: `gomez_listo` al caer los cuatro bloques de la barricada y `objeto_incorrecto` al intentar quitar un bloque sin martillo ni palanca.
+- **Nivel 3 (crítico):**
+  - `_on_pipila()` existía pero **no estaba conectado a nada**: el nivel no se podía ganar jugando. Ahora el Pípila es interactuable (`PipilaEscolta.interact()` + señal `hablado`, capa 3 y aviso «Hablar»), lo que además lo cubre `_interactuables_fuera_de_capa`.
+  - Primera charla → `pipila_intro`; sin los tres materiales → `pipila_sin_materiales`; con ellos → `pipila_listo` y el Pípila sube la cuesta.
+  - Las tres derrotas cuentan ya con su narración antes del mensaje del HUD y del regreso a los 3 s: `derrota_agua`, `derrota_losa` y `derrota_tiempo` (los dos últimos estaban generados y sin usar).
+  - La victoria espera a que el narrador cierre (`victoria`) antes de cambiar de escena; antes el diálogo se cerraba solo con la transición.
+- **Pruebas:** las 34 de `pruebas/` en verde, sin errores ni advertencias. Comprobación nueva en `prueba_nivel3_accesible`: el Pípila empieza **fuera de un muro** (si no, el jugador no llega a hablarle y el nivel sigue sin poderse ganar); su posición es `PuntosClave/LugarPipila`, que `prueba_niveles_nuevos_accesibles` ya alcanza a pie. `gdlint` limpio en los archivos tocados; `gdformat` no se aplica a los existentes (regla de 0.4).
+- **Sin datos históricos nuevos:** los textos conectados ya estaban escritos y revisados, así que `docs/fuentes_historicas.md` no cambia.
+- **Siguiente paso:** sigue el de 0.3.4 — probar a mano en el teléfono el debate del Nivel 2, la escolta del Nivel 3 y el equilibrio del Nivel 5.
 
 ### 0.4 Notas prácticas (aprendidas en los pasos 1 y 2)
 

@@ -49,10 +49,12 @@ const POSICIONES_BLOQUES: Array[Vector2] = [
 ]
 
 @export var dialogo_gomez: Dialogue
+@export var dialogo_gomez_listo: Dialogue
 @export var dialogo_jura: Dialogue
 @export var dialogo_oidor: Dialogue
 @export var dialogo_sin_documentos: Dialogue
 @export var dialogo_comonfort: Dialogue
+@export var dialogo_objeto_incorrecto: Dialogue
 @export var debate: DebateHistorico
 @export var receta_martillo: RecetaFabricacion
 
@@ -70,6 +72,7 @@ var _resultado_pendiente: int = -1
 var _dialogo_ronda: Dialogue
 var _dialogo_actual: Dialogue
 var _jura_en_curso := false
+var _oidor_conversado := false
 
 
 func _ready() -> void:
@@ -104,6 +107,8 @@ func simular_debate_ganado() -> void:
 func _cargar_recursos() -> void:
 	if dialogo_gomez == null:
 		dialogo_gomez = load(RUTA_DIALOGOS + "gomez_farias.tres") as Dialogue
+	if dialogo_gomez_listo == null:
+		dialogo_gomez_listo = load(RUTA_DIALOGOS + "gomez_listo.tres") as Dialogue
 	if dialogo_jura == null:
 		dialogo_jura = load(RUTA_DIALOGOS + "jura.tres") as Dialogue
 	if dialogo_oidor == null:
@@ -112,6 +117,8 @@ func _cargar_recursos() -> void:
 		dialogo_sin_documentos = load(RUTA_DIALOGOS + "oidor_sin_documentos.tres") as Dialogue
 	if dialogo_comonfort == null:
 		dialogo_comonfort = load(RUTA_DIALOGOS + "comonfort.tres") as Dialogue
+	if dialogo_objeto_incorrecto == null:
+		dialogo_objeto_incorrecto = load(RUTA_DIALOGOS + "objeto_incorrecto.tres") as Dialogue
 	if debate == null:
 		debate = load(RUTA_DEBATE) as DebateHistorico
 	if receta_martillo == null:
@@ -263,11 +270,15 @@ func _on_bloque_retirado() -> void:
 		return
 	barricada_abierta = true
 	_gomez.position = punto_clave("MesaPresidencia") + Vector2(0, 36)
+	if dialogo_gomez_listo != null:
+		DialogueManager.start(dialogo_gomez_listo)
 	if _hud != null:
 		_hud.show_message("El paso quedó libre: Gómez Farías llega a la mesa", 3.5)
 
 
 func _on_bloque_sin_herramienta() -> void:
+	if dialogo_objeto_incorrecto != null:
+		DialogueManager.start(dialogo_objeto_incorrecto)
 	if _hud != null:
 		_hud.show_message("Necesitas un martillo o una palanca", 2.5)
 
@@ -308,6 +319,12 @@ func _on_oidor() -> void:
 		if _hud != null:
 			_hud.show_message("El oidor ya se retiró", 2.0)
 		return
+	# Primera charla: el oidor se presenta (guion); luego pide los documentos.
+	if not _oidor_conversado:
+		_oidor_conversado = true
+		if dialogo_oidor != null:
+			DialogueManager.start(dialogo_oidor)
+			return
 	if documentos_clasificados < DOCS_CORRECTOS.size() + DOCS_FALSOS.size():
 		DialogueManager.start(dialogo_sin_documentos)
 		return

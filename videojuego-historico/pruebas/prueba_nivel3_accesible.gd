@@ -66,6 +66,13 @@ func _run() -> void:
 	if aparicion != null:
 		_resultados.append("aparicion_dentro=" + str(LIMITES.has_point(aparicion.position)))
 	_resultados.append("pipila_existe=" + str(nivel.pipila != null))
+	# Si el Pípila empieza dentro de un muro, el jugador no llega a hablarle
+	# y el nivel no se podría ganar.
+	if nivel.pipila != null:
+		consulta.position = nivel.pipila.global_position
+		_resultados.append(
+			"pipila_fuera_de_muros=" + str(espacio.intersect_point(consulta).is_empty())
+		)
 	_resultados.append("zonas_existen=" + str(nivel.zona_oeste != null and nivel.zona_este != null))
 	_resultados.append("ruta_en_mapa=" + str(_ruta_dentro(nivel)))
 	_resultados.append("camara_limitada=" + str(_camara_limitada(nivel)))

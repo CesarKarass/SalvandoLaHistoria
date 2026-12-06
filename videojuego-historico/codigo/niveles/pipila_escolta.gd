@@ -4,11 +4,14 @@ extends Area2D
 ##
 ## Recorre una `Curve2D` desde su puesto hasta la puerta. Las zonas de fuego
 ## sin cubrir le quitan vida con `recibir_dano()`. Si llega, emite `llego`;
-## si su vida baja a cero, emite `caido`.
+## si su vida baja a cero, emite `caido`. Es interactuable: al hablarle
+## emite `hablado` (el jugador le entrega los materiales).
 
 signal llego
 signal caido
 signal vida_cambiada(vida: float, maxima: float)
+## El jugador habló con él (para entregarle los materiales del Nivel 3).
+signal hablado
 
 enum Estado { CUBIERTO, AVANZANDO, LLEGO, CAIDO }
 
@@ -26,6 +29,7 @@ var ruta: Curve2D = null
 var _progreso: float = 0.0
 var _longitud: float = 0.0
 var _sprite: Sprite2D
+var _aviso: Label
 
 
 func _ready() -> void:
@@ -48,6 +52,25 @@ func _ready() -> void:
 	if tex != null:
 		ArteGenerado.colocar(_sprite, tex)
 	add_child(_sprite)
+	# Convención IInteractable: sin esto el jugador no puede hablarle.
+	_aviso = Label.new()
+	_aviso.name = "Aviso"
+	_aviso.text = "Hablar"
+	_aviso.position = Vector2(-40, -52)
+	_aviso.size = Vector2(80, 18)
+	_aviso.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_aviso.visible = false
+	add_child(_aviso)
+
+
+## Lo detecta el área de interacción del jugador (convención IInteractable).
+func interact() -> void:
+	hablado.emit()
+
+
+## Muestra u oculta el aviso "Hablar" cuando el jugador está cerca.
+func set_prompt_visible(mostrar: bool) -> void:
+	_aviso.visible = mostrar
 
 
 ## Define la ruta que seguirá y lo coloca en su inicio.

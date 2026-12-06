@@ -8,8 +8,9 @@ extends EventBase
 ## Ruta única:
 ##   1) Reunir la losa de piedra (con palanca o con ayuda del barretero),
 ##      la brea de la tienda y la tea encendida en el fogón.
-##   2) Entregárselos al Pípila y escoltarlo por la cuesta: la trinchera con
-##      pala cubre el fuego del oeste y la cubeta frena al saboteador del este.
+##   2) Hablar con el Pípila para entregarle los materiales y escoltarlo por
+##      la cuesta: la trinchera con pala cubre el fuego del oeste y la cubeta
+##      frena al saboteador del este.
 ## Derrotas: darle un objeto incorrecto, dejar que el Pípila caiga o agotar el
 ## tiempo. Cierre: la puerta arde y regresa al mapa con `is_pipila_saved`.
 
@@ -45,6 +46,8 @@ const ESCALA_TIEMPO := 240.0
 @export var dialogo_tendero: Dialogue
 @export var dialogo_saboteador: Dialogue
 @export var dialogo_derrota_agua: Dialogue
+@export var dialogo_derrota_losa: Dialogue
+@export var dialogo_derrota_tiempo: Dialogue
 @export var dialogo_victoria: Dialogue
 
 var pipila: PipilaEscolta = null
@@ -56,6 +59,7 @@ var materiales_entregados := false
 var victoria := false
 
 var _motivo_derrota := "derrota_tiempo"
+var _pipila_conversado := false
 var _regreso: Timer = null
 
 
@@ -101,6 +105,8 @@ func _cargar_recursos() -> void:
 	dialogo_tendero = _cargar_dialogo("tendero", dialogo_tendero)
 	dialogo_saboteador = _cargar_dialogo("saboteador", dialogo_saboteador)
 	dialogo_derrota_agua = _cargar_dialogo("derrota_agua", dialogo_derrota_agua)
+	dialogo_derrota_losa = _cargar_dialogo("derrota_losa", dialogo_derrota_losa)
+	dialogo_derrota_tiempo = _cargar_dialogo("derrota_tiempo", dialogo_derrota_tiempo)
 	dialogo_victoria = _cargar_dialogo("victoria", dialogo_victoria)
 
 
@@ -180,6 +186,7 @@ func _crear_escolta() -> void:
 	pipila.llego.connect(_al_llegar_pipila)
 	pipila.caido.connect(_al_caer_pipila)
 	add_child(pipila)
+	pipila.hablado.connect(_on_pipila)
 	pipila.configurar(curva)
 	# Zonas de fuego sobre la traza de la cuesta (oeste primero, este después).
 	zona_oeste = _crear_zona(curva, 0.42)
@@ -331,19 +338,18 @@ func _on_saboteador_sin_agua() -> void:
 
 
 func _on_pipila() -> void:
+	if victoria:
+		return
 	if materiales_entregados:
 		_hud.show_message("El Pípila ya sube la cuesta: cúbrelo", 3.0)
 		return
 	var seleccionado := Inventory.get_selected()
 	if seleccionado != null and seleccionado.id in OBJETOS_INCORRECTOS:
 		_motivo_derrota = "derrota_agua"
-		if dialogo_derrota_agua != null:
-			DialogueManager.start(dialogo_derrota_agua)
 		lose()
 		return
 	if not tiene_materiales():
-		if dialogo_pipila_sin_materiales != null:
-			DialogueManager.start(dialogo_pipila_sin_materiales)
+		_presentar_pipila()
 		return
 	_entregar_materiales()
 	if dialogo_pipila_listo != null:
@@ -351,6 +357,18 @@ func _on_pipila() -> void:
 		await DialogueManager.dialogue_finished
 	pipila.avanzar()
 	_hud.show_message("El Pípila sube: cubre la cuesta", 3.5)
+
+
+## Primera charla: el Pípila se presenta y pide los tres materiales; si ya
+## hablaste y aún faltan, recuerda cuáles son.
+func _presentar_pipila() -> void:
+	if not _pipila_conversado:
+		_pipila_conversado = true
+		if dialogo_pipila_intro != null:
+			DialogueManager.start(dialogo_pipila_intro)
+			return
+	if dialogo_pipila_sin_materiales != null:
+		DialogueManager.start(dialogo_pipila_sin_materiales)
 
 
 ## Consume los materiales y deja al Pípila listo (también lo usan las pruebas).
@@ -389,6 +407,9 @@ func _al_caer_pipila() -> void:
 
 func _on_win() -> void:
 	GameManager.set_flag(BANDERA_VICTORIA, true)
+	# El narrador cierra el nivel (guion) antes de volver al mapa.
+	if DialogueManager.state != DialogueManager.State.IDLE:
+		await DialogueManager.dialogue_finished
 	SceneTransition.change_scene(MAPA_GENERAL, APARICION_REGRESO)
 
 
@@ -401,10 +422,28 @@ func _on_lose() -> void:
 			texto = "El Pípila cayó sin la losa en la espalda"
 		"derrota_tiempo":
 			texto = "Se acabó el tiempo del asalto"
+	# Narración de la derrota (guion) y luego el aviso de sistema.
+	var narracion := _dialogo_de_derrota(_motivo_derrota)
+	if narracion != null:
+		DialogueManager.start(narracion)
 	if _hud != null:
 		_hud.show_message(texto, 4.0)
+	if narracion != null and DialogueManager.state != DialogueManager.State.IDLE:
+		await DialogueManager.dialogue_finished
 	if _regreso != null:
 		_regreso.start()
+
+
+## Diálogo de cierre correspondiente al motivo de la derrota.
+func _dialogo_de_derrota(motivo: String) -> Dialogue:
+	match motivo:
+		"derrota_agua":
+			return dialogo_derrota_agua
+		"derrota_losa":
+			return dialogo_derrota_losa
+		"derrota_tiempo":
+			return dialogo_derrota_tiempo
+	return null
 
 
 func _volver_al_mapa() -> void:

@@ -7,6 +7,14 @@ extends LevelBase
 
 const TAMANO_MAPA := Vector2(960.0, 544.0)
 const RUTA_FICHAS := "res://datos/mapa/fichas"
+const ARCHIVOS_FICHAS: Array[String] = [
+	"01_dolores_1810.tres",
+	"02_congreso_1857.tres",
+	"03_alhondiga_1810.tres",
+	"04_nacozari_1907.tres",
+	"05_convergencia.tres",
+	"06_region_bajio.tres",
+]
 ## Tierra firme del pergamino: el jugador no sale de ella (no camina sobre el mar).
 const RUTA_TIERRA := "res://datos/mapa/contorno_tierra.tres"
 ## Corre después del jugador, para corregir su paso en el mismo cuadro.
@@ -88,13 +96,8 @@ func _crear_marcadores() -> void:
 ## Destinos disponibles (todos los .tres de `datos/mapa/fichas`, en orden).
 func cargar_fichas() -> Array[FichaMapa]:
 	var fichas: Array[FichaMapa] = []
-	var dir := DirAccess.open(RUTA_FICHAS)
-	if dir == null:
-		push_warning("No existe " + RUTA_FICHAS)
-		return fichas
-	var nombres := dir.get_files()
-	nombres.sort()
-	for nombre: String in nombres:
+	# Lista explícita: en el APK no se pueden listar carpetas de res://.
+	for nombre: String in ARCHIVOS_FICHAS:
 		if not nombre.ends_with(".tres"):
 			continue
 		var ficha := load(RUTA_FICHAS + "/" + nombre) as FichaMapa

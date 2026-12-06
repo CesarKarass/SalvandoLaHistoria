@@ -1,15 +1,13 @@
-[gd_resource type="Resource" script_class="DebateHistorico" format=3]
+[gd_resource type="Resource" script_class="DebateHistorico" format=3 uid="uid://cl2kt4a631hjg"]
 
-[ext_resource type="Script" path="res://codigo/misiones/ronda_debate.gd" id="1_ronda"]
-[ext_resource type="Script" path="res://codigo/misiones/debate_historico.gd" id="2_debate"]
+[ext_resource type="Script" uid="uid://cw7b5h5e8tg1j" path="res://codigo/misiones/ronda_debate.gd" id="1_ronda"]
+[ext_resource type="Script" uid="uid://dkcu235k0l6kp" path="res://codigo/misiones/debate_historico.gd" id="2_debate"]
 
 [sub_resource type="Resource" id="Ronda_1"]
 script = ExtResource("1_ronda")
 pregunta = "¿A poco estamos en otro año? A ver, dime qué día es hoy."
 opciones = Array[String](["La madrugada del domingo 16 de septiembre de 1810.", "La noche del 15 de septiembre de 1810.", "1910, el año de su revolución."])
-correcta = 0
 reacciones = Array[String](["…Eso mismo dijo el capitán Allende. Mmm.", "¿La noche del 15? No: el levantamiento fue en la madrugada del 16. Lo de «la noche del 15» vino después.", "¡Eso digo yo! …Pero aquí nadie ha oído de mí. Algo no cuadra."])
-clave = false
 
 [sub_resource type="Resource" id="Ronda_2"]
 script = ExtResource("1_ronda")
@@ -25,7 +23,6 @@ pregunta = "¿Y por qué tanto alboroto en este pueblo tan tranquilo?"
 opciones = Array[String](["Porque ya ganaron la Independencia y hoy la celebran.", "Porque doña Josefa dio un taconazo y eso es todo lo que se sabe.", "Descubrieron la conspiración de Querétaro y el cura adelantó el levantamiento."])
 correcta = 2
 reacciones = Array[String](["¿Ganarla? Si apenas va a empezar: la guerra durará años.", "Lo del taconazo es tradición, no un hecho comprobado. Lo cierto es que la conspiración fue denunciada y descubierta.", "Así me lo contó don Juan Aldama… Entonces esto apenas empieza."])
-clave = false
 
 [sub_resource type="Resource" id="Ronda_4"]
 script = ExtResource("1_ronda")

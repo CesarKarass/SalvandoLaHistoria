@@ -1,8 +1,8 @@
-[gd_resource type="TileSet" format=3]
+[gd_resource type="TileSet" format=3 uid="uid://b0llx8kumyd6x"]
 
-[ext_resource type="Texture2D" path="res://arte/tilesets/tileset_colonial.png" id="1_5ylwb"]
-[ext_resource type="Texture2D" path="res://arte/terceros/kenney_roguelike_rpg/roguelike_rpg.png" id="2_nas35"]
-[ext_resource type="Texture2D" path="res://arte/terceros/kenney_roguelike_indoors/roguelike_indoors.png" id="3_ntn3o"]
+[ext_resource type="Texture2D" uid="uid://dpxqdcaq3p407" path="res://arte/tilesets/tileset_colonial.png" id="1_5ylwb"]
+[ext_resource type="Texture2D" uid="uid://iojwan3d85ge" path="res://arte/terceros/kenney_roguelike_rpg/roguelike_rpg.png" id="2_nas35"]
+[ext_resource type="Texture2D" uid="uid://dcto1s6sdno8s" path="res://arte/terceros/kenney_roguelike_indoors/roguelike_indoors.png" id="3_ntn3o"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_g0cl1"]
 texture = ExtResource("1_5ylwb")

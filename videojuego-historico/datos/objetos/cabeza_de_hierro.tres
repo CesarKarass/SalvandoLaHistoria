@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="Item" load_steps=4 format=3]
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://d4kr6lri7uh8k"]
 
-[ext_resource type="Script" path="res://codigo/objetos/objeto.gd" id="1_item"]
-[ext_resource type="Texture2D" path="res://arte/terceros/kenney_tiny_dungeon/tiny_dungeon.png" id="2_hoja"]
+[ext_resource type="Script" uid="uid://dmn88wh6x3ivs" path="res://codigo/objetos/objeto.gd" id="1_item"]
+[ext_resource type="Texture2D" uid="uid://ftla4527yra3" path="res://arte/terceros/kenney_tiny_dungeon/tiny_dungeon.png" id="2_hoja"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_icono"]
 atlas = ExtResource("2_hoja")
@@ -13,10 +13,4 @@ id = &"cabeza_de_hierro"
 display_name = "Cabeza de hierro"
 icon = SubResource("AtlasTexture_icono")
 description = "Pieza de hierro para hacer un martillo."
-stackable = false
-max_stack = 1
-grid_size = Vector2i(1, 1)
-can_rotate = true
 grid_color = Color(0.5, 0.5, 0.55, 1)
-es_unica = false
-persistente = false

@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="Item" load_steps=4 format=3]
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://c5ixv311y0128"]
 
-[ext_resource type="Script" path="res://codigo/objetos/objeto.gd" id="1_item"]
-[ext_resource type="Texture2D" path="res://arte/terceros/kenney_tiny_dungeon/tiny_dungeon.png" id="2_hoja"]
+[ext_resource type="Script" uid="uid://dmn88wh6x3ivs" path="res://codigo/objetos/objeto.gd" id="1_item"]
+[ext_resource type="Texture2D" uid="uid://ftla4527yra3" path="res://arte/terceros/kenney_tiny_dungeon/tiny_dungeon.png" id="2_hoja"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_icono"]
 atlas = ExtResource("2_hoja")
@@ -13,10 +13,7 @@ id = &"martillo"
 display_name = "Martillo"
 icon = SubResource("AtlasTexture_icono")
 description = "Martillo de carpintero. Desmonta barricadas y repara lo que se rompe."
-stackable = false
-max_stack = 1
-grid_size = Vector2i(1, 2)
-can_rotate = true
-grid_color = Color(0.55, 0.55, 0.6, 1)
 es_unica = true
 persistente = true
+grid_size = Vector2i(1, 2)
+grid_color = Color(0.55, 0.55, 0.6, 1)

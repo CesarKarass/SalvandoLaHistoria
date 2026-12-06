@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bq1c3x0hx1y1"]
+
+[ext_resource type="Script" path="res://pruebas/prueba_conversor_edificios.gd" id="1_test"]
+
+[node name="PruebaConversorEdificios" type="Node2D"]
+script = ExtResource("1_test")

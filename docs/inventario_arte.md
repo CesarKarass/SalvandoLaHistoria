@@ -93,6 +93,8 @@ Hay dos formas de usarlas:
 
 Ojo: los tiles de una `TileMapLayer` sólo se ordenan entre ellos; no se intercalan con el jugador. Para que un edificio tape al personaje hay que colocar la escena de la pieza, no el tile.
 
+Para no repetir el trabajo, `herramientas/convertir_edificios_pintados.gd` (EditorScript) pasa lo pintado en `EdificiosDibujo` a escenas dentro de `EdificiosColocados`, que sí hace y-sort; se deshace con Ctrl+Z.
+
 ## 4. Lo que todavía se dibuja con código (sin PNG)
 
 | Qué | Script | Para cambiarlo |

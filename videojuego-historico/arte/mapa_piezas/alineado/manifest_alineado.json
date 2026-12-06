@@ -1,0 +1,245 @@
+{
+  "lado": 16,
+  "piezas": [
+    {
+      "archivo": "arte/mapa_piezas/alineado/pieza_01.png",
+      "nombre": "MercadoGeneral",
+      "ancho": 176,
+      "alto": 272,
+      "celdas": [
+        11,
+        17
+      ],
+      "origen_x": 611,
+      "origen_y": 96
+    },
+    {
+      "archivo": "arte/mapa_piezas/alineado/pieza_02.png",
+      "nombre": "Farmacia",
+      "ancho": 176,
+      "alto": 256,
+      "celdas": [
+        11,
+        16
+      ],
+      "origen_x": 795,
+      "origen_y": 111
+    },
+    {
+      "archivo": "arte/mapa_piezas/alineado/pieza_03.png",
+      "nombre": "CasaPiedra",
+      "ancho": 160,
+      "alto": 240,
+      "celdas": [
+        10,
+        15
+      ],
+      "origen_x": 133,
+      "origen_y": 147
+    },
+    {
+      "archivo": "arte/mapa_piezas/alineado/pieza_04.png",
+      "nombre": "LaCantina",
+      "ancho": 224,
+      "alto": 192,
+      "celdas": [
+        14,
+        12
+      ],
+      "origen_x": 345,
+      "origen_y": 187
+    },
+    {
+      "archivo": "arte/mapa_piezas/alineado/pieza_05.png",
+      "nombre": "CasaMadera",
+      "ancho": 160,
+      "alto": 208,
+      "celdas": [
+        10,
+        13
+      ],
+      "origen_x": 990,
+      "origen_y": 159
+    },
+    {
+      "archivo": "arte/mapa_piezas/alineado/pieza_06.png",
+      "nombre": "ArcoFortaleza",
+      "ancho": 192,
+      "alto": 160,
+      "celdas": [
+        12,
+        10
+      ],
+      "origen_x": 1231,
+      "origen_y": 228
+    },
+    {
+      "archivo": "arte/mapa_piezas/alineado/pieza_07.png",
+      "nombre": "FachadaMostaza",
+      "ancho": 144,
+      "alto": 160,
+      "celdas": [
+        9,
+        10
+      ],
+      "origen_x": 146,
+      "origen_y": 393
+    },
+    {
+      "archivo": "arte/mapa_piezas/alineado/pieza_08.png",
+      "nombre": "FachadaTerracotaA",
+      "ancho": 176,
+      "alto": 160,
+      "celdas": [
+        11,
+        10
+      ],
+      "origen_x": 334,
+      "origen_y": 388
+    },
+    {
+      "archivo": "arte/mapa_piezas/alineado/pieza_09.png",
+      "nombre": "FachadaTerracotaPuerta",
+      "ancho": 176,
+      "alto": 160,
+      "celdas": [
+        11,
+        10
+      ],
+      "origen_x": 510,
+      "origen_y": 388
+    },
+    {
+      "archivo": "arte/mapa_piezas/alineado/pieza_10.png",
+      "nombre": "FachadaBaja",
+      "ancho": 176,
+      "alto": 160,
+      "celdas": [
+        11,
+        10
+      ],
+      "origen_x": 692,
+      "origen_y": 388
+    },
+    {
+      "archivo": "arte/mapa_piezas/alineado/pieza_11.png",
+      "nombre": "Muralla",
+      "ancho": 768,
+      "alto": 544,
+      "celdas": [
+        48,
+        34
+      ],
+      "origen_x": 902,
+      "origen_y": 424
+    },
+    {
+      "archivo": "arte/mapa_piezas/alineado/pieza_12.png",
+      "nombre": "FachadaMostazaPuerta",
+      "ancho": 144,
+      "alto": 160,
+      "celdas": [
+        9,
+        10
+      ],
+      "origen_x": 147,
+      "origen_y": 557
+    },
+    {
+      "archivo": "arte/mapa_piezas/alineado/pieza_13.png",
+      "nombre": "FachadaTerracotaB",
+      "ancho": 176,
+      "alto": 160,
+      "celdas": [
+        11,
+        10
+      ],
+      "origen_x": 334,
+      "origen_y": 552
+    },
+    {
+      "archivo": "arte/mapa_piezas/alineado/pieza_14.png",
+      "nombre": "FachadaTerracotaPuertaB",
+      "ancho": 176,
+      "alto": 160,
+      "celdas": [
+        11,
+        10
+      ],
+      "origen_x": 510,
+      "origen_y": 552
+    },
+    {
+      "archivo": "arte/mapa_piezas/alineado/pieza_15.png",
+      "nombre": "BarrilPatio1",
+      "ancho": 32,
+      "alto": 32,
+      "celdas": [
+        2,
+        2
+      ],
+      "origen_x": 952,
+      "origen_y": 643
+    },
+    {
+      "archivo": "arte/mapa_piezas/alineado/pieza_16.png",
+      "nombre": "BarrilPatio2",
+      "ancho": 32,
+      "alto": 32,
+      "celdas": [
+        2,
+        2
+      ],
+      "origen_x": 978,
+      "origen_y": 657
+    },
+    {
+      "archivo": "arte/mapa_piezas/alineado/pieza_17.png",
+      "nombre": "BarrilPatio3",
+      "ancho": 32,
+      "alto": 32,
+      "celdas": [
+        2,
+        2
+      ],
+      "origen_x": 956,
+      "origen_y": 677
+    },
+    {
+      "archivo": "arte/mapa_piezas/alineado/pieza_18.png",
+      "nombre": "FiguraSacerdote",
+      "ancho": 16,
+      "alto": 32,
+      "celdas": [
+        1,
+        2
+      ],
+      "origen_x": 1002,
+      "origen_y": 653
+    },
+    {
+      "archivo": "arte/mapa_piezas/alineado/pieza_19.png",
+      "nombre": "BarrilMuro1",
+      "ancho": 32,
+      "alto": 32,
+      "celdas": [
+        2,
+        2
+      ],
+      "origen_x": 1558,
+      "origen_y": 549
+    },
+    {
+      "archivo": "arte/mapa_piezas/alineado/pieza_20.png",
+      "nombre": "BarrilMuro2",
+      "ancho": 32,
+      "alto": 32,
+      "celdas": [
+        2,
+        2
+      ],
+      "origen_x": 1581,
+      "origen_y": 555
+    }
+  ]
+}

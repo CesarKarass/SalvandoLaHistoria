@@ -1,0 +1,105 @@
+[gd_scene load_steps=21 format=3]
+
+[ext_resource type="Texture2D" path="res://arte/mapa_piezas/pieza_01.png" id="1_tex"]
+[ext_resource type="Texture2D" path="res://arte/mapa_piezas/pieza_02.png" id="2_tex"]
+[ext_resource type="Texture2D" path="res://arte/mapa_piezas/pieza_03.png" id="3_tex"]
+[ext_resource type="Texture2D" path="res://arte/mapa_piezas/pieza_04.png" id="4_tex"]
+[ext_resource type="Texture2D" path="res://arte/mapa_piezas/pieza_05.png" id="5_tex"]
+[ext_resource type="Texture2D" path="res://arte/mapa_piezas/pieza_06.png" id="6_tex"]
+[ext_resource type="Texture2D" path="res://arte/mapa_piezas/pieza_07.png" id="7_tex"]
+[ext_resource type="Texture2D" path="res://arte/mapa_piezas/pieza_08.png" id="8_tex"]
+[ext_resource type="Texture2D" path="res://arte/mapa_piezas/pieza_09.png" id="9_tex"]
+[ext_resource type="Texture2D" path="res://arte/mapa_piezas/pieza_10.png" id="10_tex"]
+[ext_resource type="Texture2D" path="res://arte/mapa_piezas/pieza_11.png" id="11_tex"]
+[ext_resource type="Texture2D" path="res://arte/mapa_piezas/pieza_12.png" id="12_tex"]
+[ext_resource type="Texture2D" path="res://arte/mapa_piezas/pieza_13.png" id="13_tex"]
+[ext_resource type="Texture2D" path="res://arte/mapa_piezas/pieza_14.png" id="14_tex"]
+[ext_resource type="Texture2D" path="res://arte/mapa_piezas/pieza_15.png" id="15_tex"]
+[ext_resource type="Texture2D" path="res://arte/mapa_piezas/pieza_16.png" id="16_tex"]
+[ext_resource type="Texture2D" path="res://arte/mapa_piezas/pieza_17.png" id="17_tex"]
+[ext_resource type="Texture2D" path="res://arte/mapa_piezas/pieza_18.png" id="18_tex"]
+[ext_resource type="Texture2D" path="res://arte/mapa_piezas/pieza_19.png" id="19_tex"]
+[ext_resource type="Texture2D" path="res://arte/mapa_piezas/pieza_20.png" id="20_tex"]
+
+[node name="DibujoReferencia" type="Node2D"]
+
+[node name="MercadoGeneral" type="Sprite2D" parent="."]
+position = Vector2(694.5, 365)
+offset = Vector2(0, -134.5)
+texture = ExtResource("1_tex")
+[node name="Farmacia" type="Sprite2D" parent="."]
+position = Vector2(878.5, 365)
+offset = Vector2(0, -127)
+texture = ExtResource("2_tex")
+[node name="CasaPiedra" type="Sprite2D" parent="."]
+position = Vector2(208, 372)
+offset = Vector2(0, -112.5)
+texture = ExtResource("3_tex")
+[node name="LaCantina" type="Sprite2D" parent="."]
+position = Vector2(457, 372)
+offset = Vector2(0, -92.5)
+texture = ExtResource("4_tex")
+[node name="CasaMadera" type="Sprite2D" parent="."]
+position = Vector2(1065, 365)
+offset = Vector2(0, -103)
+texture = ExtResource("5_tex")
+[node name="ArcoFortaleza" type="Sprite2D" parent="."]
+position = Vector2(1327, 375)
+offset = Vector2(0, -73.5)
+texture = ExtResource("6_tex")
+[node name="FachadaMostaza" type="Sprite2D" parent="."]
+position = Vector2(214.5, 542)
+offset = Vector2(0, -74.5)
+texture = ExtResource("7_tex")
+[node name="FachadaTerracotaA" type="Sprite2D" parent="."]
+position = Vector2(415, 537)
+offset = Vector2(0, -74.5)
+texture = ExtResource("8_tex")
+[node name="FachadaTerracotaPuerta" type="Sprite2D" parent="."]
+position = Vector2(591, 537)
+offset = Vector2(0, -74.5)
+texture = ExtResource("9_tex")
+[node name="FachadaBaja" type="Sprite2D" parent="."]
+position = Vector2(773, 537)
+offset = Vector2(0, -74.5)
+texture = ExtResource("10_tex")
+[node name="Muralla" type="Sprite2D" parent="."]
+position = Vector2(1285, 965)
+offset = Vector2(0, -270.5)
+texture = ExtResource("11_tex")
+[node name="FachadaMostazaPuerta" type="Sprite2D" parent="."]
+position = Vector2(215.5, 706)
+offset = Vector2(0, -74.5)
+texture = ExtResource("12_tex")
+[node name="FachadaTerracotaB" type="Sprite2D" parent="."]
+position = Vector2(415, 701)
+offset = Vector2(0, -74.5)
+texture = ExtResource("13_tex")
+[node name="FachadaTerracotaPuertaB" type="Sprite2D" parent="."]
+position = Vector2(591, 701)
+offset = Vector2(0, -74.5)
+texture = ExtResource("14_tex")
+[node name="BarrilPatio1" type="Sprite2D" parent="."]
+position = Vector2(961, 665)
+offset = Vector2(0, -11)
+texture = ExtResource("15_tex")
+[node name="BarrilPatio2" type="Sprite2D" parent="."]
+position = Vector2(987, 679)
+offset = Vector2(0, -11)
+texture = ExtResource("16_tex")
+[node name="BarrilPatio3" type="Sprite2D" parent="."]
+position = Vector2(965, 699)
+offset = Vector2(0, -11)
+texture = ExtResource("17_tex")
+[node name="FiguraSacerdote" type="Sprite2D" parent="."]
+position = Vector2(1010, 683)
+offset = Vector2(0, -15)
+texture = ExtResource("18_tex")
+[node name="BarrilMuro1" type="Sprite2D" parent="."]
+position = Vector2(1567, 571)
+offset = Vector2(0, -11)
+texture = ExtResource("19_tex")
+[node name="BarrilMuro2" type="Sprite2D" parent="."]
+position = Vector2(1592, 580)
+offset = Vector2(0, -12.5)
+texture = ExtResource("20_tex")

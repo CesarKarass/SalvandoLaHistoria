@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://arte/mapa_piezas/pieza_03.png" id="1_textura"]
+
+[node name="CasaPiedra" type="Node2D"]
+
+[node name="Sprite" type="Sprite2D" parent="."]
+offset = Vector2(0, -112.5)
+texture = ExtResource("1_textura")

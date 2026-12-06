@@ -1,13 +1,14 @@
-[gd_scene load_steps=11 format=3 uid="uid://by0s1epodl1fk"]
+[gd_scene format=3 uid="uid://by0s1epodl1fk"]
 
-[ext_resource type="Script" path="res://escenas/mapa_general/mapa_mexico.gd" id="1_mapa"]
-[ext_resource type="Texture2D" path="res://arte/mapa/mapa_mexico.png" id="2_fondo"]
-[ext_resource type="PackedScene" path="res://escenas/personajes/jugador/jugador.tscn" id="3_jugador"]
+[ext_resource type="Script" uid="uid://b6vcnee5e35pt" path="res://escenas/mapa_general/mapa_mexico.gd" id="1_mapa"]
+[ext_resource type="Texture2D" uid="uid://dkt1paf6py1ro" path="res://arte/mapa/mapa_mexico.png" id="2_fondo"]
+[ext_resource type="PackedScene" uid="uid://chegn2ql56cqg" path="res://escenas/personajes/jugador/jugador.tscn" id="3_jugador"]
 [ext_resource type="PackedScene" path="res://escenas/interfaz/hud/hud.tscn" id="4_hud"]
 [ext_resource type="PackedScene" path="res://escenas/interfaz/maletin/maletin.tscn" id="5_maletin"]
 [ext_resource type="PackedScene" path="res://escenas/interfaz/menus/menu_pausa.tscn" id="6_pausa"]
 [ext_resource type="PackedScene" path="res://escenas/interfaz/controles_tactiles/controles_tactiles.tscn" id="7_tactil"]
 [ext_resource type="PackedScene" path="res://escenas/interfaz/mapa/ficha_lugar.tscn" id="8_ficha"]
+[ext_resource type="TileSet" uid="uid://b5a3c6xe5xwe3" path="res://arte/tilesets/tileset_edificios_dibujo.tres" id="9_edificios"]
 
 [sub_resource type="RectangleShape2D" id="RectWallH"]
 size = Vector2(992, 16)
@@ -15,16 +16,16 @@ size = Vector2(992, 16)
 [sub_resource type="RectangleShape2D" id="RectWallV"]
 size = Vector2(16, 560)
 
-[node name="MapaGeneral" type="Node2D"]
+[node name="MapaGeneral" type="Node2D" unique_id=930342067]
 script = ExtResource("1_mapa")
 
-[node name="Fondo" type="Sprite2D" parent="."]
+[node name="Fondo" type="Sprite2D" parent="." unique_id=1126349642]
 position = Vector2(480, 272)
 texture = ExtResource("2_fondo")
 
-[node name="Rotulos" type="Node2D" parent="."]
+[node name="Rotulos" type="Node2D" parent="." unique_id=2073058821]
 
-[node name="Titulo" type="Label" parent="Rotulos"]
+[node name="Titulo" type="Label" parent="Rotulos" unique_id=373794879]
 offset_left = 28.0
 offset_top = 20.0
 offset_right = 400.0
@@ -33,7 +34,7 @@ theme_override_colors/font_color = Color(0.356863, 0.270588, 0.188235, 1)
 theme_override_font_sizes/font_size = 15
 text = "MAPA DE MÉXICO · 1810"
 
-[node name="Mexico" type="Label" parent="Rotulos"]
+[node name="Mexico" type="Label" parent="Rotulos" unique_id=930439368]
 offset_left = 250.0
 offset_top = 108.0
 offset_right = 470.0
@@ -42,7 +43,7 @@ theme_override_colors/font_color = Color(0.356863, 0.270588, 0.188235, 1)
 theme_override_font_sizes/font_size = 26
 text = "MÉXICO"
 
-[node name="Golfo" type="Label" parent="Rotulos"]
+[node name="Golfo" type="Label" parent="Rotulos" unique_id=130945363]
 offset_left = 640.0
 offset_top = 268.0
 offset_right = 900.0
@@ -51,7 +52,7 @@ theme_override_colors/font_color = Color(0.478431, 0.552941, 0.509804, 1)
 theme_override_font_sizes/font_size = 14
 text = "GOLFO DE MÉXICO"
 
-[node name="Pacifico" type="Label" parent="Rotulos"]
+[node name="Pacifico" type="Label" parent="Rotulos" unique_id=669466300]
 offset_left = 60.0
 offset_top = 300.0
 offset_right = 340.0
@@ -60,7 +61,7 @@ theme_override_colors/font_color = Color(0.478431, 0.552941, 0.509804, 1)
 theme_override_font_sizes/font_size = 14
 text = "OCÉANO PACÍFICO"
 
-[node name="Bajio" type="Label" parent="Rotulos"]
+[node name="Bajio" type="Label" parent="Rotulos" unique_id=71571595]
 offset_left = 486.0
 offset_top = 296.0
 offset_right = 690.0
@@ -69,65 +70,67 @@ theme_override_colors/font_color = Color(0.478431, 0.176471, 0.133333, 1)
 theme_override_font_sizes/font_size = 13
 text = "BAJÍO ›"
 
-[node name="CapaMarcadores" type="Node2D" parent="."]
+[node name="CapaMarcadores" type="Node2D" parent="." unique_id=2107092251]
 z_index = 2
 
-[node name="PuntosDeAparicion" type="Node2D" parent="."]
+[node name="PuntosDeAparicion" type="Node2D" parent="." unique_id=990133853]
 
-[node name="AparicionInicial" type="Marker2D" parent="PuntosDeAparicion"]
+[node name="AparicionInicial" type="Marker2D" parent="PuntosDeAparicion" unique_id=1279180235]
 position = Vector2(500, 430)
 
-[node name="AparicionDesdeNivel1" type="Marker2D" parent="PuntosDeAparicion"]
+[node name="AparicionDesdeNivel1" type="Marker2D" parent="PuntosDeAparicion" unique_id=626209135]
 position = Vector2(500, 400)
 
-[node name="AparicionDesdeNivel2" type="Marker2D" parent="PuntosDeAparicion"]
+[node name="AparicionDesdeNivel2" type="Marker2D" parent="PuntosDeAparicion" unique_id=872420142]
 position = Vector2(547, 415)
 
-[node name="AparicionDesdeNivel3" type="Marker2D" parent="PuntosDeAparicion"]
+[node name="AparicionDesdeNivel3" type="Marker2D" parent="PuntosDeAparicion" unique_id=1737669353]
 position = Vector2(500, 400)
 
-[node name="AparicionDesdeNivel4" type="Marker2D" parent="PuntosDeAparicion"]
+[node name="AparicionDesdeNivel4" type="Marker2D" parent="PuntosDeAparicion" unique_id=136616034]
 position = Vector2(290, 120)
 
-[node name="AparicionDesdeNivel5" type="Marker2D" parent="PuntosDeAparicion"]
+[node name="AparicionDesdeNivel5" type="Marker2D" parent="PuntosDeAparicion" unique_id=329171542]
 position = Vector2(560, 445)
 
-[node name="AparicionDesdeBajio" type="Marker2D" parent="PuntosDeAparicion"]
+[node name="AparicionDesdeBajio" type="Marker2D" parent="PuntosDeAparicion" unique_id=752051125]
 position = Vector2(510, 392)
 
-[node name="Perimetro" type="StaticBody2D" parent="."]
+[node name="Perimetro" type="StaticBody2D" parent="." unique_id=518077368]
 collision_layer = 2
 collision_mask = 0
 
-[node name="MuroNorte" type="CollisionShape2D" parent="Perimetro"]
+[node name="MuroNorte" type="CollisionShape2D" parent="Perimetro" unique_id=610782578]
 position = Vector2(480, -8)
 shape = SubResource("RectWallH")
 
-[node name="MuroSur" type="CollisionShape2D" parent="Perimetro"]
+[node name="MuroSur" type="CollisionShape2D" parent="Perimetro" unique_id=1230942830]
 position = Vector2(480, 552)
 shape = SubResource("RectWallH")
 
-[node name="MuroOeste" type="CollisionShape2D" parent="Perimetro"]
+[node name="MuroOeste" type="CollisionShape2D" parent="Perimetro" unique_id=269930262]
 position = Vector2(-8, 272)
 shape = SubResource("RectWallV")
 
-[node name="MuroEste" type="CollisionShape2D" parent="Perimetro"]
+[node name="MuroEste" type="CollisionShape2D" parent="Perimetro" unique_id=2139370041]
 position = Vector2(968, 272)
 shape = SubResource("RectWallV")
 
-[node name="Jugador" parent="." instance=ExtResource("3_jugador")]
+[node name="Edificios" type="TileMapLayer" parent="." unique_id=1718296511]
+tile_set = ExtResource("9_edificios")
+
+[node name="Jugador" parent="." unique_id=1643436659 instance=ExtResource("3_jugador")]
 position = Vector2(500, 430)
 
-[node name="HUD" parent="." instance=ExtResource("4_hud")]
+[node name="HUD" parent="." unique_id=362179060 instance=ExtResource("4_hud")]
 
-[node name="Maletin" parent="." instance=ExtResource("5_maletin")]
+[node name="Maletin" parent="." unique_id=616787465 instance=ExtResource("5_maletin")]
 
-[node name="MenuPausa" parent="." instance=ExtResource("6_pausa")]
+[node name="MenuPausa" parent="." unique_id=1543309714 instance=ExtResource("6_pausa")]
 
-[node name="ControlesTactiles" parent="." instance=ExtResource("7_tactil")]
+[node name="ControlesTactiles" parent="." unique_id=873917959 instance=ExtResource("7_tactil")]
 
-[node name="CapaFicha" type="CanvasLayer" parent="."]
+[node name="CapaFicha" type="CanvasLayer" parent="." unique_id=681492839]
 layer = 18
 
-[node name="FichaLugar" parent="CapaFicha" instance=ExtResource("8_ficha")]
-
+[node name="FichaLugar" parent="CapaFicha" unique_id=1927507314 instance=ExtResource("8_ficha")]

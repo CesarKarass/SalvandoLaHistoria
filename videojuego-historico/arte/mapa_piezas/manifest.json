@@ -1,0 +1,167 @@
+{
+  "origen": "Mapa Slavando la historia.pxo.png",
+  "ancho": 1792,
+  "alto": 1280,
+  "piezas": [
+    {
+      "archivo": "pieza_01.png",
+      "x": 611,
+      "y": 96,
+      "ancho": 167,
+      "alto": 269,
+      "area": 37643
+    },
+    {
+      "archivo": "pieza_02.png",
+      "x": 795,
+      "y": 111,
+      "ancho": 167,
+      "alto": 254,
+      "area": 39625
+    },
+    {
+      "archivo": "pieza_03.png",
+      "x": 133,
+      "y": 147,
+      "ancho": 150,
+      "alto": 225,
+      "area": 28862
+    },
+    {
+      "archivo": "pieza_04.png",
+      "x": 345,
+      "y": 187,
+      "ancho": 224,
+      "alto": 185,
+      "area": 39388
+    },
+    {
+      "archivo": "pieza_05.png",
+      "x": 990,
+      "y": 159,
+      "ancho": 150,
+      "alto": 206,
+      "area": 26164
+    },
+    {
+      "archivo": "pieza_06.png",
+      "x": 1231,
+      "y": 228,
+      "ancho": 192,
+      "alto": 147,
+      "area": 24140
+    },
+    {
+      "archivo": "pieza_07.png",
+      "x": 146,
+      "y": 393,
+      "ancho": 137,
+      "alto": 149,
+      "area": 19277
+    },
+    {
+      "archivo": "pieza_08.png",
+      "x": 334,
+      "y": 388,
+      "ancho": 162,
+      "alto": 149,
+      "area": 22902
+    },
+    {
+      "archivo": "pieza_09.png",
+      "x": 510,
+      "y": 388,
+      "ancho": 162,
+      "alto": 149,
+      "area": 22902
+    },
+    {
+      "archivo": "pieza_10.png",
+      "x": 692,
+      "y": 388,
+      "ancho": 162,
+      "alto": 149,
+      "area": 22902
+    },
+    {
+      "archivo": "pieza_11.png",
+      "x": 902,
+      "y": 424,
+      "ancho": 766,
+      "alto": 541,
+      "area": 366050
+    },
+    {
+      "archivo": "pieza_12.png",
+      "x": 147,
+      "y": 557,
+      "ancho": 137,
+      "alto": 149,
+      "area": 19277
+    },
+    {
+      "archivo": "pieza_13.png",
+      "x": 334,
+      "y": 552,
+      "ancho": 162,
+      "alto": 149,
+      "area": 22902
+    },
+    {
+      "archivo": "pieza_14.png",
+      "x": 510,
+      "y": 552,
+      "ancho": 162,
+      "alto": 149,
+      "area": 22902
+    },
+    {
+      "archivo": "pieza_15.png",
+      "x": 952,
+      "y": 643,
+      "ancho": 18,
+      "alto": 22,
+      "prop": "Barril1"
+    },
+    {
+      "archivo": "pieza_16.png",
+      "x": 978,
+      "y": 657,
+      "ancho": 18,
+      "alto": 22,
+      "prop": "Barril2"
+    },
+    {
+      "archivo": "pieza_17.png",
+      "x": 956,
+      "y": 677,
+      "ancho": 18,
+      "alto": 22,
+      "prop": "Barril3"
+    },
+    {
+      "archivo": "pieza_18.png",
+      "x": 1002,
+      "y": 653,
+      "ancho": 16,
+      "alto": 30,
+      "prop": "Figura"
+    },
+    {
+      "archivo": "pieza_19.png",
+      "x": 1558,
+      "y": 549,
+      "ancho": 18,
+      "alto": 22,
+      "prop": "Barril4"
+    },
+    {
+      "archivo": "pieza_20.png",
+      "x": 1581,
+      "y": 555,
+      "ancho": 22,
+      "alto": 25,
+      "prop": "Barril5"
+    }
+  ]
+}

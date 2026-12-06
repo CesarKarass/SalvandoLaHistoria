@@ -36,6 +36,9 @@ Qué arte usa el juego, de quién es, de dónde sale y cómo se reemplaza. Léel
 | `herramientas/generar_edificios_nivel1.gd` | `arte/edificios/casa_del_curato.png` y `carcel.png` (se arman con `casa_adobe.png` y el tileset colonial) | Si cambian esas fuentes |
 | `herramientas/construir_nivel1.gd` | La escena del Nivel 1: suelo, construcciones de tiles, posición de edificios y salida. No escribe PNG | Si cambia el tileset colonial o la distribución del pueblo |
 | `herramientas/construir_mapas_niveles.gd` (+ `constructor_mapas_base.gd`) | Las escenas de los niveles 2, 3 y 5 con `arte/tilesets/tileset_niveles.tres`. No escribe PNG | Si cambia el tileset de niveles o la distribución |
+| `herramientas/separar_piezas_mapa.py` | `arte/mapa_piezas/pieza_01..20.png`, `manifest.json` y `_preview.png`: recorta el dibujo grande en edificios y props sueltos | Si cambia `arte/edificios/pixelorama/Mapa Slavando la historia.pxo.png`. Después correr `crear_tileset_edificios.py` y `crear_escenas_piezas.py` |
+| `herramientas/crear_tileset_edificios.py` | `arte/mapa_piezas/alineado/`, `manifest_alineado.json` y `arte/tilesets/tileset_edificios_dibujo.tres` (lienzos múltiplo de 16, `size_in_atlas` y `y_sort_origin` por pieza) | Después de `separar_piezas_mapa.py` o al cambiar nombres |
+| `herramientas/crear_escenas_piezas.py` | `escenas/mapa_piezas/<Nombre>.tscn` (pivote en los pies) y `escenas/mapa_general/dibujo_referencia.tscn` | Después de `separar_piezas_mapa.py` |
 
 **No correr** `herramientas/generar_arte_colonial.py` ni `herramientas/construir_mapas_coloniales.py`: son de antes del renombrado. Escriben en carpetas que ya no existen (`assets/`) y la segunda sobrescribiría la escena del Nivel 1. Se conservan como referencia de cómo se hizo el tileset colonial.
 
@@ -64,6 +67,7 @@ Autores según el primer commit de cada archivo (siguiendo los renombres).
 | `arte/generado/personajes/` (10) | Gómez Farías, Comonfort, oidor, Juárez, Pípila, barretero, tendero, aguador, saboteador, Jesús García | AlanGandD (provisional) | Script (`generar_arte_provisional.gd`) | Niveles 2, 3 y 5 |
 | `arte/generado/objetos/` (17) | Fuegos, barricadas, cantera, fogón, trinchera, reliquias, portal, fuente, estación, mesa, cajas de documentos | AlanGandD (provisional) | Script | Niveles 2, 3 y 5 |
 | `arte/generado/iconos/` (17) | Documentos del N2, materiales del N3, reliquias, gallo, recado (16×16) | AlanGandD (provisional) | Script | Maletín |
+| `arte/mapa_piezas/` (20 + `alineado/`) | Edificios, muros, fachadas, barriles y la figura del patio, recortados del dibujo grande; `manifest.json` dice de dónde sale cada uno | Yami678 (dibujo) / AlanGandD (recortes) | Script (`separar_piezas_mapa.py`) | `tileset_edificios_dibujo.tres`, `escenas/mapa_piezas/` y la capa `EdificiosDibujo` del Nivel 1 |
 | `arte/terceros/kenney_*` (4 packs) | Roguelike/RPG, Roguelike Indoors, Tiny Town, Tiny Dungeon | Kenney (CC0), los bajó AlanGandD | Descargado | Ver `docs/creditos_assets.md` |
 
 ### 3.1 Arte provisional de `arte/generado/`
@@ -78,6 +82,16 @@ Todo es provisional y está pensado para reemplazarse. `ArteGenerado` (`codigo/m
 - Personajes: 64×64, pies abajo (`ArteGenerado.colocar` los sube 24 px).
 - Objetos: 24×24 a 48×48; se apoyan en su base.
 - Iconos: 16×16 (el maletín los escala a la celda).
+
+### 3.2 Piezas del dibujo grande
+
+`arte/edificios/pixelorama/Mapa Slavando la historia.pxo.png` es una hoja de edificios sobre transparente. `separar_piezas_mapa.py` la parte por componentes conexas (hueco de 4 px), saca los barriles y la figura del patio de la muralla con recortes a mano y deja en el manifiesto la coordenada original de cada pieza.
+
+Hay dos formas de usarlas:
+- **Pintar en rejilla:** `arte/tilesets/tileset_edificios_dibujo.tres` trae un tile multi-celda por pieza (16 px). Se pinta en una capa `TileMapLayer` como la `EdificiosDibujo` del Nivel 1 o la `Edificios` del mapa general.
+- **Colocar suelta:** `escenas/mapa_piezas/<Nombre>.tscn`, con el pivote en los pies para que el `y_sort` funcione.
+
+Ojo: los tiles de una `TileMapLayer` sólo se ordenan entre ellos; no se intercalan con el jugador. Para que un edificio tape al personaje hay que colocar la escena de la pieza, no el tile.
 
 ## 4. Lo que todavía se dibuja con código (sin PNG)
 

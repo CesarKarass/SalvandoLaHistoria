@@ -1,149 +1,147 @@
-[gd_resource type="TileSet" format=3]
+[gd_resource type="TileSet" format=3 uid="uid://d0fy8oftm7ylw"]
 
-[ext_resource type="Texture2D" path="res://arte/mapa_piezas/alineado/pieza_01.png" id="1_tex"]
-[ext_resource type="Texture2D" path="res://arte/mapa_piezas/alineado/pieza_02.png" id="2_tex"]
-[ext_resource type="Texture2D" path="res://arte/mapa_piezas/alineado/pieza_03.png" id="3_tex"]
-[ext_resource type="Texture2D" path="res://arte/mapa_piezas/alineado/pieza_04.png" id="4_tex"]
-[ext_resource type="Texture2D" path="res://arte/mapa_piezas/alineado/pieza_05.png" id="5_tex"]
-[ext_resource type="Texture2D" path="res://arte/mapa_piezas/alineado/pieza_06.png" id="6_tex"]
-[ext_resource type="Texture2D" path="res://arte/mapa_piezas/alineado/pieza_07.png" id="7_tex"]
-[ext_resource type="Texture2D" path="res://arte/mapa_piezas/alineado/pieza_08.png" id="8_tex"]
-[ext_resource type="Texture2D" path="res://arte/mapa_piezas/alineado/pieza_09.png" id="9_tex"]
-[ext_resource type="Texture2D" path="res://arte/mapa_piezas/alineado/pieza_10.png" id="10_tex"]
-[ext_resource type="Texture2D" path="res://arte/mapa_piezas/alineado/pieza_11.png" id="11_tex"]
-[ext_resource type="Texture2D" path="res://arte/mapa_piezas/alineado/pieza_12.png" id="12_tex"]
-[ext_resource type="Texture2D" path="res://arte/mapa_piezas/alineado/pieza_13.png" id="13_tex"]
-[ext_resource type="Texture2D" path="res://arte/mapa_piezas/alineado/pieza_14.png" id="14_tex"]
-[ext_resource type="Texture2D" path="res://arte/mapa_piezas/alineado/pieza_15.png" id="15_tex"]
-[ext_resource type="Texture2D" path="res://arte/mapa_piezas/alineado/pieza_16.png" id="16_tex"]
-[ext_resource type="Texture2D" path="res://arte/mapa_piezas/alineado/pieza_17.png" id="17_tex"]
-[ext_resource type="Texture2D" path="res://arte/mapa_piezas/alineado/pieza_18.png" id="18_tex"]
-[ext_resource type="Texture2D" path="res://arte/mapa_piezas/alineado/pieza_19.png" id="19_tex"]
-[ext_resource type="Texture2D" path="res://arte/mapa_piezas/alineado/pieza_20.png" id="20_tex"]
+[ext_resource type="Texture2D" uid="uid://dy2xel3poq8kj" path="res://arte/mapa_piezas/alineado/pieza_01.png" id="1_tex"]
+[ext_resource type="Texture2D" uid="uid://b1ai3oumltcg6" path="res://arte/mapa_piezas/alineado/pieza_02.png" id="2_tex"]
+[ext_resource type="Texture2D" uid="uid://drotpew26siew" path="res://arte/mapa_piezas/alineado/pieza_03.png" id="3_tex"]
+[ext_resource type="Texture2D" uid="uid://db4hpbrh2yw0n" path="res://arte/mapa_piezas/alineado/pieza_04.png" id="4_tex"]
+[ext_resource type="Texture2D" uid="uid://c2k14mt1gn12a" path="res://arte/mapa_piezas/alineado/pieza_05.png" id="5_tex"]
+[ext_resource type="Texture2D" uid="uid://kjqdf1fbxy55" path="res://arte/mapa_piezas/alineado/pieza_06.png" id="6_tex"]
+[ext_resource type="Texture2D" uid="uid://b7n3s8a78t43k" path="res://arte/mapa_piezas/alineado/pieza_07.png" id="7_tex"]
+[ext_resource type="Texture2D" uid="uid://bmektxjxdo4by" path="res://arte/mapa_piezas/alineado/pieza_08.png" id="8_tex"]
+[ext_resource type="Texture2D" uid="uid://bw2cx4gqiep1h" path="res://arte/mapa_piezas/alineado/pieza_09.png" id="9_tex"]
+[ext_resource type="Texture2D" uid="uid://qxr3k6pok1r1" path="res://arte/mapa_piezas/alineado/pieza_10.png" id="10_tex"]
+[ext_resource type="Texture2D" uid="uid://d1tm66ya2bkx0" path="res://arte/mapa_piezas/alineado/pieza_11.png" id="11_tex"]
+[ext_resource type="Texture2D" uid="uid://dxd6rbwuqi323" path="res://arte/mapa_piezas/alineado/pieza_12.png" id="12_tex"]
+[ext_resource type="Texture2D" uid="uid://0ra17uagbyc2" path="res://arte/mapa_piezas/alineado/pieza_13.png" id="13_tex"]
+[ext_resource type="Texture2D" uid="uid://c15c6d87g4is5" path="res://arte/mapa_piezas/alineado/pieza_14.png" id="14_tex"]
+[ext_resource type="Texture2D" uid="uid://dllwnt6ptqgxu" path="res://arte/mapa_piezas/alineado/pieza_15.png" id="15_tex"]
+[ext_resource type="Texture2D" uid="uid://cxxrl3ytiqwq2" path="res://arte/mapa_piezas/alineado/pieza_16.png" id="16_tex"]
+[ext_resource type="Texture2D" uid="uid://b1t24u2p3bd1d" path="res://arte/mapa_piezas/alineado/pieza_17.png" id="17_tex"]
+[ext_resource type="Texture2D" uid="uid://x8mt1h536r13" path="res://arte/mapa_piezas/alineado/pieza_18.png" id="18_tex"]
+[ext_resource type="Texture2D" uid="uid://dkmt6liqo7m8g" path="res://arte/mapa_piezas/alineado/pieza_19.png" id="19_tex"]
+[ext_resource type="Texture2D" uid="uid://cguse6tib272l" path="res://arte/mapa_piezas/alineado/pieza_20.png" id="20_tex"]
 
 [sub_resource type="TileSetAtlasSource" id="fuente_1"]
 resource_name = "MercadoGeneral"
 texture = ExtResource("1_tex")
 0:0/size_in_atlas = Vector2i(11, 17)
-0:0/y_sort_origin = 264
 0:0/0 = 0
-[sub_resource type="TileSetAtlasSource" id="fuente_2"]
-resource_name = "Farmacia"
-texture = ExtResource("2_tex")
-0:0/size_in_atlas = Vector2i(11, 16)
-0:0/y_sort_origin = 248
-0:0/0 = 0
-[sub_resource type="TileSetAtlasSource" id="fuente_3"]
-resource_name = "CasaPiedra"
-texture = ExtResource("3_tex")
-0:0/size_in_atlas = Vector2i(10, 15)
-0:0/y_sort_origin = 232
-0:0/0 = 0
-[sub_resource type="TileSetAtlasSource" id="fuente_4"]
-resource_name = "LaCantina"
-texture = ExtResource("4_tex")
-0:0/size_in_atlas = Vector2i(14, 12)
-0:0/y_sort_origin = 184
-0:0/0 = 0
-[sub_resource type="TileSetAtlasSource" id="fuente_5"]
-resource_name = "CasaMadera"
-texture = ExtResource("5_tex")
-0:0/size_in_atlas = Vector2i(10, 13)
-0:0/y_sort_origin = 200
-0:0/0 = 0
-[sub_resource type="TileSetAtlasSource" id="fuente_6"]
-resource_name = "ArcoFortaleza"
-texture = ExtResource("6_tex")
-0:0/size_in_atlas = Vector2i(12, 10)
-0:0/y_sort_origin = 152
-0:0/0 = 0
-[sub_resource type="TileSetAtlasSource" id="fuente_7"]
-resource_name = "FachadaMostaza"
-texture = ExtResource("7_tex")
-0:0/size_in_atlas = Vector2i(9, 10)
-0:0/y_sort_origin = 152
-0:0/0 = 0
-[sub_resource type="TileSetAtlasSource" id="fuente_8"]
-resource_name = "FachadaTerracotaA"
-texture = ExtResource("8_tex")
-0:0/size_in_atlas = Vector2i(11, 10)
-0:0/y_sort_origin = 152
-0:0/0 = 0
-[sub_resource type="TileSetAtlasSource" id="fuente_9"]
-resource_name = "FachadaTerracotaPuerta"
-texture = ExtResource("9_tex")
-0:0/size_in_atlas = Vector2i(11, 10)
-0:0/y_sort_origin = 152
-0:0/0 = 0
+
 [sub_resource type="TileSetAtlasSource" id="fuente_10"]
 resource_name = "FachadaBaja"
 texture = ExtResource("10_tex")
 0:0/size_in_atlas = Vector2i(11, 10)
-0:0/y_sort_origin = 152
 0:0/0 = 0
+
 [sub_resource type="TileSetAtlasSource" id="fuente_11"]
 resource_name = "Muralla"
 texture = ExtResource("11_tex")
 0:0/size_in_atlas = Vector2i(48, 34)
-0:0/y_sort_origin = 536
 0:0/0 = 0
+
 [sub_resource type="TileSetAtlasSource" id="fuente_12"]
 resource_name = "FachadaMostazaPuerta"
 texture = ExtResource("12_tex")
 0:0/size_in_atlas = Vector2i(9, 10)
-0:0/y_sort_origin = 152
 0:0/0 = 0
+
 [sub_resource type="TileSetAtlasSource" id="fuente_13"]
 resource_name = "FachadaTerracotaB"
 texture = ExtResource("13_tex")
 0:0/size_in_atlas = Vector2i(11, 10)
-0:0/y_sort_origin = 152
 0:0/0 = 0
+
 [sub_resource type="TileSetAtlasSource" id="fuente_14"]
 resource_name = "FachadaTerracotaPuertaB"
 texture = ExtResource("14_tex")
 0:0/size_in_atlas = Vector2i(11, 10)
-0:0/y_sort_origin = 152
 0:0/0 = 0
+
 [sub_resource type="TileSetAtlasSource" id="fuente_15"]
 resource_name = "BarrilPatio1"
 texture = ExtResource("15_tex")
 0:0/size_in_atlas = Vector2i(2, 2)
-0:0/y_sort_origin = 24
 0:0/0 = 0
+
 [sub_resource type="TileSetAtlasSource" id="fuente_16"]
 resource_name = "BarrilPatio2"
 texture = ExtResource("16_tex")
 0:0/size_in_atlas = Vector2i(2, 2)
-0:0/y_sort_origin = 24
 0:0/0 = 0
+
 [sub_resource type="TileSetAtlasSource" id="fuente_17"]
 resource_name = "BarrilPatio3"
 texture = ExtResource("17_tex")
 0:0/size_in_atlas = Vector2i(2, 2)
-0:0/y_sort_origin = 24
 0:0/0 = 0
+
 [sub_resource type="TileSetAtlasSource" id="fuente_18"]
 resource_name = "FiguraSacerdote"
 texture = ExtResource("18_tex")
 0:0/size_in_atlas = Vector2i(1, 2)
-0:0/y_sort_origin = 24
 0:0/0 = 0
+
 [sub_resource type="TileSetAtlasSource" id="fuente_19"]
 resource_name = "BarrilMuro1"
 texture = ExtResource("19_tex")
 0:0/size_in_atlas = Vector2i(2, 2)
-0:0/y_sort_origin = 24
 0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="fuente_2"]
+resource_name = "Farmacia"
+texture = ExtResource("2_tex")
+0:0/size_in_atlas = Vector2i(11, 16)
+0:0/0 = 0
+
 [sub_resource type="TileSetAtlasSource" id="fuente_20"]
 resource_name = "BarrilMuro2"
 texture = ExtResource("20_tex")
 0:0/size_in_atlas = Vector2i(2, 2)
-0:0/y_sort_origin = 24
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="fuente_3"]
+resource_name = "CasaPiedra"
+texture = ExtResource("3_tex")
+0:0/size_in_atlas = Vector2i(10, 15)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="fuente_4"]
+resource_name = "LaCantina"
+texture = ExtResource("4_tex")
+0:0/size_in_atlas = Vector2i(14, 12)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="fuente_5"]
+resource_name = "CasaMadera"
+texture = ExtResource("5_tex")
+0:0/size_in_atlas = Vector2i(10, 13)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="fuente_6"]
+resource_name = "ArcoFortaleza"
+texture = ExtResource("6_tex")
+0:0/size_in_atlas = Vector2i(12, 10)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="fuente_7"]
+resource_name = "FachadaMostaza"
+texture = ExtResource("7_tex")
+0:0/size_in_atlas = Vector2i(9, 10)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="fuente_8"]
+resource_name = "FachadaTerracotaA"
+texture = ExtResource("8_tex")
+0:0/size_in_atlas = Vector2i(11, 10)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="fuente_9"]
+resource_name = "FachadaTerracotaPuerta"
+texture = ExtResource("9_tex")
+0:0/size_in_atlas = Vector2i(11, 10)
 0:0/0 = 0
 
 [resource]
-tile_size = Vector2i(16, 16)
 sources/1 = SubResource("fuente_1")
 sources/2 = SubResource("fuente_2")
 sources/3 = SubResource("fuente_3")

@@ -105,6 +105,8 @@ func _process(delta: float) -> void:
 func iniciar_recorrido() -> void:
 	if is_started or not is_active:
 		return
+	AudioManager.play_sfx("relincho_caballo", -2.0)
+	AudioManager.play_sfx("silbato_tren", -10.0)
 	is_started = true
 	_runner.set_input_enabled(true)
 	_train_track.call("set_running", true)
@@ -163,6 +165,7 @@ func _spawn_obstacle() -> void:
 func _on_obstacle_collision() -> void:
 	if _damage_cooldown > 0.0 or not is_active:
 		return
+	AudioManager.play_sfx("impacto_obstaculo", -1.0)
 	_damage_cooldown = 0.8
 	boiler_pressure = minf(100.0, boiler_pressure + OBSTACLE_PRESSURE_PENALTY)
 	_runner.apply_hit_flash()
@@ -170,6 +173,7 @@ func _on_obstacle_collision() -> void:
 	_update_hud()
 
 func _on_valve_hit(valve: SteamValve) -> void:
+	AudioManager.play_sfx("valvula_vapor", -2.0)
 	boiler_pressure = maxf(0.0, boiler_pressure - PRESSURE_RELEASE_PER_HIT)
 	_active_valve_index = -1
 	_valve_elapsed = 0.0

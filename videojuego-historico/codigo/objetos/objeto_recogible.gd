@@ -22,8 +22,10 @@ func interact() -> void:
 	if item == null:
 		return
 	if Inventory.add_item(item, qty):
+		AudioManager.play_sfx("objeto_recoger", -2.0)
 		queue_free()
 	else:
+		AudioManager.play_sfx("ui_cancelar", -5.0)
 		_prompt.text = "Sin espacio en mochila"
 
 func set_prompt_visible(v: bool) -> void:

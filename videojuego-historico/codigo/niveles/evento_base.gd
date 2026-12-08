@@ -83,6 +83,7 @@ func _on_dialogue_finished() -> void:
 func win() -> void:
 	if not is_active:
 		return
+	AudioManager.play_sfx("victoria", -1.0)
 	is_active = false
 	_timer_running = false
 	_timer_paused = false
@@ -94,6 +95,7 @@ func win() -> void:
 func lose() -> void:
 	if not is_active:
 		return
+	AudioManager.play_sfx("derrota", -1.0)
 	is_active = false
 	_timer_running = false
 	_timer_paused = false

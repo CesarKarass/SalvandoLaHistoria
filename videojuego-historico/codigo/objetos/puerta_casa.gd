@@ -21,6 +21,7 @@ func _ready() -> void:
 	add_child(_prompt)
 
 func interact() -> void:
+	AudioManager.play_sfx("puerta", -2.0)
 	_mostrar_mensaje(message)
 
 func set_prompt_visible(v: bool) -> void:

@@ -305,6 +305,7 @@ func _on_fogon() -> void:
 		Inventory.remove_item(&"tea", 1)
 		var encendida := _cargar_item(&"tea_encendida")
 		if encendida != null and Inventory.add_item(encendida):
+			AudioManager.play_sfx("fuego_encender", -2.0)
 			_hud.show_message("Enciendes la tea en el fogón", 3.0)
 		return
 	if Inventory.has_item(&"tea_encendida"):
@@ -321,13 +322,19 @@ func _on_trinchera() -> void:
 		_hud.show_message("Sin pala no puedes abrir la trinchera", 3.5)
 		return
 	zona_oeste.cubrir()
+	AudioManager.play_sfx("objeto_usar", -4.0)
 	trinchera_cubierta = true
+	if zona_este != null and zona_este.cubierta:
+		AudioManager.stop_loop("ambiente_nivel")
 	_hud.show_message("Abres la trinchera: el fuego del oeste queda cubierto", 3.5)
 
 
 func _on_saboteador_frenado() -> void:
+	AudioManager.play_sfx("agua", -2.0)
 	if zona_este != null:
 		zona_este.cubrir()
+	if zona_oeste != null and zona_oeste.cubierta and zona_este != null and zona_este.cubierta:
+		AudioManager.stop_loop("ambiente_nivel")
 	if dialogo_saboteador != null:
 		DialogueManager.start(dialogo_saboteador)
 	_hud.show_message("Frenas al saboteador: el fuego del este queda cubierto", 3.5)
@@ -406,6 +413,7 @@ func _al_caer_pipila() -> void:
 
 
 func _on_win() -> void:
+	AudioManager.stop_loop("ambiente_nivel")
 	GameManager.set_flag(BANDERA_VICTORIA, true)
 	# El narrador cierra el nivel (guion) antes de volver al mapa.
 	if DialogueManager.state != DialogueManager.State.IDLE:

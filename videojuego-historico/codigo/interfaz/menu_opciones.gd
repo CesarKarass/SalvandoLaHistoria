@@ -41,6 +41,7 @@ func _build() -> void:
 	fullscreen.theme = UISkin.theme()
 	fullscreen.button_pressed = Settings.fullscreen
 	fullscreen.toggled.connect(_on_fullscreen)
+	fullscreen.focus_entered.connect(_play_navigation_sfx)
 	if _is_mobile():
 		fullscreen.visible = false
 	col.add_child(fullscreen)
@@ -49,6 +50,7 @@ func _build() -> void:
 
 	var back := UISkin.button("Volver")
 	back.pressed.connect(_on_back)
+	back.focus_entered.connect(_play_navigation_sfx)
 	col.add_child(back)
 
 	master.grab_focus()
@@ -93,9 +95,14 @@ func _on_slider(v: float, title_text: String) -> void:
 		lab.text = str(value)
 
 func _on_fullscreen(pressed: bool) -> void:
+	AudioManager.play_sfx("ui_confirmar", -3.0)
 	Settings.set_fullscreen(pressed)
 
+func _play_navigation_sfx() -> void:
+	AudioManager.play_sfx("ui_navegar", -8.0)
+
 func _on_back() -> void:
+	AudioManager.play_sfx("ui_cancelar", -4.0)
 	closed.emit()
 	queue_free()
 

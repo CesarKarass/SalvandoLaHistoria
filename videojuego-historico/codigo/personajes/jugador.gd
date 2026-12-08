@@ -37,6 +37,7 @@ var is_sitting: bool = false
 
 var _sprite_base_y: float = 0.0
 var _sit_tween: Tween = null
+var _footstep_timer: float = 0.0
 
 func _ready() -> void:
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
@@ -69,6 +70,7 @@ func _physics_process(delta: float) -> void:
 	if dir != Vector2.ZERO:
 		_update_facing(dir)
 	_update_animation(dir != Vector2.ZERO)
+	_update_footsteps(delta)
 
 ## Mueve por eje para que el jugador se deslice por las esquinas en diagonal:
 ## si un eje choca, se anula y el otro sigue (no se queda atorado).
@@ -79,6 +81,16 @@ func _slide_and_move(delta: float) -> void:
 	if velocity.y != 0.0:
 		if move_and_collide(Vector2(0.0, velocity.y * delta)) != null:
 			velocity.y = 0.0
+
+
+func _update_footsteps(delta: float) -> void:
+	if velocity.length() < 22.0:
+		_footstep_timer = 0.0
+		return
+	_footstep_timer += delta
+	if _footstep_timer >= 0.42:
+		_footstep_timer = 0.0
+		AudioManager.play_sfx("paso_piedra", -14.0, 0.06)
 
 func _process(_delta: float) -> void:
 	_update_nearest()
@@ -115,6 +127,7 @@ func _update_nearest() -> void:
 
 func _try_interact() -> void:
 	if _nearest != null and _nearest.has_method("interact"):
+		AudioManager.play_sfx("interaccion", -12.0, 0.025)
 		_nearest.call("interact")
 
 ## Se sienta en una banca: el sprite baja unos píxeles con un tween breve

@@ -46,8 +46,10 @@ func _process(_delta: float) -> void:
 			return
 		open()
 	elif _options_node != null:
+		AudioManager.play_sfx("ui_cancelar", -4.0)
 		_close_options()
 	else:
+		AudioManager.play_sfx("ui_cancelar", -4.0)
 		close()
 
 func toggle() -> void:
@@ -124,6 +126,8 @@ func _boton_menu(padre: Control, texto: String) -> Button:
 
 	var b := Button.new()
 	b.text = texto
+	b.focus_entered.connect(func(): AudioManager.play_sfx("ui_navegar", -8.0))
+	b.pressed.connect(func(): AudioManager.play_sfx("ui_confirmar", -3.0))
 	b.custom_minimum_size = Vector2(240, 44)
 	b.add_theme_font_size_override("font_size", 18)
 	b.add_theme_stylebox_override("normal", _estilo_boton(COL_BOTON, COL_BOTON_BORDE))
@@ -219,6 +223,7 @@ func _crear_vigneta() -> TextureRect:
 	return v
 
 func open() -> void:
+	AudioManager.play_sfx("ui_navegar", -4.0)
 	# Nada de input fantasma durante la pausa: si se abrió con el joystick o
 	# un botón todavía pulsados (el release no llega con el árbol pausado),
 	# los soltamos aquí mismo.

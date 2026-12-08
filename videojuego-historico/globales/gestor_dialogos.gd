@@ -67,6 +67,7 @@ func _process(_delta: float) -> void:
 	# terminen las líneas pendientes. Se marca el frame para que PauseMenu
 	# no abra la pausa con esa misma pulsación.
 	if Input.is_action_just_pressed("cancel"):
+		AudioManager.play_sfx("ui_cancelar", -3.0)
 		cancel_consumado_frame = Engine.get_process_frames()
 		close_now()
 		return
@@ -108,6 +109,7 @@ func _handle_choice_input() -> void:
 		_choice_index = wrapi(_choice_index + 1, 0, count)
 		moved = true
 	if moved:
+		AudioManager.play_sfx("ui_navegar", -7.0)
 		_box.set_selected_choice(_choice_index)
 		return
 	for i: int in mini(count, 4):
@@ -130,6 +132,7 @@ func _select_choice(index: int) -> void:
 	var line: DialogueLine = _dialogue.lines[_line_index]
 	if index < 0 or index >= line.choices.size():
 		return
+	AudioManager.play_sfx("ui_confirmar", -3.0)
 	var choice: DialogueChoice = line.choices[index]
 	_used_choices[_choice_key(_line_index, index)] = true
 	_box.hide_choices()
@@ -164,6 +167,7 @@ func _next_line_index() -> int:
 	return nxt if nxt < _dialogue.lines.size() else -1
 
 func _show_current_line() -> void:
+	AudioManager.play_sfx("dialogo_avance", -8.0, 0.015)
 	var line: DialogueLine = _dialogue.lines[_line_index]
 	if line.set_flag != "":
 		GameManager.set_flag(line.set_flag)

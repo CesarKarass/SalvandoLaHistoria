@@ -146,6 +146,8 @@ func _gui_input(event: InputEvent) -> void:
 
 
 func _al_enfocar() -> void:
+	if not _enfocado:
+		AudioManager.play_sfx("seleccionar", -8.0)
 	_enfocado = true
 
 
@@ -165,6 +167,7 @@ func _al_pasar_el_puntero() -> void:
 func activar_por_entrada() -> void:
 	if _animando_activacion:
 		return
+	AudioManager.play_sfx("ui_confirmar", -3.0)
 	_animando_activacion = true
 	_pulsado = true
 	await get_tree().create_timer(0.12).timeout

@@ -29,7 +29,10 @@ func _ready() -> void:
 
 func set_input_enabled(enabled: bool) -> void:
 	input_enabled = enabled
-	if not enabled:
+	if enabled:
+		AudioManager.play_loop("galope_caballo", "galope_nacozari", -12.0)
+	else:
+		AudioManager.stop_loop("galope_nacozari")
 		velocity.x = 0.0
 
 func apply_hit_flash() -> void:
@@ -48,9 +51,11 @@ func _physics_process(delta: float) -> void:
 		queue_redraw()
 		return
 
+	var was_on_floor := is_on_floor()
 	var horizontal: float = Input.get_axis("move_left", "move_right")
 	velocity.x = horizontal * run_speed
 	if Input.is_action_just_pressed("confirm") and is_on_floor():
+		AudioManager.play_sfx("salto", -3.0)
 		velocity.y = JUMP_VELOCITY
 	if not is_on_floor():
 		velocity.y += GRAVITY * delta
@@ -59,12 +64,16 @@ func _physics_process(delta: float) -> void:
 
 	if Input.is_action_just_pressed("interact") and _shot_cooldown <= 0.0:
 		_shot_cooldown = SHOT_COOLDOWN
+		AudioManager.play_sfx("disparo", -2.0, 0.05)
 		valve_shot_requested.emit()
 	if Input.is_action_just_pressed("inventory") and _shot_cooldown <= 0.0:
 		_shot_cooldown = SHOT_COOLDOWN
+		AudioManager.play_sfx("disparo", -2.0, 0.05)
 		obstacle_shot_requested.emit()
 
 	move_and_slide()
+	if not was_on_floor and is_on_floor():
+		AudioManager.play_sfx("paso_tierra", -8.0, 0.05)
 	global_position.x = clampf(global_position.x, MIN_X, MAX_X)
 	queue_redraw()
 

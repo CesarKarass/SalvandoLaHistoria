@@ -17,6 +17,7 @@ func change_scene(path: String, spawn_id: String = "") -> void:
 	if _in_progress:
 		return
 	_in_progress = true
+	AudioManager.play_sfx("transicion", -4.0)
 	GameManager.pending_spawn = spawn_id
 	# Estado limpio al salir: sin pausa, sin diálogo abierto (se solaparía con
 	# la interfaz de inicio) y sin acciones táctiles pegadas (el personaje del

@@ -1,59 +1,63 @@
-[gd_scene load_steps=6 format=3 uid="uid://c0joo0s08vgg7"]
+[gd_scene format=3 uid="uid://c0joo0s08vgg7"]
 
 [ext_resource type="Script" uid="uid://crexsf0qhva6r" path="res://codigo/interfaz/menu_principal.gd" id="1_menu"]
-[ext_resource type="Script" path="res://codigo/interfaz/boton_menu.gd" id="2_boton"]
-[ext_resource type="Texture2D" path="res://arte/interfaz/menu/fondo.png" id="3_fondo"]
-[ext_resource type="Texture2D" path="res://arte/interfaz/menu/titulo.png" id="4_titulo"]
-[ext_resource type="AudioStreamMP3" path="res://sonido/musica/musica_menu.mp3" id="5_musica"]
+[ext_resource type="Script" uid="uid://dbjuite4p3knb" path="res://codigo/interfaz/boton_menu.gd" id="2_boton"]
+[ext_resource type="Texture2D" uid="uid://dm5uhi1tdopqn" path="res://arte/interfaz/menu/fondo.png" id="3_fondo"]
+[ext_resource type="Texture2D" uid="uid://dsib8ghrerokp" path="res://arte/interfaz/menu/titulo.png" id="4_titulo"]
 
 [node name="MenuPrincipal" type="CanvasLayer" unique_id=1612487447]
 script = ExtResource("1_menu")
 
-[node name="Fondo" type="TextureRect" parent="."]
+[node name="Fondo" type="TextureRect" parent="." unique_id=2124940739]
+texture_filter = 1
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 texture = ExtResource("3_fondo")
 expand_mode = 1
 stretch_mode = 6
-texture_filter = 1
 
-[node name="Vineta" type="TextureRect" parent="."]
+[node name="Vineta" type="TextureRect" parent="." unique_id=1660351131]
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 expand_mode = 1
-stretch_mode = 0
 
-[node name="OscurecerIzq" type="TextureRect" parent="."]
+[node name="OscurecerIzq" type="TextureRect" parent="." unique_id=1430928364]
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 expand_mode = 1
-stretch_mode = 0
 
-[node name="Columna" type="Control" parent="."]
+[node name="Columna" type="Control" parent="." unique_id=769078847]
+layout_mode = 3
+anchors_preset = 0
 offset_right = 132.0
 offset_bottom = 185.0
 mouse_filter = 2
 
-[node name="Titulo" type="TextureRect" parent="Columna"]
+[node name="Titulo" type="TextureRect" parent="Columna" unique_id=1638081956]
+texture_filter = 1
+layout_mode = 0
 offset_left = 2.0
 offset_right = 130.0
 offset_bottom = 41.0
 mouse_filter = 2
 texture = ExtResource("4_titulo")
-texture_filter = 1
 
-[node name="BotonContinuar" type="Control" parent="Columna"]
+[node name="BotonContinuar" type="Control" parent="Columna" unique_id=512770976]
+anchors_preset = 0
 offset_top = 55.0
 offset_right = 132.0
 offset_bottom = 83.0
 focus_mode = 2
 script = ExtResource("2_boton")
-id_boton = "continuar"
 
-[node name="BotonNuevoJuego" type="Control" parent="Columna"]
+[node name="BotonNuevoJuego" type="Control" parent="Columna" unique_id=1375671587]
+anchors_preset = 0
 offset_top = 89.0
 offset_right = 132.0
 offset_bottom = 117.0
@@ -61,7 +65,8 @@ focus_mode = 2
 script = ExtResource("2_boton")
 id_boton = "nuevo_juego"
 
-[node name="BotonOpciones" type="Control" parent="Columna"]
+[node name="BotonOpciones" type="Control" parent="Columna" unique_id=1499166248]
+anchors_preset = 0
 offset_top = 123.0
 offset_right = 132.0
 offset_bottom = 151.0
@@ -69,7 +74,8 @@ focus_mode = 2
 script = ExtResource("2_boton")
 id_boton = "opciones"
 
-[node name="BotonSalir" type="Control" parent="Columna"]
+[node name="BotonSalir" type="Control" parent="Columna" unique_id=806563710]
+anchors_preset = 0
 offset_top = 157.0
 offset_right = 132.0
 offset_bottom = 185.0
@@ -77,11 +83,8 @@ focus_mode = 2
 script = ExtResource("2_boton")
 id_boton = "salir"
 
-[node name="MusicaMenu" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("5_musica")
-volume_db = -4.0
-
-[node name="Version" type="Label" parent="."]
+[node name="Version" type="Label" parent="." unique_id=1440732517]
+anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
@@ -90,8 +93,7 @@ offset_left = -160.0
 offset_top = -30.0
 offset_right = -12.0
 offset_bottom = -10.0
-mouse_filter = 2
-text = "prototipo · v0.2"
-horizontal_alignment = 2
 theme_override_colors/font_color = Color(0.95, 0.95, 0.92, 0.9)
 theme_override_font_sizes/font_size = 12
+text = "prototipo · v0.2"
+horizontal_alignment = 2

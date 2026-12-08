@@ -295,6 +295,7 @@ func _on_fuego(fuego: FuegoConvergencia) -> void:
 			_avisar("Ya está contenido: apágalo con la cubeta")
 			return
 		fuego.contener()
+		AudioManager.play_sfx("objeto_usar", -4.0)
 		_avisar("Echas tierra: el fuego ya no se propaga")
 		return
 	if not Inventory.has_item(&"cubeta_agua"):
@@ -313,8 +314,12 @@ func _puede_apagar() -> bool:
 
 
 func apagar(fuego: FuegoConvergencia) -> void:
+	AudioManager.play_sfx("agua", -2.0)
+	AudioManager.play_sfx("fuego_apagar", -4.0)
 	fuegos.erase(fuego)
 	fuego.queue_free()
+	if fuegos.is_empty():
+		AudioManager.stop_loop("ambiente_nivel")
 	_actualizar_indicador()
 
 
@@ -323,6 +328,7 @@ func _on_fuente() -> void:
 		_avisar("Sin cubeta no puedes cargar agua")
 		return
 	cargas_cubeta = CARGAS_CUBETA
+	AudioManager.play_sfx("agua", -5.0)
 	_avisar("Llenas la cubeta")
 	_actualizar_indicador()
 
@@ -332,6 +338,7 @@ func _on_barricada(barricada: BarricadaConvergencia) -> void:
 		_avisar("Necesitas el martillo para reparar la barricada")
 		return
 	barricada.reparar(REPARACION_MARTILLO)
+	AudioManager.play_sfx("golpe", -4.0)
 	_avisar("Reparas la barricada")
 
 
@@ -393,6 +400,7 @@ func _resolver_ronda() -> void:
 func obtener_reliquia(id: StringName) -> void:
 	if id in reliquias_obtenidas:
 		return
+	AudioManager.play_sfx("moneda", -3.0)
 	var ruta := RUTA_OBJETOS + String(id) + ".tres"
 	if not Inventory.has_item(id) and ResourceLoader.exists(ruta):
 		Inventory.add_item(load(ruta) as Item)
@@ -410,12 +418,14 @@ func _on_portal() -> void:
 	if reliquias_obtenidas.size() < RELIQUIAS.size():
 		_iniciar_dialogo("portal_incompleto")
 		return
+	AudioManager.play_sfx("portal_activar", -2.0)
 	victoria = true
 	for datos: Dictionary in RELIQUIAS:
 		Inventory.remove_item(datos["id"])
 	for fuego: FuegoConvergencia in fuegos:
 		fuego.queue_free()
 	fuegos.clear()
+	AudioManager.stop_loop("ambiente_nivel")
 	var aura := find_child("AuraDelPortal", true, false) as ZonaAnomalia
 	if aura != null:
 		aura.cerrar_grieta()

@@ -137,6 +137,7 @@ func _golpe_duelo() -> void:
 
 ## Destello amarillo en el punto medio (choque de espadas).
 func _flash_swords() -> void:
+	AudioManager.play_sfx("espada_choque", -3.0, 0.04)
 	if _destello == null:
 		return
 	if _flash_tw != null and _flash_tw.is_running():
@@ -246,6 +247,7 @@ func _subir_tension(aviso: String) -> void:
 ## La campana ya no resuelve: es ambientación (la tradición dice que llamó
 ## al pueblo, sin documento que lo pruebe; docs/fuentes_historicas.md).
 func _on_campana_activated() -> void:
+	AudioManager.play_sfx("campana_dolores", -2.0)
 	if _hud == null:
 		return
 	if duel_active:

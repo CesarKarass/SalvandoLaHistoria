@@ -67,6 +67,7 @@ func _process(delta: float) -> void:
 func cubrir() -> void:
 	if cubierta:
 		return
+	AudioManager.play_sfx("fuego_apagar", -5.0)
 	cubierta = true
 	_acumulado = 0.0
 	_refrescar()

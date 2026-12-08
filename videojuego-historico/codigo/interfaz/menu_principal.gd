@@ -7,9 +7,8 @@ extends CanvasLayer
 ## y se escala según el lado corto de la pantalla, igual que en el proyecto de
 ## referencia del menú (menu_inicio_godot, ya retirado del repo; está en el historial de Git).
 ##
-## El fondo panorámico se dibuja a sangre sin deformarse (KEEP_ASPECT_COVERED)
-## y la música del menú suena en bucle para que la primera pantalla nunca
-## quede en silencio.
+## El fondo panorámico se dibuja a sangre sin deformarse (KEEP_ASPECT_COVERED).
+## La música la gestiona el autoload AudioManager para mantenerse entre escenas.
 
 const OVERWORLD := "res://escenas/mapa_general/mapa_general.tscn"
 const OPTIONS := "res://escenas/interfaz/menus/menu_opciones.tscn"
@@ -29,7 +28,6 @@ var escala := 1.0
 @onready var columna: Control = $Columna
 @onready var vigneta: TextureRect = $Vineta
 @onready var oscurecer_izq: TextureRect = $OscurecerIzq
-@onready var musica: AudioStreamPlayer = $MusicaMenu
 
 
 func _ready() -> void:
@@ -43,14 +41,6 @@ func _ready() -> void:
 	_crear_oscurecer_izquierdo()
 	get_viewport().size_changed.connect(_ajustar_layout)
 	_ajustar_layout()
-
-	# La música del menú suena en bucle para que la primera pantalla nunca
-	# quede en silencio. Solo se reproduce si hay salida de audio real: en
-	# modo headless (tests/CI) no hay driver de audio y el stream quedaría
-	# vivo al cerrar el proceso.
-	if musica != null and musica.stream != null and not musica.playing \
-			and DisplayServer.get_name() != "headless":
-		musica.play()
 
 	if not botones.is_empty():
 		# El primer botón arranca marcado, como en la referencia.
@@ -133,25 +123,7 @@ func _on_boton_activado(id: String) -> void:
 			if opts != null:
 				add_child(opts.instantiate())
 		"salir":
-			_detener_musica()
 			get_tree().quit()
-
-
-## Detiene la música del menú. Se hace al salir de la escena y justo antes de
-## cerrar el programa, para no dejar el stream de audio vivo al terminar.
-func _detener_musica() -> void:
-	if musica != null:
-		musica.stop()
-
-
-func _notification(what: int) -> void:
-	# Cierre de la ventana (X): paramos la música antes de que Godot termine.
-	if what == NOTIFICATION_WM_CLOSE_REQUEST:
-		_detener_musica()
-
-
-func _exit_tree() -> void:
-	_detener_musica()
 
 
 func _unhandled_input(event: InputEvent) -> void:

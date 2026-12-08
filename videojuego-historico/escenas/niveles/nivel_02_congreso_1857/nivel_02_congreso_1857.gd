@@ -265,6 +265,7 @@ func _crear_personaje(
 
 
 func _on_bloque_retirado() -> void:
+	AudioManager.play_sfx("golpe", -3.0)
 	_bloques_retirados += 1
 	if _bloques_retirados < POSICIONES_BLOQUES.size():
 		return
@@ -284,6 +285,7 @@ func _on_bloque_sin_herramienta() -> void:
 
 
 func _on_documento_clasificado(_item: Item) -> void:
+	AudioManager.play_sfx("objeto_usar", -4.0)
 	documentos_clasificados += 1
 	if _hud != null:
 		var total: int = DOCS_CORRECTOS.size() + DOCS_FALSOS.size()
@@ -291,6 +293,7 @@ func _on_documento_clasificado(_item: Item) -> void:
 
 
 func _on_documento_fallado(_item: Item) -> void:
+	AudioManager.play_sfx("ui_cancelar", -5.0)
 	if _hud != null:
 		_hud.show_message("Ese documento no va en esa columna", 2.5)
 
@@ -301,6 +304,7 @@ func _on_columna_sin_documento() -> void:
 
 
 func _on_fabricado(item: Item) -> void:
+	AudioManager.play_sfx("ui_confirmar", -3.0)
 	if _hud != null:
 		_hud.show_message("Conseguiste: " + item.display_name, 2.5)
 

@@ -86,6 +86,7 @@ func toggle() -> void:
 func open() -> void:
 	if _opened or get_tree().paused:
 		return
+	AudioManager.play_sfx("maletin_abrir", -1.0)
 	_opened = true
 	_overlay.visible = true
 	_player = get_tree().get_first_node_in_group("player") as Player
@@ -101,6 +102,7 @@ func open() -> void:
 func close() -> void:
 	if not _opened:
 		return
+	AudioManager.play_sfx("maletin_cerrar", -1.0)
 	_opened = false
 	# Si se cierra sin aceptar la guía, se volverá a ofrecer la próxima vez.
 	_hide_tutorial()

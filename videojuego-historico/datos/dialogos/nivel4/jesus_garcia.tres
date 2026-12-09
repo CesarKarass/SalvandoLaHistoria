@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="Dialogue" format=3 uid="uid://7nkkbnn72cd3"]
+
+[ext_resource type="Script" uid="uid://dhasp7gyxa10k" path="res://codigo/dialogos/linea_dialogo.gd" id="1_line"]
+[ext_resource type="Script" uid="uid://b852sw20jnfng" path="res://codigo/dialogos/opcion_dialogo.gd" id="2_8dwpj"]
+[ext_resource type="Script" uid="uid://dio70ogmp00rj" path="res://codigo/dialogos/dialogo.gd" id="3_dlg"]
+[ext_resource type="Texture2D" uid="uid://cwdwi8xoym63g" path="res://arte/personajes/retratos/retrato_jesus_garcia.png" id="4_tex"]
+
+[sub_resource type="Resource" id="Resource_l0"]
+script = ExtResource("1_line")
+text = "¡Viajero! El vagón de dinamita se ha incendiado y la caldera sube sola."
+
+[sub_resource type="Resource" id="Resource_l1"]
+script = ExtResource("1_line")
+text = "Si la presión llega a 100, el pueblo vuela. Abre las válvulas con E para soltar vapor."
+
+[sub_resource type="Resource" id="Resource_l2"]
+script = ExtResource("1_line")
+text = "La palanca cambia el tren a la vía alterna; rompe las cajas con E antes de que llegue."
+
+[sub_resource type="Resource" id="Resource_l3"]
+script = ExtResource("1_line")
+text = "Cuando cruce El Seis con la caldera por debajo de 100, Nacozari estará a salvo."
+
+[resource]
+script = ExtResource("3_dlg")
+npc_name = "Jesús García"
+portrait = ExtResource("4_tex")
+lines = Array[ExtResource("1_line")]([SubResource("Resource_l0"), SubResource("Resource_l1"), SubResource("Resource_l2"), SubResource("Resource_l3")])

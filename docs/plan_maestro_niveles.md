@@ -26,6 +26,13 @@ Versión 1 — 3 de diciembre de 2026. Basado en el prompt del equipo («Lead Ga
 
 ## 0. Estado del trabajo (leer primero)
 
+> **Reordenamiento del recorrido (8-dic-2026):** el juego se juega ahora
+> **N1 Plaza de Dolores → N2 Nacozari (la locomotora en llamas) → N3 Congreso
+> de 1857 → N4 Alhóndiga de Granaditas → N5 Convergencia**. La cadena vive en
+> `codigo/mapa/desbloqueos.gd`; las carpetas y los `nivel_id`
+> (`nivel_04_nacozari`, `nivel_02_congreso_1857`, …) conservan su numeración
+> histórica para no romper escenas, pruebas ni guardados.
+
 > **Para cualquier agente (Claude, DSH, Codex…):** lee `AGENTS.md` y esta sección, y continúa con el **siguiente paso**. Al terminar un paso, actualiza esta sección en el mismo PR: márcalo como hecho, anota su PR y lo que quedó pendiente, y deja escrito cuál es el siguiente.
 
 Última actualización: 5-dic-2026 (guion del juego aplicado a los niveles 2 y 3; los niveles 4 y 5 ya coincidían). Antes: 4-dic-2026 (PR #9 y #10 fusionados; pulido: partida nueva y salida del Nivel 1).
@@ -430,7 +437,7 @@ Las rutas `res://` siguen la estructura en español del proyecto (`AGENTS.md`). 
 | 2 | Ciudad de México | Salón de sesiones del Congreso, Palacio Nacional | 5-feb-1857 | `res://escenas/niveles/nivel_02_congreso_1857/nivel_02_congreso_1857.tscn` **(a crear)** | Interior neoclásico: duela, alfombra roja, curules de madera, columnas, galerías, dosel | 64×40 (salón) + 30×20 (pasillos y archivo) | (547, 381) / (34, 23) |
 | 2b | Oaxaca | Palacio de Gobierno de Oaxaca (cierre corto) | 1857 | `res://escenas/niveles/nivel_02_congreso_1857/cierre_oaxaca.tscn` **(a crear)**, escena corta | Interior sencillo, despacho del gobernador | 24×14 | (605, 444) / (37, 27) |
 | 3 | Guanajuato | Guanajuato capital: Alhóndiga de Granaditas, Cuesta de Mendizábal | 28-sep-1810 | `res://escenas/niveles/nivel_03_alhondiga_granaditas/nivel_03_alhondiga_granaditas.tscn` **(a crear)** | Ciudad en cañada: calles empinadas en diagonal, cantera verdosa y rojiza, casas de colores, cerros, río | 120×72 | (495, 340) / (30, 21) |
-| 4 | Sonora | Nacozari (hoy Nacozari de García) | 7-nov-1907 | `res://escenas/niveles/nivel_04_nacozari/nivel_04_nacozari.tscn` **(existe, módulo externo)** | Desierto con vía de tren y camino de tierra; tramo lateral (ver `docs/nivel_04_nacozari.md`) | Lo define su autor | (290, 93) / (18, 5) |
+| 4 | Sonora | Nacozari (hoy Nacozari de García) | 7-nov-1907 | `res://escenas/niveles/nivel_04_nacozari/nivel_04_nacozari_n4.tscn` **(existe, módulo externo)** | Desierto con vía de tren y camino de tierra; tramo lateral (ver `docs/nivel_04_nacozari.md`) | Lo define su autor | (290, 93) / (18, 5) |
 | 5 | Ciudad de México *(inventado)* | Plaza de la Convergencia: zócalo fracturado, de noche | Convergencia | `res://escenas/niveles/nivel_05_convergencia/nivel_05_convergencia.tscn` **(a crear)** | Mosaico de fragmentos de cada época alrededor de una fuente-portal, de noche | 96×64 | Centro del mapa, sobre la CDMX, con aura propia |
 
 **Notas del mapa general (a crear):**
@@ -864,7 +871,7 @@ Es la ruta más corta y enseña poco. El diálogo de cierre de Hidalgo compensa 
 
 ### 6.4 Nivel 4 — Nacozari, Sonora, 1907
 `[Módulo en desarrollo externo]` — lo diseña y programa otro integrante. **Ya existe una primera versión** (commit `9ffe4bf`, 3-dic-2026), documentada en `docs/nivel_04_nacozari.md`. Este plan no la rediseña; sólo fija el contrato con el resto del juego, que **ya se cumple**:
-- **Escena:** `res://escenas/niveles/nivel_04_nacozari/nivel_04_nacozari.tscn` **(existe)**, clase `NacozariLevel`, que hereda de `EventBase`.
+- **Escena:** `res://escenas/niveles/nivel_04_nacozari/nivel_04_nacozari_n4.tscn` **(existe)**, clase `NacozariLevel`, que hereda de `EventBase`.
 - **Entrada:** hoy, `EntradaNivel4` en el mapa general, un arco de prototipo con acceso directo. En el mapa de México irá sobre Sonora, en (290, 93) px, y se desbloqueará con `is_pipila_saved`.
 - **Salida al ganar** (existe):
   - `GameManager.set_flag("is_nacozari_saved", true)`.

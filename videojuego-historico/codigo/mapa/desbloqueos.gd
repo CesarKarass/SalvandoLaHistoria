@@ -7,12 +7,25 @@ extends RefCounted
 ## región del Bajío están siempre abiertos.
 
 ## Bandera que hay que tener para abrir cada nivel.
+##
+## Desde dic-2026 el recorrido narrativo es:
+##   Nivel 1 Plaza de Dolores (1810)
+##   Nivel 2 Nacozari de 1907 (la locomotora en llamas)
+##   Nivel 3 Congreso de 1857
+##   Nivel 4 Alhóndiga de Granaditas (1810)
+##   Nivel 5 La Convergencia
+## Los `nivel_id`/rutas conservan su numeración histórica (nivel_04_nacozari,
+## nivel_02_congreso_1857, ...) para no romper escenas, pruebas ni guardados:
+## manda la cadena de banderas, no el nombre del archivo.
 const REQUISITOS := {
-	"nivel_2": "is_hidalgo_saved",
-	"nivel_3": "is_juarez_constitution_done",
-	"nivel_4": "is_pipila_saved",
-	"nivel_5": "is_nacozari_saved",
+	"nivel_4": "is_hidalgo_saved",          # Nacozari es el segundo destino
+	"nivel_2": "is_nacozari_saved",         # Congreso de 1857, tercero
+	"nivel_3": "is_juarez_constitution_done",  # Alhóndiga, cuarto
+	"nivel_5": "is_pipila_saved",           # Convergencia, cierre
 }
+
+## Orden real del recorrido (para el HUD, el mapa y las fichas).
+const ORDEN := ["nivel_1", "nivel_4", "nivel_2", "nivel_3", "nivel_5"]
 
 ## Nombre legible de cada nivel (para el mensaje de bloqueo).
 const NOMBRES := {

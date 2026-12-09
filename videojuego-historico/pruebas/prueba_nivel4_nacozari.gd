@@ -1,8 +1,9 @@
 extends Node
-## Prueba estructural y de rutas del Nivel 4: carga, válvulas, derrota y victoria.
+## Prueba funcional del Nivel 4 reconstruido: ruta/Waypoints del tren,
+## BoilerTemp, SwitchTrack, obstáculos de la vía alterna y Exit_Trigger.
 ## Ejecuta: godot --headless --path <proyecto> res://pruebas/prueba_nivel4_nacozari.tscn
 
-const LEVEL_SCENE: PackedScene = preload("res://escenas/niveles/nivel_04_nacozari/nivel_04_nacozari.tscn")
+const LEVEL_SCENE: PackedScene = preload("res://escenas/niveles/nivel_04_nacozari/nivel_04_nacozari_n4.tscn")
 
 func _ready() -> void:
 	_run()
@@ -11,79 +12,125 @@ func _esperar_frames(count: int = 2) -> void:
 	for _index: int in range(count):
 		await get_tree().process_frame
 
+
 func _run() -> void:
 	var results: Array[String] = []
 	GameManager.set_flag("is_nacozari_saved", false)
+
 	var level := LEVEL_SCENE.instantiate() as NacozariLevel
 	add_child(level)
 	await _esperar_frames(3)
 
-	var runner: SideRunner = level.get_node_or_null("PlayerSideRunner") as SideRunner
-	var valve_container: Node2D = level.get_node_or_null("Valvulas") as Node2D
-	var road: NacozariDirtRoad = level.get_node_or_null("CaminoTierra") as NacozariDirtRoad
-	var camera: Camera2D = level.get_node_or_null("Camera2D") as Camera2D
-	results.append("jinete_montado=" + str(runner != null and SideRunner.MOUNTED_HORSE))
-	results.append("una_sola_via_y_camino_de_tierra=" + str(road != null
-			and level.get_node_or_null("ViaSuperior") != null
-			and level.get_node_or_null("ViaInferior") == null))
-	results.append("tres_valvulas=" + str(valve_container != null and valve_container.get_child_count() == 3))
-	var rear_valve: Node2D
-	var middle_valve: Node2D
-	var front_valve: Node2D
-	if valve_container != null:
-		rear_valve = valve_container.get_node_or_null("ValvulaPosterior") as Node2D
-		middle_valve = valve_container.get_node_or_null("ValvulaCentral") as Node2D
-		front_valve = valve_container.get_node_or_null("ValvulaDelantera") as Node2D
-	var valves_interleaved: bool = rear_valve != null and middle_valve != null and front_valve != null \
-			and is_equal_approx(rear_valve.position.y, 108.0) \
-			and is_equal_approx(middle_valve.position.y, 86.0) \
-			and is_equal_approx(front_valve.position.y, 108.0)
-	results.append("valvulas_altas_e_intercaladas=" + str(valves_interleaved))
-	results.append("sin_temporizador=" + str(not level.use_timer))
-	results.append("zoom_entero=" + str(camera != null and camera.zoom == Vector2(2, 2)))
-	results.append("hud_nacozari=" + str(level.get_node_or_null("HUD_Nacozari/Capa") is NacozariHUD))
-	results.append("spawner_obstaculos=" + str(level.get_node_or_null("ObstacleSpawner") is Timer))
+	var tren: TrenNacozari = level.get_node_or_null("Tren") as TrenNacozari
+	var principal: Path2D = level.get_node_or_null("ViaPrincipal") as Path2D
+	var desvio: Path2D = level.get_node_or_null("ViaDesvio") as Path2D
+	var palanca: PalancaDesvio = level.get_node_or_null("PalancaDesvio") as PalancaDesvio
+	var salida: Area2D = level.get_node_or_null("SalidaElSeis") as Area2D
+	var hud: HUDNacozari = level.get_node_or_null("HUDNacozari") as HUDNacozari
+	var jugador: Node = get_tree().get_first_node_in_group("player")
 
+	results.append("tren=" + str(tren != null))
+	results.append("ruta_principal=" + str(principal != null and principal.curve != null
+			and principal.curve.point_count == 2))
+	results.append("ruta_desvio=" + str(desvio != null and desvio.curve != null
+			and desvio.curve.point_count == 2))
+	results.append("tren_en_via_principal=" + str(tren != null and tren.current_path == principal))
+	results.append("boiler_temp_inicial=" + str(level.boiler_temp >= level.presion_inicial
+			and level.boiler_temp <= level.presion_inicial + 5.0))
+	results.append("hud_nacozari=" + str(hud != null))
+	results.append("salida_con_colision=" + str(salida != null
+			and salida.get_node_or_null("CollisionShape2D") != null))
+	results.append("arranque_automatico=" + str(jugador != null
+			and bool(jugador.get("can_move")) and tren != null and tren.en_marcha))
+
+	# --- Arranque: tren en marcha y jugador libre ---
 	level.iniciar_recorrido()
-	await _esperar_frames(2)
-	var first_valve: SteamValve = valve_container.get_child(0) as SteamValve
-	var pressure_before: float = level.boiler_pressure
-	first_valve.receive_shot()
-	results.append("valvula_libera_18=" + str(is_equal_approx(level.boiler_pressure, pressure_before - 18.0)))
-	results.append("valvula_siguiente_activa=" + str(level._active_valve_index == 1))
+	level.set_process(false)
+	if tren != null:
+		tren.set_process(false)
+	await _esperar_frames(1)
+	results.append("jugador_libre=" + str(jugador != null and bool(jugador.get("can_move"))))
+	var x_inicial: float = tren.global_position.x if tren != null else 0.0
+	tren.avanzar(0.5)
+	results.append("tren_avanza_por_waypoints=" + str(tren.global_position.x > x_inicial))
+	results.append("progreso_avanza=" + str(tren.progreso > 0.0))
 
-	# Ruta de derrota: la presión alcanza 100 antes de salir de la zona poblada.
-	level.boiler_pressure = 99.9
-	level.route_progress = 34.0
-	level._process(0.1)
-	results.append("derrota_por_sobrepresion_en_zona_urbana=" + str(not level.is_active))
+	# --- BoilerTemp sube con el tiempo ---
+	var presion_antes: float = level.boiler_temp
+	level._process(1.0)
+	results.append("boiler_temp_sube=" + str(level.boiler_temp > presion_antes))
+
+	# --- Válvula: alivia presión ---
+	var valvula := level.get_node_or_null("Valvulas/Valvula1") as ValvulaPresion
+	var antes_valvula: float = level.boiler_temp
+	valvula.interact()
+	await _esperar_frames(1)
+	results.append("valvula_alivia=" + str(is_equal_approx(
+			level.boiler_temp, maxf(0.0, antes_valvula - level.alivio_por_valvula))))
+
+	# --- SwitchTrack: cambia Train.CurrentPath ---
+	palanca.interact()
+	await _esperar_frames(1)
+	results.append("palanca_cambia_ruta=" + str(level.desvio_accionado
+			and tren.current_path == desvio))
+
+	# --- Obstáculos de la vía alterna ---
+	var obstaculo := level.get_node_or_null("Obstaculos/ObstaculoDesvio1") as ObstaculoVia
+	results.append("obstaculo_en_desvio=" + str(obstaculo != null and obstaculo.ruta == "desvio"))
+	obstaculo.interact()
+	await _esperar_frames(2)
+	results.append("obstaculo_de_un_golpe=" + str(not is_instance_valid(obstaculo)
+			or obstaculo.esta_destruido()))
 	level.queue_free()
 	await _esperar_frames(2)
 
-	# Una presión crítica en el patio no debe terminar el evento antes de
-	# entrar a la franja urbana; el mismo valor sí derrota dentro de ella.
-	var yard_level := LEVEL_SCENE.instantiate() as NacozariLevel
-	add_child(yard_level)
+	# --- Derrota por sobrepresión: explosión y Game Over ---
+	var level_presion := LEVEL_SCENE.instantiate() as NacozariLevel
+	add_child(level_presion)
 	await _esperar_frames(3)
-	yard_level.iniciar_recorrido()
-	yard_level.boiler_pressure = 100.0
-	yard_level.route_progress = 20.0
-	yard_level._process(0.1)
-	results.append("presion_critica_en_patio_no_derrota=" + str(yard_level.is_active))
-	yard_level.queue_free()
+	level_presion.iniciar_recorrido()
+	level_presion.set_process(false)
+	level_presion.boiler_temp = 99.9
+	level_presion._process(0.2)
+	results.append("derrota_por_boiler_temp=" + str(not level_presion.is_active))
+	level_presion.queue_free()
 	await _esperar_frames(2)
 
-	# Ruta de victoria: llegar al 100 % con presión inferior a 100.
-	var winning_level := LEVEL_SCENE.instantiate() as NacozariLevel
-	add_child(winning_level)
+	# --- Choque: el tren sin desvío alcanza la vía principal obstruida ---
+	var level_choque := LEVEL_SCENE.instantiate() as NacozariLevel
+	add_child(level_choque)
 	await _esperar_frames(3)
-	winning_level.iniciar_recorrido()
-	winning_level.boiler_pressure = 45.0
-	winning_level.route_progress = 99.9
-	winning_level._process(0.1)
-	results.append("victoria_por_llegar_a_el_seis=" + str(not winning_level.is_active))
+	level_choque.iniciar_recorrido()
+	level_choque.set_process(false)
+	var tren_choque := level_choque.get_node("Tren") as TrenNacozari
+	tren_choque.set_process(false)
+	tren_choque.progreso = 0.95
+	tren_choque.avanzar(0.0)
+	level_choque._process(0.0)
+	results.append("choque_en_via_principal=" + str(not level_choque.is_active))
+	level_choque.queue_free()
+	await _esperar_frames(2)
+
+	# --- Victoria: obstáculos despejados y tren cruzando la salida ---
+	var level_win := LEVEL_SCENE.instantiate() as NacozariLevel
+	add_child(level_win)
+	await _esperar_frames(3)
+	level_win.iniciar_recorrido()
+	level_win.set_process(false)
+	for hijo: Node in level_win.get_node("Obstaculos").get_children():
+		var obstaculo_via := hijo as ObstaculoVia
+		if obstaculo_via != null and obstaculo_via.ruta == "desvio":
+			obstaculo_via.interact()
+			obstaculo_via.interact()
+	await _esperar_frames(2)
+	var palanca_win := level_win.get_node("PalancaDesvio") as PalancaDesvio
+	palanca_win.interact()
+	level_win.boiler_temp = 40.0
+	level_win.comprobar_salida()
+	results.append("victoria_en_el_seis=" + str(not level_win.is_active))
 	results.append("bandera_nacozari=" + str(GameManager.get_flag("is_nacozari_saved")))
-	for line: String in results:
-		print("TEST: ", line)
+
+	for linea: String in results:
+		print("TEST: ", linea)
 	print("TEST_DONE")
 	get_tree().quit()

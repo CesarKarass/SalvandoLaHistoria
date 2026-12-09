@@ -56,21 +56,21 @@ func _on_message_timeout(text: String) -> void:
 func _build_ui() -> void:
 	_timer_panel = PanelContainer.new()
 	_timer_panel.name = "PanelTiempo"
-	_timer_panel.position = Vector2(16, 12)
+	_timer_panel.position = Vector2(10, 8)
 	var timer_sb := StyleBoxFlat.new()
 	timer_sb.bg_color = Color(DARK, 0.94)
 	timer_sb.border_color = GOLD
 	timer_sb.set_border_width_all(2)
 	timer_sb.set_corner_radius_all(4)
-	timer_sb.content_margin_left = 14.0
-	timer_sb.content_margin_right = 14.0
-	timer_sb.content_margin_top = 6.0
-	timer_sb.content_margin_bottom = 6.0
+	timer_sb.content_margin_left = 8.0
+	timer_sb.content_margin_right = 8.0
+	timer_sb.content_margin_top = 2.0
+	timer_sb.content_margin_bottom = 2.0
 	_timer_panel.add_theme_stylebox_override("panel", timer_sb)
 	add_child(_timer_panel)
 
 	_time_label = UISkin.label("Tiempo: 0s", "HudLabel")
-	_time_label.add_theme_font_size_override("font_size", 20)
+	_time_label.add_theme_font_size_override("font_size", 13)
 	_timer_panel.add_child(_time_label)
 
 	_result_label = UISkin.label("", "TitleLabel")

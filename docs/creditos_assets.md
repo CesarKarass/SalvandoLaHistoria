@@ -28,3 +28,20 @@ El Universal LPC Spritesheet Character Generator mezcla licencias por capa. Por 
 | Personaje | Capas usadas | Autores (del `CREDITS.csv`) | Licencias |
 |---|---|---|---|
 | | | | |
+
+## Pack local no versionado: Duskline (Nivel 2, Nacozari)
+
+`arte/accest_N4/` — **Duskline, 16x16 Sci-Fi Train Platformer Pack**, de
+**Whitecoat Pixels**. Su licencia permite usar y modificar los assets en el
+juego, pero **prohíbe redistribuir los archivos**: por eso la carpeta está en
+`.gitignore` y no se sube al repositorio. Crédito apreciado (no obligatorio):
+«Art: Whitecoat Pixels, Duskline».
+
+## Pack del tren del Nivel 4: Kooky Pixel Train
+
+`arte/accest_n4/` — **Pixel Train** de **Kooky** (kooky.itch.io).
+Licencia **Creative Commons Attribution 4.0 (CC-BY 4.0)**: permite usar,
+modificar y redistribuir con crédito. Crédito obligatorio:
+«Pixel Train — Kooky (kooky.itch.io)». Se usa para la locomotora
+(`sheet_train_v18.png`), el vagón de carga (`sheet_carriage_v18.png`, car9)
+y la vía (`railtrack_v1.png`).

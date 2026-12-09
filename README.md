@@ -34,7 +34,7 @@ flatpak run org.godotengine.Godot --path videojuego-historico
 
 ## Nivel 4: Nacozari (prototipo)
 
-El Nivel 4 se puede iniciar desde el arco provisional **«Nacozari · Nivel 4»** del mapa general. También se puede ejecutar directamente abriendo `res://escenas/niveles/nivel_04_nacozari/nivel_04_nacozari.tscn` en Godot. La mecánica y los controles están descritos en [`docs/nivel_04_nacozari.md`](docs/nivel_04_nacozari.md).
+El Nivel 4 se puede iniciar desde el arco provisional **«Nacozari · Nivel 4»** del mapa general. También se puede ejecutar directamente abriendo `res://escenas/niveles/nivel_04_nacozari/nivel_04_nacozari_n4.tscn` en Godot. La mecánica y los controles están descritos en [`docs/nivel_04_nacozari.md`](docs/nivel_04_nacozari.md).
 
 Controles: A/D o flechas para correr, Espacio para saltar, E para disparar a la válvula activa e I para destruir obstáculos. En pantalla táctil se muestran controles dedicados. El arte de este nivel es provisional y se dibuja mediante GDScript.
 

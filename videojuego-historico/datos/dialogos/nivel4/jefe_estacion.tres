@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="Dialogue" format=3 uid="uid://c5jmj0biv1wsk"]
+
+[ext_resource type="Script" uid="uid://dhasp7gyxa10k" path="res://codigo/dialogos/linea_dialogo.gd" id="1_line"]
+[ext_resource type="Script" uid="uid://b852sw20jnfng" path="res://codigo/dialogos/opcion_dialogo.gd" id="2_vgiv8"]
+[ext_resource type="Script" uid="uid://dio70ogmp00rj" path="res://codigo/dialogos/dialogo.gd" id="3_dlg"]
+[ext_resource type="Texture2D" uid="uid://d3rlejgim15mp" path="res://arte/personajes/retratos/retrato_jefe_estacion.png" id="4_tex"]
+
+[sub_resource type="Resource" id="Resource_l0"]
+script = ExtResource("1_line")
+text = "Soy el jefe de estación. El tren de dinamita tiene que salir del pueblo."
+
+[sub_resource type="Resource" id="Resource_l1"]
+script = ExtResource("1_line")
+text = "La vía principal está bloqueada: toca la campana de la palanca con E para desviarlo."
+
+[sub_resource type="Resource" id="Resource_l2"]
+script = ExtResource("1_line")
+text = "Rompe los barriles de la vía alterna con E antes de que el tren llegue."
+
+[sub_resource type="Resource" id="Resource_l3"]
+script = ExtResource("1_line")
+text = "Si la caldera sube, abre los faroles con E. No dejes que llegue a 100."
+
+[resource]
+script = ExtResource("3_dlg")
+npc_name = "Jefe de Estación"
+portrait = ExtResource("4_tex")
+lines = Array[ExtResource("1_line")]([SubResource("Resource_l0"), SubResource("Resource_l1"), SubResource("Resource_l2"), SubResource("Resource_l3")])

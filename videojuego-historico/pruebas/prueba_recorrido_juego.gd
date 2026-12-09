@@ -19,7 +19,7 @@ const NIVELES: Array[String] = [
 	"res://escenas/niveles/nivel_01_plaza_dolores/nivel_01_plaza_dolores.tscn",
 	"res://escenas/niveles/nivel_02_congreso_1857/nivel_02_congreso_1857.tscn",
 	"res://escenas/niveles/nivel_03_alhondiga_granaditas/nivel_03_alhondiga_granaditas.tscn",
-	"res://escenas/niveles/nivel_04_nacozari/nivel_04_nacozari.tscn",
+	"res://escenas/niveles/nivel_04_nacozari/nivel_04_nacozari_n4.tscn",
 	"res://escenas/niveles/nivel_05_convergencia/nivel_05_convergencia.tscn",
 ]
 ## Regresos al mapa que hacen los scripts de nivel con change_scene().

@@ -39,12 +39,34 @@ func _start_dialogue(dlg: Dialogue) -> void:
 	await get_tree().process_frame
 	await get_tree().process_frame
 
+## Completa el tecleo de la línea actual (si hace falta) y avanza a la
+## siguiente. Con el efecto máquina de escribir hacen falta hasta dos pulsaciones.
+func _avanzar_linea() -> void:
+	var guard: int = 0
+	while DialogueManager.state == DialogueManager.State.TYPING and guard < 8:
+		await _tap("confirm")
+		guard += 1
+	if DialogueManager.state == DialogueManager.State.WAITING:
+		await _tap("confirm")
+
+
+## Avanza completando tecleos hasta cerrar el diálogo.
+func _avanzar_hasta_fin() -> void:
+	var guard: int = 0
+	while DialogueManager.state != DialogueManager.State.IDLE and guard < 20:
+		await _tap("confirm")
+		guard += 1
+
+
 ## Lleva el diálogo hasta la línea con alternativas (líneas 0, 1 y 2).
-## El texto sale completo de inmediato (dialogue_box.show_line), así que basta
-## una pulsación por línea; la línea 2 entra sola a CHOOSING.
+## Con el efecto máquina de escribir cada línea necesita una pulsación para
+## completar el tecleo y otra para avanzar, así que se pulsa hasta llegar a
+## CHOOSING (la línea 2 entra sola al terminar).
 func _reach_choices() -> void:
-	await _tap("confirm")   # línea 0 (intro) → 1
-	await _tap("confirm")   # línea 1 (pregunta) → 2
+	var guard: int = 0
+	while DialogueManager.state != DialogueManager.State.CHOOSING and guard < 16:
+		await _tap("confirm")
+		guard += 1
 
 func _run() -> void:
 	var results: Array[String] = []
@@ -95,7 +117,7 @@ func _run() -> void:
 	results.append("bandera_hidalgo=" + str(GameManager.get_flag("met_hidalgo")))
 	results.append("usada_bolsa=" + str(DialogueManager._used_choices.has(dlg.resource_path + ":2:0")))
 	# Línea 3 (respuesta correcta): avanzar (next_line = -2 → fin).
-	await _tap("confirm")
+	await _avanzar_hasta_fin()
 	results.append("estado_final=" + str(DialogueManager.state == DialogueManager.State.IDLE))
 
 	# --- 3) Rama incorrecta: quick_3 (discurso) → línea 5 → vuelve a la pregunta ---
@@ -105,10 +127,10 @@ func _run() -> void:
 	results.append("rama_incorrecta_linea=" + str(DialogueManager._line_index))
 	results.append("bandera_discurso=" + str(GameManager.get_flag("consejo_discurso")))
 	# Línea 5 (rebuke): avanzar → next_line = 1 (vuelve a preguntar).
-	await _tap("confirm")
+	await _avanzar_linea()
 	results.append("vuelve_a_pregunta=" + str(DialogueManager._line_index))
 	# Vuelve a mostrar las alternativas: las ya usadas deben quedar en gris.
-	await _tap("confirm")   # línea 1 → 2 (alternativas)
+	await _reach_choices()   # línea 1 → 2 (alternativas)
 	results.append("re_eligiendo=" + str(DialogueManager.state == DialogueManager.State.CHOOSING))
 	var used: Array[bool] = DialogueManager._box._choice_used
 	results.append("gris_bolsa=" + str(used.size() > 0 and used[0]))
@@ -116,7 +138,7 @@ func _run() -> void:
 	results.append("gris_discurso=" + str(used.size() > 2 and used[2]))
 	# Eligimos la opción 1 (ya usada → gris) y la respuesta cierra el diálogo.
 	await _tap("quick_1")
-	await _tap("confirm")
+	await _avanzar_hasta_fin()
 	results.append("estado_cerrado=" + str(DialogueManager.state == DialogueManager.State.IDLE))
 
 	# --- 4) El temporizador del evento se pausa mientras hay diálogo ---
@@ -133,7 +155,7 @@ func _run() -> void:
 	# Termina el diálogo (avanzar a las alternativas, elegir quick_1 y cerrar).
 	await _reach_choices()
 	await _tap("quick_1")
-	await _tap("confirm")
+	await _avanzar_hasta_fin()
 	await get_tree().create_timer(0.4).timeout
 	results.append("reanudado=" + str(e1.time_remaining < t0))
 	results.append("tiempo_restante=" + str(snappedf(e1.time_remaining, 0.1)))

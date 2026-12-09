@@ -35,7 +35,7 @@ const RUTA_PIPILA: Array[Vector2] = [
 	Vector2(1608, 1064), Vector2(1700, 980), Vector2(1786, 900),
 	Vector2(1870, 820), Vector2(1950, 764), Vector2(2024, 712),
 ]
-const ESCALA_TIEMPO := 240.0
+const ESCALA_TIEMPO := 60.0
 
 @export var dialogo_pipila_intro: Dialogue
 @export var dialogo_pipila_sin_materiales: Dialogue

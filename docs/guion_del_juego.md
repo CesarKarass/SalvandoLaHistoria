@@ -406,20 +406,24 @@ Este nivel no tiene opciones de diálogo: todo se resuelve con objetos y accione
 
 ## Nivel 4 — Nacozari, Sonora, 7 de noviembre de 1907
 
-**Qué pasa.** El jugador cabalga junto al tren que lleva dinamita y debe llegar a El Seis antes de que la caldera reviente. La presión sube sola; se libera disparando a las **válvulas** iluminadas (tecla E o botón táctil) y saltando o destruyendo **obstáculos** (Espacio / I). Hay tres tramos: Patio, Zona Urbana y El Seis; si la presión llega a 100 en la zona urbana, la caldera revienta. Bandera de victoria: `is_nacozari_saved`.
+**Qué pasa.** El jugador llega al patio de Nacozari con el tren de dinamita ya ardiendo. La caldera sube sola; debe accionar la palanca de desvío, romper los obstáculos de la vía alterna y llevar el tren hasta El Seis con la presión por debajo de 100. **No hay temporizador**: la presión de la caldera es el reloj. Bandera de victoria: `is_nacozari_saved`.
 
-**Pantalla de inicio** (tarjeta dibujada por el HUD):
+**Controles.** WASD/flechas para moverse · E para interactuar (palanca, obstáculos y válvulas) · I maletín · Esc pausa. El HUD muestra la presión (`n / 100`) y los tres tramos: PATIO · ZONA URBANA · EL SEIS.
 
-- Título: «LA LOCOMOTORA EN LLAMAS»
-- Subtítulo: «Nacozari, Sonora · 1907»
-- L: «El vagón de dinamita está ardiendo y la caldera acumula presión.»
-- L: «Monta a caballo por el camino de tierra junto al tren.»
-- L: «Salta o destruye obstáculos y dispara a las válvulas iluminadas.»
-- L: «Libera vapor para reducir la presión y alcanza El Seis.»
-- Controles: «A/D cabalgar · ESPACIO saltar · E válvula · I obstáculo»
-- Botón: «INICIAR RECORRIDO»
+**Personajes (nuevos en este nivel).**
 
-**HUD permanente:** «NACOZARI · 7 DE NOVIEMBRE DE 1907», barra de avance con «PATIO», «ZONA URBANA», «EL SEIS», «AVANCE DE LA RUTA: n %»; recuadro «PRESIÓN DE CALDERA» con «n / 100» y el nombre de la válvula («ESPERANDO», «VÁLVULA ACTIVA», «CENTRAL»…).
+**Jesús García** — en el patio, junto al tren.
+
+- L: «¡Viajero! El vagón de dinamita se ha incendiado y la caldera sube sola.»
+- L: «Si la presión llega a 100, el pueblo vuela. Abre las válvulas con E para soltar vapor.»
+- L: «La palanca cambia el tren a la vía alterna; rompe las cajas con E antes de que llegue.»
+- L: «Cuando cruce El Seis con la caldera por debajo de 100, Nacozari estará a salvo.»
+
+**Fogonero Romero** — en el patio, al oeste del jugador.
+
+- L: «Soy Romero, el fogonero. La vía principal está bloqueada.»
+- L: «Acciona la palanca con E para desviar el tren y despeja la vía alterna.»
+- L: «Cada válvula que abras baja la presión. No dejes que llegue a 100.»
 
 **Victoria** — «¡NACOZARI ESTÁ A SALVO!»
 
@@ -434,9 +438,9 @@ Este nivel no tiene opciones de diálogo: todo se resuelve con objetos y accione
 
 - L: «El tren salió del caserío, pero la presión no se estabilizó antes de El Seis.»
 
-Botones de derrota: REINTENTAR / VOLVER AL MAPA. Este nivel no tiene diálogos de personaje; Jesús García se conoce en el Nivel 5.
+Botones de derrota: REINTENTAR / VOLVER AL MAPA.
 
----
+**Espacio para la animación explicativa.** La escena trae el nodo `ExplicacionNivel` con un `AnimationPlayer` y un `Sprite2D` vacíos para montar ahí la animación de «cómo ganar el nivel» sin tocar la lógica.
 
 ## Nivel 5 — La Plaza de la Convergencia (cierre)
 

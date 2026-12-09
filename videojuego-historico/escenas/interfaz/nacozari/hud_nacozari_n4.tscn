@@ -1,0 +1,166 @@
+[gd_scene format=3 uid="uid://o3fnk3cap7a8"]
+
+[ext_resource type="Script" path="res://codigo/interfaz/nacozari/hud_nacozari_n4.gd" id="1_hud"]
+
+[node name="HUDNacozari" type="CanvasLayer" unique_id=989430917]
+layer = 25
+script = ExtResource("1_hud")
+
+[node name="Presion" type="PanelContainer" parent="." unique_id=892169231]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -238.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = 86.0
+grow_horizontal = 0
+
+[node name="Contenido" type="VBoxContainer" parent="Presion" unique_id=1415779343]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Titulo" type="Label" parent="Presion/Contenido" unique_id=1767720812]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "PRESIÓN DE CALDERA"
+
+[node name="Barra" type="ProgressBar" parent="Presion/Contenido" unique_id=360390004]
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+show_percentage = false
+
+[node name="Valor" type="Label" parent="Presion/Contenido" unique_id=831033105]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "0 / 100"
+horizontal_alignment = 1
+
+[node name="Pausa" type="Button" parent="." unique_id=1102331159]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -52.0
+offset_top = 94.0
+offset_right = -10.0
+offset_bottom = 120.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 12
+text = "II"
+
+[node name="Ruta" type="PanelContainer" parent="." unique_id=1092492792]
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 268.0
+offset_bottom = 84.0
+
+[node name="Contenido" type="VBoxContainer" parent="Ruta" unique_id=1023360695]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Titulo" type="Label" parent="Ruta/Contenido" unique_id=1101390135]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "NACOZARI · 7 DE NOVIEMBRE DE 1907"
+
+[node name="Barra" type="ProgressBar" parent="Ruta/Contenido" unique_id=1768728544]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+show_percentage = false
+
+[node name="Tramos" type="HBoxContainer" parent="Ruta/Contenido" unique_id=1511773185]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="Patio" type="Label" parent="Ruta/Contenido/Tramos" unique_id=454799076]
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+text = "PATIO"
+
+[node name="ZonaUrbana" type="Label" parent="Ruta/Contenido/Tramos" unique_id=1615580280]
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+text = "ZONA URBANA"
+
+[node name="ElSeis" type="Label" parent="Ruta/Contenido/Tramos" unique_id=615605561]
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+text = "EL SEIS"
+
+[node name="Objetivo" type="PanelContainer" parent="." unique_id=15260339]
+offset_left = 10.0
+offset_top = 90.0
+offset_right = 356.0
+offset_bottom = 176.0
+
+[node name="Texto" type="Label" parent="Objetivo" unique_id=1318800624]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "OBJETIVO
+1) Pulsa E en la palanca para desviar el tren.
+2) Rompe las cajas de la vía alterna con E.
+3) Llega a El Seis con la caldera por debajo de 100."
+autowrap_mode = 3
+
+[node name="Resultado" type="Control" parent="." unique_id=2084551387]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Fondo" type="ColorRect" parent="Resultado" unique_id=1432068067]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.04, 0.03, 0.02, 0.82)
+
+[node name="Panel" type="PanelContainer" parent="Resultado" unique_id=1419921086]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -290.0
+offset_top = -140.0
+offset_right = 290.0
+offset_bottom = 140.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Contenido" type="VBoxContainer" parent="Resultado/Panel" unique_id=1637153069]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Titulo" type="Label" parent="Resultado/Panel/Contenido" unique_id=1357475680]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "¡NACOZARI ESTÁ A SALVO!"
+horizontal_alignment = 1
+
+[node name="Cuerpo" type="Label" parent="Resultado/Panel/Contenido" unique_id=794099339]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "El tren cruzó el límite del pueblo."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Botones" type="HBoxContainer" parent="Resultado/Panel/Contenido" unique_id=1547168486]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Reintentar" type="Button" parent="Resultado/Panel/Contenido/Botones" unique_id=841844275]
+custom_minimum_size = Vector2(170, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "REINTENTAR"
+
+[node name="Volver" type="Button" parent="Resultado/Panel/Contenido/Botones" unique_id=27318060]
+custom_minimum_size = Vector2(190, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "VOLVER AL MAPA"

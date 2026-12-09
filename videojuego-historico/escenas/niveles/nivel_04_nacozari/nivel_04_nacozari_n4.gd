@@ -28,7 +28,7 @@ const CAJA_ALCANCE: float = 60.0
 const ALTURA_TREN: float = 176.0
 const ALTURA_RIELES: float = 176.0
 const VALVULA_OFFSETS: Array[Vector2] = [
-	Vector2(-192.0, 0.0), Vector2(-96.0, 0.0), Vector2(0.0, 0.0)
+	Vector2(-384.0, 0.0), Vector2(-192.0, 0.0), Vector2(0.0, 0.0)
 ]
 const CAJAS_X: Array[float] = [
 	1600.0, 2100.0, 2600.0, 3100.0, 3600.0, 4100.0, 4600.0, 5100.0, 5600.0,

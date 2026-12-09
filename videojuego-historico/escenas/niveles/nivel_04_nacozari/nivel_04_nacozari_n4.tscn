@@ -79,10 +79,10 @@ position = Vector2(520, 170)
 [node name="Locomotora" parent="Tren" instance=ExtResource("6_loco")]
 
 [node name="Vagon1" parent="Tren" instance=ExtResource("7_vagon")]
-position = Vector2(-96, 0)
+position = Vector2(-192, 0)
 
 [node name="Vagon2" parent="Tren" instance=ExtResource("7_vagon")]
-position = Vector2(-192, 0)
+position = Vector2(-384, 0)
 
 [node name="Valvula1" type="Area2D" parent="."]
 position = Vector2(328, 128)

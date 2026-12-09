@@ -22,6 +22,7 @@ const URBAN_END: float = 74.0
 const PALADA: float = 26.0
 const PALADA_ESPERA: float = 0.9
 const PRESION_MINIMA: float = 40.0
+const PRESION_PELIGRO: float = 88.0
 const CAJA_DANO: float = 14.0
 const CAJA_ALCANCE: float = 60.0
 const ALTURA_TREN: float = 176.0
@@ -72,6 +73,7 @@ var tren_x: float = TREN_INICIO_X
 var _vivo: bool = false
 var _palada_espera: float = 0.0
 var _fallo_por_presion: bool = false
+var _galope_sonando: bool = false
 
 @onready var _hud_nacozari: HUDNacozari = $HUDNacozari
 @onready var _runner: SideRunner = $PlayerSideRunner
@@ -123,6 +125,7 @@ func _process(delta: float) -> void:
 	_hud_nacozari.set_presion(presion)
 	_hud_nacozari.set_ruta(progreso, progreso_tren)
 	_cam.global_position = Vector2(_runner.global_position.x, 135.0)
+	_actualizar_galope()
 	_manejar_interaccion()
 
 	if presion <= 0.0:
@@ -132,6 +135,17 @@ func _process(delta: float) -> void:
 	if tren_x >= META_X:
 		win()
 		return
+
+
+## El galope suena sólo mientras el jinete se mueve.
+func _actualizar_galope() -> void:
+	var moviendo: bool = absf(_runner.velocity.x) > 5.0
+	if moviendo and not _galope_sonando:
+		AudioManager.play_loop("galope_caballo", "galope_n2", -18.0)
+		_galope_sonando = true
+	elif not moviendo and _galope_sonando:
+		AudioManager.stop_loop("galope_n2")
+		_galope_sonando = false
 
 
 func _manejar_interaccion() -> void:
@@ -145,9 +159,15 @@ func _palear() -> void:
 	if not _vivo or not is_active or _palada_espera > 0.0:
 		return
 	_palada_espera = PALADA_ESPERA
+	if presion >= PRESION_PELIGRO:
+		_hud_nacozari.set_objetivo(
+			"La caldera está al rojo: deja que baje antes de volver a palear."
+		)
+		AudioManager.play_sfx("fuego_apagar", -10.0)
+		return
 	presion = minf(100.0, presion + PALADA)
 	_hud_nacozari.set_presion(presion)
-	AudioManager.play_sfx("objeto_usar", -4.0)
+	AudioManager.play_sfx("fuego_encender", -5.0)
 
 
 func _crear_cajas() -> void:

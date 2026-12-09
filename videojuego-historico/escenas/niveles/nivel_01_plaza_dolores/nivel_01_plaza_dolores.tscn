@@ -70,6 +70,10 @@
 [ext_resource type="Texture2D" uid="uid://d2hyfrh58df1d" path="res://arte/objetos/maceta_grande.png" id="tex_maceta_g"]
 [ext_resource type="Texture2D" uid="uid://65gvto0ty4d0" path="res://arte/personajes/npc/mateo.png" id="tex_mateo"]
 [ext_resource type="Texture2D" uid="uid://dfv8kjos3d5aw" path="res://arte/personajes/npc/capitan_morales.png" id="tex_morales"]
+[ext_resource type="Texture2D" path="res://arte/personajes/nivel1/allende.png" id="tex_allende"]
+[ext_resource type="Texture2D" path="res://arte/personajes/nivel1/aldama.png" id="tex_aldama"]
+[ext_resource type="Texture2D" path="res://arte/personajes/nivel1/villa.png" id="tex_villa"]
+[ext_resource type="Texture2D" path="res://arte/personajes/nivel1/opositor.png" id="tex_opositor"]
 [ext_resource type="Texture2D" uid="uid://dheu5a5dxawf" path="res://arte/personajes/npc/mujer_morada.png" id="tex_mujer"]
 [ext_resource type="Texture2D" uid="uid://booindti8t7tv" path="res://arte/edificios/edificio_dos_pisos.png" id="tex_posada"]
 [ext_resource type="Texture2D" uid="uid://ci8mkmns0rf5y" path="res://arte/personajes/npc/sacristan.png" id="tex_sacristan"]
@@ -5201,14 +5205,14 @@ label_text = "Mujer Morada"
 position = Vector2(1250, 770)
 dialogue = ExtResource("dlg_allende_pre")
 dialogue_post = ExtResource("dlg_allende_post")
-sprite_texture = ExtResource("tex_morales")
+sprite_texture = ExtResource("tex_allende")
 label_text = "Ignacio Allende"
 
 [node name="Aldama" parent="CapaEdificios/Ciudadanos" unique_id=515699011 instance=ExtResource("npc")]
 position = Vector2(960, 770)
 dialogue = ExtResource("dlg_aldama_pre")
 dialogue_post = ExtResource("dlg_aldama_post")
-sprite_texture = ExtResource("tex_vargas")
+sprite_texture = ExtResource("tex_aldama")
 label_text = "Juan Aldama"
 
 [node name="Duelo" type="Node2D" parent="CapaEdificios" unique_id=1095872311]
@@ -5221,7 +5225,7 @@ collision_mask = 0
 monitoring = false
 script = ExtResource("interact_target")
 prompt_text = "Hablar"
-sprite_texture = ExtResource("tex_testigo")
+sprite_texture = ExtResource("tex_villa")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CapaEdificios/Duelo/DuelistaA" unique_id=1529016821]
 position = Vector2(-16, -24)
@@ -5271,7 +5275,7 @@ collision_mask = 0
 monitoring = false
 script = ExtResource("interact_target")
 prompt_text = "Hablar"
-sprite_texture = ExtResource("tex_vargas")
+sprite_texture = ExtResource("tex_opositor")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CapaEdificios/Duelo/DuelistaB" unique_id=1841200504]
 position = Vector2(16, -24)

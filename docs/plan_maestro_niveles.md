@@ -65,11 +65,8 @@ Versión 1 — 3 de diciembre de 2026. Basado en el prompt del equipo («Lead Ga
 
 ### 0.2 Pendientes del paso 2 (se pueden hacer en cualquier paso)
 
-- **Sprites provisionales:** Villa usa el del testigo, el opositor y Aldama el de Vargas, y Allende el de Morales. Hacer sprites propios (64×64, caminar de 8 cuadros):
-  - **Villa:** sombrero de ala ancha y cananas.
-  - **El opositor:** revolucionario de 1910.
-  - **Allende y Aldama:** militares de 1810.
-- **Iconos del maletín:** el gallo y el recado (`datos/objetos/`) no tienen icono; el gallo se dibuja como un círculo amarillo provisional.
+- **Sprites de Villa, Allende, Aldama y el opositor: hechos (9-dic).** `herramientas/generar_personajes_nivel1.py` los genera en `arte/personajes/nivel1/` a partir de los NPC (paleta + accesorios: sombrero de ala ancha y cananas en Villa, vivos rojos en Allende, verde en Aldama, banda roja en el opositor). La escena del Nivel 1 ya los usa.
+- **Iconos del maletín:** el gallo y el recado ya tienen icono en `arte/generado/iconos/` (pendiente tachado; el plan estaba desactualizado).
 - **Opcional:** la parroquia del mapa tiene una torre; la real tiene dos.
 
 ### 0.3 Paso 3 hecho: mapa general de México
@@ -152,6 +149,7 @@ En `feature/nivel5-creditos` (PR #10; sale de `feature/mapa-general-mexico`, PR 
 
 **Falta:**
 - **Probar a mano en el teléfono:** el equilibrio del Nivel 5 (intervalos, daño, cargas), el debate del Nivel 3 y la escolta del Nivel 4.
+- **Nacozari (9-dic):** sonido propio al palear (`fuego_encender`) y galope en bucle mientras el jinete se mueve; la caldera se marca en rojo a partir de 88 y por encima de ahí palear no sube la presión (aviso en el objetivo). Falta variar el decorado del camino.
 - **Créditos:**
   - Poner los **nombres reales del equipo** (hoy salen los usuarios de GitHub) en `herramientas/generar_contenido_nivel5.gd` y volver a correrlo.
   - Un botón «Créditos» en el menú principal necesita el arte de botón de su responsable: no se tocó.

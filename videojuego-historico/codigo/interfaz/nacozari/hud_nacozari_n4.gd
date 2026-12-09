@@ -15,6 +15,8 @@ const COL_ALERTA := Color("#E0703C")
 const COL_APAGADO := Color(0.55, 0.5, 0.42)
 const ANCHO_PISTA: float = 720.0
 const SEGUNDOS_OBJETIVO: float = 3.0
+const PRESION_BAJA: float = 40.0
+const PRESION_ALTA: float = 88.0
 
 var _objetivo_tween: Tween = null
 
@@ -76,9 +78,17 @@ func _estilizar() -> void:
 	_presion_barra.add_theme_stylebox_override("background", fondo)
 	_presion_barra.add_theme_stylebox_override("fill", lleno)
 
-	for etiqueta: Label in [_objetivo_texto, $Barra/Fecha, _presion_texto,
-			_tramo_patio, _tramo_urbana, _tramo_seis, _tramo_desvio,
-			_titulo_resultado, _cuerpo_resultado]:
+	for etiqueta: Label in [
+		_objetivo_texto,
+		$Barra/Fecha,
+		_presion_texto,
+		_tramo_patio,
+		_tramo_urbana,
+		_tramo_seis,
+		_tramo_desvio,
+		_titulo_resultado,
+		_cuerpo_resultado
+	]:
 		etiqueta.add_theme_color_override("font_color", COL_TEXTO)
 	$Objetivo/Titulo.add_theme_color_override("font_color", COL_BORDE)
 	$Barra/Fecha.add_theme_color_override("font_color", COL_BORDE)
@@ -122,9 +132,12 @@ func set_presion(valor: float) -> void:
 	var v: float = clampf(valor, 0.0, 100.0)
 	_presion_barra.value = v
 	_presion_texto.text = "PRESIÓN %03d/100" % roundi(v)
-	var baja: bool = v <= 40.0
-	_presion_barra.modulate = COL_ALERTA if baja else Color.WHITE
-	_presion_texto.add_theme_color_override("font_color", COL_ALERTA if baja else COL_TEXTO)
+	var baja: bool = v <= PRESION_BAJA
+	var alta: bool = v >= PRESION_ALTA
+	_presion_barra.modulate = COL_ALERTA if (baja or alta) else Color.WHITE
+	_presion_texto.add_theme_color_override(
+		"font_color", COL_ALERTA if (baja or alta) else COL_TEXTO
+	)
 
 
 ## Avance del jinete y del tren, en porcentaje 0..100.
@@ -135,10 +148,12 @@ func set_ruta(jinete: float, tren: float) -> void:
 	_marca_jinete.position.x = clampf(ANCHO_PISTA * pj / 100.0 - 3.0, 0.0, ANCHO_PISTA - 6.0)
 	_marca_tren.position.x = clampf(ANCHO_PISTA * pt / 100.0 - 6.0, 0.0, ANCHO_PISTA - 12.0)
 	_tramo_patio.add_theme_color_override("font_color", COL_BORDE if pj < 34.0 else COL_APAGADO)
-	_tramo_urbana.add_theme_color_override("font_color",
-		COL_BORDE if pj >= 34.0 and pj < 74.0 else COL_APAGADO)
-	_tramo_seis.add_theme_color_override("font_color",
-		COL_BORDE if pj >= 74.0 and pj < 92.0 else COL_APAGADO)
+	_tramo_urbana.add_theme_color_override(
+		"font_color", COL_BORDE if pj >= 34.0 and pj < 74.0 else COL_APAGADO
+	)
+	_tramo_seis.add_theme_color_override(
+		"font_color", COL_BORDE if pj >= 74.0 and pj < 92.0 else COL_APAGADO
+	)
 	_tramo_desvio.add_theme_color_override("font_color", COL_BORDE if pj >= 92.0 else COL_APAGADO)
 
 

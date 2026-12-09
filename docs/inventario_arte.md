@@ -58,6 +58,7 @@ Autores según el primer commit de cada archivo (siguiendo los renombres).
 | `arte/efectos/` (3) | Destello de espadas, flecha, globo de alerta | Yami678 | A mano | Nivel 1, entradas de misión |
 | `arte/personajes/jugador/` | Hojas de caminar del jugador (4 direcciones) y respaldos | AlanGandD (6), Yami678 (boceto) | A mano | Jugador en todos los niveles cenitales |
 | `arte/personajes/npc/` (18) | NPC del Nivel 1, quietos y hoja de caminar de 8 cuadros | Yami678 | A mano | Nivel 1; Hidalgo también en N3 y N5; son la **base** de los personajes de `arte/generado/` |
+| `arte/personajes/nivel1/` (4) | Villa, Allende, Aldama y el opositor del Nivel 1 | DeepSeek (generado) | `herramientas/generar_personajes_nivel1.py` | Sprites propios de esos cuatro; se generan de `npc/` con cambios de paleta y accesorios |
 | `arte/personajes/npc/npc_por_defecto_hidalgo.png` | Sprite por defecto de `npc.tscn` | AlanGandD | A mano | NPC sin sprite propio |
 | `arte/personajes/retratos/` (10) | Retratos de diálogo 64×64 | Yami678 | A mano | Caja de diálogo |
 | `arte/interfaz/menu/` (14) | Fondo, título, textos y viñetas de botones | Yami678 | A mano | Menú principal (**no tocar** sin su responsable) |

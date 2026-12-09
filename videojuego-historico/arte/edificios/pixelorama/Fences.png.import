@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://0sa3w2vlh86b"
-path="res://.godot/imported/arbol.png-34928d3d3fbd470d045dc941d7c39a4a.ctex"
+uid="uid://dkgd3gv8pb6qs"
+path="res://.godot/imported/Fences.png-067d733b135f9afb78a7c971ccff4fd4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://arte/decoracion/arbol.png"
-dest_files=["res://.godot/imported/arbol.png-34928d3d3fbd470d045dc941d7c39a4a.ctex"]
+source_file="res://arte/edificios/pixelorama/Fences.png"
+dest_files=["res://.godot/imported/Fences.png-067d733b135f9afb78a7c971ccff4fd4.ctex"]
 
 [params]
 

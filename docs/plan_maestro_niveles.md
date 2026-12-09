@@ -35,7 +35,7 @@ Versión 1 — 3 de diciembre de 2026. Basado en el prompt del equipo («Lead Ga
 
 > **Para cualquier agente (Claude, DSH, Codex…):** lee `AGENTS.md` y esta sección, y continúa con el **siguiente paso**. Al terminar un paso, actualiza esta sección en el mismo PR: márcalo como hecho, anota su PR y lo que quedó pendiente, y deja escrito cuál es el siguiente.
 
-Última actualización: 5-dic-2026 (guion del juego aplicado a los niveles 2 y 3; los niveles 4 y 5 ya coincidían). Antes: 4-dic-2026 (PR #9 y #10 fusionados; pulido: partida nueva y salida del Nivel 1).
+Última actualización: 9-dic-2026 (Nivel 4 rediseñado como persecución a caballo; pruebas en verde y pendiente de commit). Antes: 5-dic-2026 (guion aplicado a los niveles 2 y 3) y 4-dic-2026 (PR #9 y #10 fusionados).
 
 | Paso (Anexo B) | Estado | Rama / PR |
 |---|---|---|
@@ -870,7 +870,7 @@ Es la ruta más corta y enseña poco. El diálogo de cierre de Hidalgo compensa 
 - **Pruebas:** `prueba_nivel3_rutas` (victoria y las 3 derrotas) y `prueba_nivel3_accesible`.
 
 ### 6.4 Nivel 4 — Nacozari, Sonora, 1907
-`[Módulo en desarrollo externo]` — lo diseña y programa otro integrante. **Ya existe una primera versión** (commit `9ffe4bf`, 3-dic-2026), documentada en `docs/nivel_04_nacozari.md`. Este plan no la rediseña; sólo fija el contrato con el resto del juego, que **ya se cumple**:
+`[Módulo en desarrollo externo]` — lo diseña y programa otro integrante. **Ya existe una primera versión** (commit `9ffe4bf`, 3-dic-2026). **Rediseño implementado (9-dic-2026, sin commitear al escribir esto):** pasa de corredor con temporizador a una **persecución a caballo** (7200 px, ~47 s, tren ×1.5, 3 válvulas con alcance 230 px, cajas cada 150–170 px y palanca de desvío al final), con HUD nuevo (barra de avance al centro, presión fina, objetivo de 3 s) y jinete/caballo reescalados (75/56 px). El diseño completo está en `docs/nivel_04_nacozari.md`. El contrato con el resto del juego **ya se cumple**:
 - **Escena:** `res://escenas/niveles/nivel_04_nacozari/nivel_04_nacozari_n4.tscn` **(existe)**, clase `NacozariLevel`, que hereda de `EventBase`.
 - **Entrada:** hoy, `EntradaNivel4` en el mapa general, un arco de prototipo con acceso directo. En el mapa de México irá sobre Sonora, en (290, 93) px, y se desbloqueará con `is_pipila_saved`.
 - **Salida al ganar** (existe):

@@ -2,26 +2,39 @@ class_name NacozariLevel
 extends EventBase
 ## Nivel 4 — La locomotora en llamas (Nacozari, Sonora · 7 de noviembre de 1907).
 ##
-## Side-scroller: el tren avanza de izquierda a derecha por la vía superior y
-## el estudiante galopa por el terraplén inferior montado a caballo. La caldera
-## sube sola; hay que disparar (E) a la válvula iluminada para aliviar presión,
-## saltar (ESPACIO) y romper (I) los barriles del camino. No hay temporizador:
-## el reloj es la presión. Se gana al cruzar «El Seis» con presión < 100.
+## Persecución lateral: el jinete sale detrás del tren, lo alcanza galopando y
+## corre a su lado disparando las tres válvulas de la caldera para que no
+## reviente. Al final de la vía hay una palanca de desvío: si llega antes que
+## el tren y la acciona, gana; si el tren la pasa, pierde.
 
 const SCENE_PATH: String = "res://escenas/niveles/nivel_04_nacozari/nivel_04_nacozari_n4.tscn"
 const OVERWORLD_PATH: String = "res://escenas/mapa_general/mapa_general.tscn"
 const SPAWN_REGRESO: String = "AparicionDesdeNivel4"
 
-const ROUTE_DURATION: float = 55.0
+const MUNDO_ANCHO: float = 7200.0
+const META_X: float = 6600.0
+const TREN_INICIO_X: float = 520.0
+const TREN_VELOCIDAD: float = 122.0
+const JINETE_VELOCIDAD: float = 150.0
 const URBAN_START: float = 34.0
 const URBAN_END: float = 74.0
 const NUM_VALVULAS: int = 3
 const VALVE_ALIVIO: float = 18.0
+const VALVE_ALCANCE: float = 230.0
 const VALVE_CALOR: float = 3.2
 const VALVE_REPOSO: float = 2.4
-const OBSTACULO_DANO: float = 8.0
-const OBSTACULO_INTERVALO: float = 2.1
-const PARALLAX_VELOCIDAD: float = 34.0
+const CAJA_DANO: float = 8.0
+const CAJA_ALCANCE: float = 60.0
+const ALTURA_TREN: float = 152.0
+const ALTURA_RIELES: float = 176.0
+const VALVULA_OFFSETS: Array[Vector2] = [
+	Vector2(-192.0, 0.0), Vector2(-96.0, 0.0), Vector2(0.0, 0.0)
+]
+const CAJAS_X: Array[float] = [
+	1250.0, 1720.0, 2200.0, 2680.0, 3150.0, 3630.0, 4100.0, 4580.0, 5060.0,
+	5530.0, 6010.0, 6480.0
+]
+const ARBOL_SEPARACION: float = 150.0
 
 @export_group("Presión")
 @export var presion_inicial: float = 20.0
@@ -29,39 +42,56 @@ const PARALLAX_VELOCIDAD: float = 34.0
 
 ## `BoilerPressure` 0..100.
 var presion: float = 0.0
-## Avance de ruta 0..100 (Estación de Patio → El Seis).
+## Avance del jinete 0..100 hasta la palanca.
 var progreso: float = 0.0
+## Avance del tren 0..100 hasta la palanca.
+var progreso_tren: float = 0.0
+## Posición del tren en el mundo.
+var tren_x: float = TREN_INICIO_X
 
 var _activa: int = 0
 var _calor: float = 0.0
 var _reposo: float = 0.0
 var _vivo: bool = false
+var _palanca_usada: bool = false
 
 @onready var _hud_nacozari: HUDNacozari = $HUDNacozari
 @onready var _runner: SideRunner = $PlayerSideRunner
+@onready var _tren: Node2D = $Tren
+@onready var _cam: Camera2D = $Camera2D
 @onready var _obstaculos: Node2D = $Obstaculos
-@onready var _spawner: Timer = $ObstaculoTimer
+@onready var _palanca: PalancaDesvio = $Palanca
 @onready var _menu_pausa: PauseMenu = $MenuPausa
-@onready var _parallax: ParallaxBackground = $ParallaxBackground
 @onready var _valvulas: Array[Area2D] = [$Valvula1, $Valvula2, $Valvula3]
 
 
 func _ready() -> void:
 	super._ready()
 	presion = presion_inicial
+	tren_x = TREN_INICIO_X
+	_tren.position = Vector2(tren_x, ALTURA_TREN)
+	_runner.run_speed = JINETE_VELOCIDAD
 	_hud_nacozari.set_presion(presion)
-	_hud_nacozari.set_ruta(0.0)
+	_hud_nacozari.set_ruta(0.0, 0.0)
 	_hud_nacozari.set_objetivo(
-		"Dispara a la válvula iluminada con E · Salta con ESPACIO · Rompe barriles con I"
+		"Persigue el tren y dispara la válvula iluminada. "
+		+ "Salta las cajas y llega a la palanca antes que el tren."
 	)
-	_runner.valve_shot_requested.connect(_disparar_valvula)
-	_runner.obstacle_shot_requested.connect(_disparar_obstaculo)
 	_hud_nacozari.reintentar_solicitado.connect(_reintentar)
 	_hud_nacozari.volver_solicitado.connect(_volver_al_mapa)
 	_hud_nacozari.pausa_solicitada.connect(_on_pausa)
-	_spawner.timeout.connect(_spawn_obstaculo)
-	_spawner.wait_time = OBSTACULO_INTERVALO
-	_spawner.start()
+	_palanca.accionada.connect(_on_palanca_accionada)
+	_cam.limit_left = 0
+	_cam.limit_top = 0
+	_cam.limit_right = int(MUNDO_ANCHO)
+	_cam.limit_bottom = 270
+	_cam.zoom = Vector2(2, 2)
+	_cam.position_smoothing_enabled = false
+	_cam.global_position = Vector2(_runner.global_position.x, 135.0)
+	_cam.make_current()
+	_crear_arboles()
+	_crear_cajas()
+	_actualizar_valvulas_posicion()
 	_activar_valvula(0)
 	_vivo = true
 
@@ -70,20 +100,74 @@ func _process(delta: float) -> void:
 	super._process(delta)
 	if not _vivo or not is_active or get_tree().paused:
 		return
-	progreso = minf(100.0, progreso + (100.0 * delta) / ROUTE_DURATION)
+
+	tren_x = minf(META_X, tren_x + TREN_VELOCIDAD * delta)
+	_tren.position.x = tren_x
+	_actualizar_valvulas_posicion()
+
+	progreso = clampf(_runner.global_position.x / META_X * 100.0, 0.0, 100.0)
+	progreso_tren = clampf(tren_x / META_X * 100.0, 0.0, 100.0)
 	presion = minf(100.0, presion + presion_por_segundo * delta)
 	_hud_nacozari.set_presion(presion)
-	_hud_nacozari.set_ruta(progreso)
-	_parallax.scroll_offset.x += PARALLAX_VELOCIDAD * delta
+	_hud_nacozari.set_ruta(progreso, progreso_tren)
+	_cam.global_position = Vector2(_runner.global_position.x, 135.0)
 	_actualizar_valvulas(delta)
-	if presion >= 100.0 and progreso >= URBAN_START and progreso < URBAN_END:
+	_manejar_interaccion()
+
+	if presion >= 100.0:
 		lose()
 		return
-	if progreso >= 100.0:
-		if presion < 100.0:
-			win()
-		else:
-			lose()
+	if tren_x >= META_X:
+		lose()
+		return
+
+
+func _manejar_interaccion() -> void:
+	if not Input.is_action_just_pressed("interact"):
+		return
+	if _distancia_a_palanca() <= CAJA_ALCANCE:
+		_palanca.interact()
+	else:
+		_disparar_valvula()
+
+
+func _distancia_a_palanca() -> float:
+	return absf(_runner.global_position.x - _palanca.global_position.x)
+
+
+func _crear_cajas() -> void:
+	var textura: Texture2D = load("res://arte/objetos/caja_n4.png") as Texture2D
+	for x: float in CAJAS_X:
+		var caja := ObstaculoLateral.new()
+		caja.name = "Caja"
+		caja.position = Vector2(x, 238)
+		caja.textura = textura
+		caja.choco.connect(_on_caja_choco)
+		_obstaculos.add_child(caja)
+
+
+func _crear_arboles() -> void:
+	# Hilera de árboles sobre el talud, detrás de la vía (hija de Colinas para
+	# quedar por delante del color de fondo y por detrás del tren).
+	var capa := $Colinas as ColorRect
+	var textura: Texture2D = load("res://arte/decoracion/Oak_Tree.png") as Texture2D
+	if textura == null:
+		return
+	var x: float = 20.0
+	while x < MUNDO_ANCHO:
+		var arbol := Sprite2D.new()
+		arbol.texture = textura
+		arbol.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		arbol.position = Vector2(x, 22.0)
+		capa.add_child(arbol)
+		x += ARBOL_SEPARACION
+
+
+func _actualizar_valvulas_posicion() -> void:
+	for i: int in _valvulas.size():
+		_valvulas[i].global_position = Vector2(
+			tren_x + VALVULA_OFFSETS[i].x, ALTURA_RIELES
+		)
 
 
 func _activar_valvula(indice: int) -> void:
@@ -105,7 +189,6 @@ func _actualizar_valvulas(delta: float) -> void:
 			luz.modulate = Color(1.0, 1.0 - 0.6 * t, 0.3 - 0.3 * t)
 			luz.scale = Vector2.ONE * (1.0 + 0.12 * sin(_calor * 9.0))
 		if _calor >= VALVE_CALOR:
-			# La válvula se sobrecalienta y pasa a la siguiente.
 			_activar_valvula((_activa + 1) % NUM_VALVULAS)
 	else:
 		_reposo += delta
@@ -115,6 +198,9 @@ func _actualizar_valvulas(delta: float) -> void:
 
 func _disparar_valvula() -> void:
 	if not _vivo or not is_active or _activa < 0:
+		return
+	if _runner.global_position.distance_to(_valvulas[_activa].global_position) > VALVE_ALCANCE:
+		AudioManager.play_sfx("disparo", -2.0, 0.05)
 		return
 	presion = maxf(0.0, presion - VALVE_ALIVIO)
 	_hud_nacozari.set_presion(presion)
@@ -128,46 +214,10 @@ func _disparar_valvula() -> void:
 			luz.visible = false
 
 
-func _disparar_obstaculo() -> void:
-	var mejor: ObstaculoLateral = null
-	for hijo: Node in _obstaculos.get_children():
-		if not hijo is ObstaculoLateral:
-			continue
-		var obstaculo := hijo as ObstaculoLateral
-		if obstaculo.global_position.x < _runner.global_position.x - 10.0:
-			continue
-		if mejor == null or obstaculo.global_position.x < mejor.global_position.x:
-			mejor = obstaculo
-	if mejor != null:
-		mejor.recibir_disparo()
-
-
-func _spawn_obstaculo() -> void:
-	if not _vivo or not is_active:
-		return
-	var obstaculo := ObstaculoLateral.new()
-	obstaculo.name = "Barril"
-	obstaculo.position = Vector2(540, 238)
-	obstaculo.velocidad = 95.0
-	var sprite := Sprite2D.new()
-	sprite.texture = load("res://arte/objetos/barril.png")
-	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	sprite.position = Vector2(0, -10)
-	obstaculo.add_child(sprite)
-	var forma := CollisionShape2D.new()
-	var rect := RectangleShape2D.new()
-	rect.size = Vector2(30, 16)
-	forma.shape = rect
-	forma.position = Vector2(0, -5)
-	obstaculo.add_child(forma)
-	obstaculo.choco.connect(_on_obstaculo_choco)
-	_obstaculos.add_child(obstaculo)
-
-
-func _on_obstaculo_choco() -> void:
+func _on_caja_choco() -> void:
 	if not is_active:
 		return
-	presion = minf(100.0, presion + OBSTACULO_DANO)
+	presion = minf(100.0, presion + CAJA_DANO)
 	_hud_nacozari.set_presion(presion)
 
 
@@ -175,29 +225,38 @@ func _on_pausa() -> void:
 	_menu_pausa.toggle()
 
 
+func _on_palanca_accionada() -> void:
+	if not _vivo or not is_active:
+		return
+	_palanca_usada = true
+	win()
+
+
 func _on_win() -> void:
 	_vivo = false
+	_runner.puede_moverse = false
 	GameManager.set_flag("is_nacozari_saved", true)
 	_hud_nacozari.mostrar_resultado(
 		"¡NACOZARI ESTÁ A SALVO!",
-		"El tren cruzó el límite del pueblo.\nJosé Romero pudo saltar antes de la explosión.",
+		"El jinete desvió la locomotora al patio de carga antes de que "
+		+ "cruzara el pueblo.\nJosé Romero pudo saltar a tiempo.",
 		true
 	)
 
 
 func _on_lose() -> void:
 	_vivo = false
-	var en_zona_urbana: bool = progreso >= URBAN_START and progreso < URBAN_END
-	if en_zona_urbana:
+	_runner.puede_moverse = false
+	if presion >= 100.0:
 		_hud_nacozari.mostrar_resultado(
 			"¡LA CALDERA REVENTÓ!",
-			"La presión llegó al límite dentro de la zona urbana.\nVuelve a intentarlo.",
+			"La presión llegó a 100.\nDispara las válvulas iluminadas para aliviarla.",
 			false
 		)
 	else:
 		_hud_nacozari.mostrar_resultado(
-			"¡NO SE ALCANZÓ EL SEIS!",
-			"El tren salió del caserío, pero la presión no bajó a tiempo.",
+			"¡EL TREN CRUZÓ EL PUEBLO!",
+			"La locomotora pasó la palanca antes de que llegaras.\nGalopa más y no choques con las cajas.",
 			false
 		)
 

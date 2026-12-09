@@ -1,8 +1,11 @@
 extends Node
-## Prueba funcional del Nivel 4 side-scroller: jinete a caballo, presión,
-## válvulas, obstáculos, derrota en la zona urbana y victoria en El Seis.
+## Prueba funcional del Nivel 4 (persecución a caballo): jinete a caballo,
+## presión, válvulas, cajas, derrota por presión, derrota por dejar pasar el
+## tren y victoria al accionar la palanca.
 
-const LEVEL_SCENE: PackedScene = preload("res://escenas/niveles/nivel_04_nacozari/nivel_04_nacozari_n4.tscn")
+const LEVEL_SCENE: PackedScene = preload(
+	"res://escenas/niveles/nivel_04_nacozari/nivel_04_nacozari_n4.tscn"
+)
 
 
 func _ready() -> void:
@@ -26,6 +29,8 @@ func _run() -> void:
 	var caballo := runner.get_node_or_null("Caballo") as AnimatedSprite2D if runner != null else null
 	var jinete := runner.get_node_or_null("Jinete") as AnimatedSprite2D if runner != null else null
 	var hud := level.get_node_or_null("HUDNacozari") as HUDNacozari
+	var palanca := level.get_node_or_null("Palanca") as PalancaDesvio
+	var tren := level.get_node_or_null("Tren") as Node2D
 	var valvulas: int = 0
 	for nombre: String in ["Valvula1", "Valvula2", "Valvula3"]:
 		if level.get_node_or_null(nombre) != null:
@@ -37,43 +42,58 @@ func _run() -> void:
 	results.append("jinete_animado=" + str(jinete != null and jinete.sprite_frames != null))
 	results.append("valvulas_tres=" + str(valvulas == 3))
 	results.append("hud_nacozari=" + str(hud != null))
+	results.append("palanca_al_final=" + str(palanca != null and palanca.global_position.x > 6500.0))
+	results.append("tren_detras_del_jinete=" + str(tren != null
+			and tren.global_position.x > runner.global_position.x))
 	results.append("presion_inicial=" + str(level.presion >= level.presion_inicial
 			and level.presion <= level.presion_inicial + 5.0))
 
 	var antes: float = level.presion
 	level._process(1.0)
 	results.append("presion_sube=" + str(level.presion > antes))
+	results.append("tren_avanza=" + str(tren != null and tren.global_position.x > 520.0))
 
+	# Válvula: hay que estar cerca (≤ 230 px).
 	level._activar_valvula(0)
+	var valvula := level.get_node("Valvula1") as Area2D
+	runner.global_position = valvula.global_position + Vector2(-120, 100)
 	antes = level.presion
 	level._disparar_valvula()
 	results.append("valvula_alivia=" + str(level.presion < antes))
 
-	level._spawn_obstaculo()
-	await _esperar_frames(1)
-	var obstaculos := level.get_node_or_null("Obstaculos") as Node2D
-	results.append("obstaculo_aparece=" + str(obstaculos != null and obstaculos.get_child_count() > 0))
-	level._disparar_obstaculo()
-	await _esperar_frames(2)
-	results.append("obstaculo_se_rompe=" + str(obstaculos == null or obstaculos.get_child_count() == 0))
+	# Caja: sube la presión.
+	antes = level.presion
+	level._on_caja_choco()
+	results.append("caja_sube_presion=" + str(level.presion > antes))
 
-	# Derrota por presión dentro de la zona urbana.
+	# Derrota por presión.
 	level.presion = 100.0
-	level.progreso = 50.0
 	level._process(0.01)
-	results.append("derrota_zona_urbana=" + str(not level.is_active))
+	results.append("derrota_por_presion=" + str(not level.is_active))
 	level.queue_free()
 	await _esperar_frames(2)
 
-	# Victoria al cruzar El Seis con presión baja.
+	# Derrota por dejar pasar el tren.
 	GameManager.set_flag("is_nacozari_saved", false)
 	var level2 := LEVEL_SCENE.instantiate() as NacozariLevel
 	add_child(level2)
 	await _esperar_frames(2)
-	level2.presion = 40.0
-	level2.progreso = 99.9
-	level2._process(1.0)
-	results.append("victoria_con_presion_baja=" + str(not level2.is_active
+	level2.tren_x = level2.META_X
+	level2._process(0.01)
+	results.append("derrota_por_tren=" + str(not level2.is_active))
+	level2.queue_free()
+	await _esperar_frames(2)
+
+	# Victoria: accionar la palanca antes de que el tren pase.
+	GameManager.set_flag("is_nacozari_saved", false)
+	var level3 := LEVEL_SCENE.instantiate() as NacozariLevel
+	add_child(level3)
+	await _esperar_frames(2)
+	var palanca3 := level3.get_node_or_null("Palanca") as PalancaDesvio
+	if palanca3 != null:
+		palanca3.interact()
+	await _esperar_frames(1)
+	results.append("victoria_con_palanca=" + str(not level3.is_active
 			and bool(GameManager.get_flag("is_nacozari_saved"))))
 
 	var fallos: int = 0

@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3]
+[gd_scene load_steps=14 format=3]
 
 [ext_resource type="Script" path="res://escenas/niveles/nivel_04_nacozari/nivel_04_nacozari_n4.gd" id="1_level"]
 [ext_resource type="Script" path="res://codigo/niveles/nacozari/corredor_lateral.gd" id="2_runner"]
@@ -10,15 +10,17 @@
 [ext_resource type="Texture2D" path="res://arte/accest_n4/railtrack_v1.png" id="8_riel"]
 [ext_resource type="Texture2D" path="res://arte/efectos/destello_espadas.png" id="9_luz"]
 [ext_resource type="Texture2D" path="res://arte/decoracion/Oak_Tree.png" id="10_arbol"]
+[ext_resource type="Script" path="res://codigo/niveles/nacozari/palanca_desvio.gd" id="11_palanca"]
 
 [sub_resource type="RectangleShape2D" id="RectRunner"]
 size = Vector2(30, 50)
 
 [sub_resource type="RectangleShape2D" id="RectSuelo"]
-size = Vector2(480, 30)
+size = Vector2(7200, 30)
 
 [node name="Nivel4Nacozari" type="Node2D"]
 script = ExtResource("1_level")
+use_timer = false
 
 [node name="PuntosDeAparicion" type="Node2D" parent="."]
 
@@ -28,77 +30,56 @@ position = Vector2(80, 238)
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(240, 135)
 zoom = Vector2(2, 2)
+limit_left = 0
+limit_top = 0
+limit_right = 7200
+limit_bottom = 270
 current = true
 
 [node name="Cielo" type="ColorRect" parent="."]
-offset_right = 480.0
-offset_bottom = 180.0
+offset_right = 7200.0
+offset_bottom = 130.0
 color = Color(0.85, 0.6, 0.42, 1)
 
 [node name="Colinas" type="ColorRect" parent="."]
-offset_top = 140.0
-offset_right = 480.0
-offset_bottom = 240.0
+offset_top = 130.0
+offset_right = 7200.0
+offset_bottom = 176.0
 color = Color(0.68, 0.4, 0.28, 1)
+
+[node name="Suelo" type="ColorRect" parent="."]
+offset_top = 184.0
+offset_right = 7200.0
+offset_bottom = 270.0
+color = Color(0.54, 0.35, 0.23, 1)
+
+[node name="ViaSuperior" type="TextureRect" parent="."]
+offset_top = 176.0
+offset_right = 7200.0
+offset_bottom = 184.0
+texture = ExtResource("8_riel")
+texture_filter = 1
+texture_repeat = 1
+stretch_mode = 1
 
 [node name="ParallaxBackground" type="ParallaxBackground" parent="."]
 
 [node name="CapaArboles" type="ParallaxLayer" parent="ParallaxBackground"]
 motion_scale = Vector2(0.35, 0)
 
-[node name="Arbol1" type="Sprite2D" parent="ParallaxBackground/CapaArboles"]
-position = Vector2(30, 196)
-texture = ExtResource("10_arbol")
-texture_filter = 1
-
-[node name="Arbol2" type="Sprite2D" parent="ParallaxBackground/CapaArboles"]
-position = Vector2(170, 196)
-texture = ExtResource("10_arbol")
-texture_filter = 1
-
-[node name="Arbol3" type="Sprite2D" parent="ParallaxBackground/CapaArboles"]
-position = Vector2(310, 196)
-texture = ExtResource("10_arbol")
-texture_filter = 1
-
-[node name="Arbol4" type="Sprite2D" parent="ParallaxBackground/CapaArboles"]
-position = Vector2(450, 196)
-texture = ExtResource("10_arbol")
-texture_filter = 1
-
-[node name="Arbol5" type="Sprite2D" parent="ParallaxBackground/CapaArboles"]
-position = Vector2(590, 196)
-texture = ExtResource("10_arbol")
-texture_filter = 1
-
-[node name="Suelo" type="ColorRect" parent="."]
-offset_top = 240.0
-offset_right = 480.0
-offset_bottom = 270.0
-color = Color(0.54, 0.35, 0.23, 1)
-
-[node name="ViaSuperior" type="TextureRect" parent="."]
-offset_top = 166.0
-offset_right = 480.0
-offset_bottom = 174.0
-texture = ExtResource("8_riel")
-texture_filter = 1
-texture_repeat = 1
-stretch_mode = 1
-
 [node name="Tren" type="Node2D" parent="."]
-position = Vector2(220, 170)
+position = Vector2(520, 170)
 
 [node name="Locomotora" parent="Tren" instance=ExtResource("6_loco")]
 
 [node name="Vagon1" parent="Tren" instance=ExtResource("7_vagon")]
-position = Vector2(-128, 0)
+position = Vector2(-96, 0)
 
 [node name="Vagon2" parent="Tren" instance=ExtResource("7_vagon")]
-position = Vector2(-256, 0)
+position = Vector2(-192, 0)
 
 [node name="Valvula1" type="Area2D" parent="."]
-position = Vector2(170, 146)
+position = Vector2(328, 128)
 
 [node name="Luz" type="Sprite2D" parent="Valvula1"]
 texture = ExtResource("9_luz")
@@ -106,7 +87,7 @@ texture_filter = 1
 modulate = Color(1, 0.9, 0.3, 1)
 
 [node name="Valvula2" type="Area2D" parent="."]
-position = Vector2(220, 146)
+position = Vector2(424, 128)
 
 [node name="Luz" type="Sprite2D" parent="Valvula2"]
 visible = false
@@ -114,7 +95,7 @@ texture = ExtResource("9_luz")
 texture_filter = 1
 
 [node name="Valvula3" type="Area2D" parent="."]
-position = Vector2(270, 146)
+position = Vector2(520, 128)
 
 [node name="Luz" type="Sprite2D" parent="Valvula3"]
 visible = false
@@ -130,23 +111,28 @@ script = ExtResource("2_runner")
 position = Vector2(0, -25)
 shape = SubResource("RectRunner")
 
-[node name="Caballo" type="AnimatedSprite2D" parent="PlayerSideRunner"]
-position = Vector2(0, -32)
-scale = Vector2(2, 2)
+[node name="Jinete" type="AnimatedSprite2D" parent="PlayerSideRunner"]
+position = Vector2(0, -41)
+scale = Vector2(0.875, 0.875)
 texture_filter = 1
 
-[node name="Jinete" type="AnimatedSprite2D" parent="PlayerSideRunner"]
-position = Vector2(0, -42)
-scale = Vector2(0.72, 0.72)
+[node name="Caballo" type="AnimatedSprite2D" parent="PlayerSideRunner"]
+position = Vector2(0, -38)
+scale = Vector2(2.35, 2.35)
 texture_filter = 1
 
 [node name="Obstaculos" type="Node2D" parent="."]
 
-[node name="ObstaculoTimer" type="Timer" parent="."]
-wait_time = 2.1
+[node name="Palanca" type="Area2D" parent="."]
+position = Vector2(6600, 238)
+script = ExtResource("11_palanca")
+
+[node name="Sprite2D" type="Sprite2D" parent="Palanca"]
+position = Vector2(0, -20)
+texture_filter = 1
 
 [node name="SueloFisico" type="StaticBody2D" parent="."]
-position = Vector2(240, 255)
+position = Vector2(3600, 255)
 
 [node name="Colision" type="CollisionShape2D" parent="SueloFisico"]
 shape = SubResource("RectSuelo")
@@ -156,3 +142,4 @@ shape = SubResource("RectSuelo")
 [node name="MenuPausa" parent="." instance=ExtResource("4_pause")]
 
 [node name="ControlesTactiles" parent="." instance=ExtResource("5_touch")]
+modo_carrera = true

@@ -1,11 +1,12 @@
 class_name ObstaculoLateral
 extends Area2D
-## Obstáculo del terraplén (barril, caja o durmiente) que rueda hacia el
-## jinete. Se destruye de un disparo (I) o al chocar con el jugador.
+## Caja del terraplén (Nivel 4). Está clavada en el camino: el jinete la salta
+## o, si la toca, sube la presión de la caldera.
 
 signal choco
 
-@export var velocidad: float = 95.0
+## Textura de la caja (se asigna desde el nivel).
+var textura: Texture2D
 
 var _destruido: bool = false
 
@@ -16,19 +17,16 @@ func _ready() -> void:
 	monitoring = true
 	monitorable = true
 	body_entered.connect(_on_body_entered)
-
-
-func _process(delta: float) -> void:
-	position.x -= velocidad * delta
-	if position.x < -50.0:
-		queue_free()
-
-
-func recibir_disparo() -> void:
-	if _destruido:
-		return
-	_destruido = true
-	queue_free()
+	var sprite := Sprite2D.new()
+	sprite.name = "Sprite2D"
+	sprite.texture = textura
+	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	add_child(sprite)
+	var forma := CollisionShape2D.new()
+	var rect := RectangleShape2D.new()
+	rect.size = Vector2(20, 20)
+	forma.shape = rect
+	add_child(forma)
 
 
 func _on_body_entered(body: Node2D) -> void:

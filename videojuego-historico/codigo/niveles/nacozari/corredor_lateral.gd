@@ -1,22 +1,16 @@
 class_name SideRunner
 extends CharacterBody2D
-## Jinete del Nivel 4: el estudiante va montado a caballo por el carril
-## inferior. Se mueve con A/D, salta con ESPACIO, dispara a las válvulas con
-## E y destruye obstáculos con I.
-
-signal valve_shot_requested
-signal obstacle_shot_requested
+## Jinete del Nivel 4: el estudiante va montado a caballo por el terraplén.
+## Galopa con A/D o las flechas y salta con ESPACIO. El disparo lo resuelve el
+## nivel (válvula o palanca) cuando se pulsa E.
 
 const GRAVITY: float = 1250.0
 const JUMP_VELOCITY: float = -430.0
-const MIN_X: float = 40.0
-const MAX_X: float = 210.0
-const SHOT_COOLDOWN: float = 0.28
 
 ## Velocidad de galope en píxeles de mundo por segundo.
-@export var run_speed: float = 120.0
-
-var _shot_cooldown: float = 0.0
+@export var run_speed: float = 150.0
+## El nivel lo apaga al ganar o perder.
+var puede_moverse: bool = true
 
 @onready var _caballo: AnimatedSprite2D = $Caballo
 @onready var _jinete: AnimatedSprite2D = $Jinete
@@ -89,26 +83,16 @@ func _agregar_tira(
 
 
 func _physics_process(delta: float) -> void:
-	_shot_cooldown = maxf(0.0, _shot_cooldown - delta)
-	var horizontal: float = Input.get_axis("move_left", "move_right")
+	var horizontal: float = Input.get_axis("move_left", "move_right") if puede_moverse else 0.0
 	velocity.x = horizontal * run_speed
-	if Input.is_action_just_pressed("confirm") and is_on_floor():
+	if puede_moverse and Input.is_action_just_pressed("confirm") and is_on_floor():
 		AudioManager.play_sfx("salto", -3.0)
 		velocity.y = JUMP_VELOCITY
 	if not is_on_floor():
 		velocity.y += GRAVITY * delta
 	elif velocity.y > 0.0:
 		velocity.y = 0.0
-	if Input.is_action_just_pressed("interact") and _shot_cooldown <= 0.0:
-		_shot_cooldown = SHOT_COOLDOWN
-		AudioManager.play_sfx("disparo", -2.0, 0.05)
-		valve_shot_requested.emit()
-	if Input.is_action_just_pressed("inventory") and _shot_cooldown <= 0.0:
-		_shot_cooldown = SHOT_COOLDOWN
-		AudioManager.play_sfx("disparo", -2.0, 0.05)
-		obstacle_shot_requested.emit()
 	move_and_slide()
-	global_position.x = clampf(global_position.x, MIN_X, MAX_X)
 	_actualizar_animacion(horizontal)
 
 

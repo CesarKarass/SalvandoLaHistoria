@@ -20,15 +20,16 @@ const URBAN_START: float = 34.0
 const URBAN_END: float = 74.0
 const NUM_VALVULAS: int = 3
 const VALVE_ALIVIO: float = 22.0
-const VALVE_ALCANCE: float = 230.0
+const VALVE_ALCANCE: float = 260.0
 const VALVE_CALOR: float = 3.2
 const VALVE_REPOSO: float = 2.4
 const CAJA_DANO: float = 8.0
 const CAJA_ALCANCE: float = 60.0
 const ALTURA_TREN: float = 176.0
 const ALTURA_RIELES: float = 176.0
+const ALTURA_VALVULA: float = 132.0
 const VALVULA_OFFSETS: Array[Vector2] = [
-	Vector2(-384.0, 0.0), Vector2(-192.0, 0.0), Vector2(0.0, 0.0)
+	Vector2(60.0, 0.0), Vector2(8.0, 0.0), Vector2(-52.0, 0.0)
 ]
 const CAJAS_X: Array[float] = [
 	1600.0, 2100.0, 2600.0, 3100.0, 3600.0, 4100.0, 4600.0, 5100.0, 5600.0,
@@ -184,7 +185,7 @@ func _crear_arboles() -> void:
 func _actualizar_valvulas_posicion() -> void:
 	for i: int in _valvulas.size():
 		_valvulas[i].global_position = Vector2(
-			tren_x + VALVULA_OFFSETS[i].x, ALTURA_RIELES
+			tren_x + VALVULA_OFFSETS[i].x, ALTURA_VALVULA
 		)
 
 

@@ -8,7 +8,7 @@ Versión 1 — 3 de diciembre de 2026. Basado en el prompt del equipo («Lead Ga
 > - El prompt pedía algunas cosas que chocan con las reglas que el equipo ya fusionó (`docs/reglas_de_desarrollo.md` y `AGENTS.md`). En esos casos **mandan las reglas del equipo**, y aquí se explica la equivalencia. Escala: tiles de 16 px, personajes de unos 40 px en lienzo de 64×64 y cámara con zoom 2. Rutas en español. Datos en recursos `.tres`, no JSON.
 > - Todo lo marcado **(existe)** ya está en el repositorio. Lo marcado **(a crear)** es trabajo pendiente.
 > - Cada dato histórico tiene su fuente en la sección 2 y en `docs/fuentes_historicas.md`. Lo que es leyenda o anomalía a propósito se dice explícitamente.
-> - El **Nivel 4 (Nacozari, Sonora, 1907)** lo desarrolla otro integrante (primera versión en `9ffe4bf`, `docs/nivel_04_nacozari.md`): aquí sólo va su contrato con el resto del juego.
+> - El **Nivel 2 (Nacozari, Sonora, 1907)** lo desarrolla otro integrante (primera versión en `9ffe4bf`, `docs/nivel_02_nacozari.md`): aquí sólo va su contrato con el resto del juego.
 
 ## Índice
 0. [Estado del trabajo (leer primero)](#0-estado-del-trabajo-leer-primero)
@@ -30,7 +30,7 @@ Versión 1 — 3 de diciembre de 2026. Basado en el prompt del equipo («Lead Ga
 > **N1 Plaza de Dolores → N2 Nacozari (la locomotora en llamas) → N3 Congreso
 > de 1857 → N4 Alhóndiga de Granaditas → N5 Convergencia**. La cadena vive en
 > `codigo/mapa/desbloqueos.gd`; las carpetas y los `nivel_id`
-> (`nivel_04_nacozari`, `nivel_02_congreso_1857`, …) conservan su numeración
+> (`nivel_02_nacozari`, `nivel_03_congreso_1857`, …) conservan su numeración
 > histórica para no romper escenas, pruebas ni guardados.
 
 > **Para cualquier agente (Claude, DSH, Codex…):** lee `AGENTS.md` y esta sección, y continúa con el **siguiente paso**. Al terminar un paso, actualiza esta sección en el mismo PR: márcalo como hecho, anota su PR y lo que quedó pendiente, y deja escrito cuál es el siguiente.
@@ -43,9 +43,9 @@ Versión 1 — 3 de diciembre de 2026. Basado en el prompt del equipo («Lead Ga
 | 1. Base común | Hecho | `feature/base-comun-y-mapas`, PR #7 |
 | 2. Nivel 1 rediseñado | Hecho, con pendientes (abajo) | `feature/nivel1-villa`, PR #8 |
 | 3. Mapa general de México | Hecho | `feature/mapa-general-mexico`, PR #9 |
-| 4a. Nivel 2 (Congreso de 1857) | Hecho | `feature/mapa-general-mexico`, PR #9 |
-| 4b. Nivel 3 (Alhóndiga) | Hecho | `feature/mapa-general-mexico`, PR #9 |
-| 5. Nivel 4 (conectar) | Hecho con el paso 3 (ficha en el mapa + desbloqueo por `is_pipila_saved`) | `feature/mapa-general-mexico`, PR #9 |
+| 4a. Nivel 3 (Congreso de 1857) | Hecho | `feature/mapa-general-mexico`, PR #9 |
+| 4b. Nivel 4 (Alhóndiga) | Hecho | `feature/mapa-general-mexico`, PR #9 |
+| 5. Nivel 2 (conectar) | Hecho con el paso 3 (ficha en el mapa + desbloqueo por `is_pipila_saved`) | `feature/mapa-general-mexico`, PR #9 |
 | 6. Nivel 5 y créditos | Hecho | `feature/nivel5-creditos`, PR #10 |
 | **Cierre y pulido** | **En curso** (ver 0.3.4 y 0.3.5) | `fix/partida-nueva-y-salida-nivel1` |
 
@@ -80,35 +80,35 @@ Lo que quedó (en `feature/mapa-general-mexico`, PR #9):
 - **Ficha del lugar:** `FichaLugar` (`codigo/interfaz/mapa/ficha_lugar.gd` + `escenas/interfaz/mapa/ficha_lugar.tscn`) con lugar, fecha, ilustración, contexto y botón «Viajar»; si el destino está cerrado, explica qué falta.
 - **Desbloqueos:** `codigo/mapa/desbloqueos.gd` aplica la cadena `is_hidalgo_saved` → N2, `is_juarez_constitution_done` → N3, `is_pipila_saved` → N4, `is_nacozari_saved` → N5.
 - **Datos:** seis `FichaMapa` en `datos/mapa/fichas/` (N1..N5 y el Bajío); `MarcadorNivel` dibuja el sello (abierto/cerrado) y su etiqueta.
-- **Pruebas:** `pruebas/prueba_mapa_desbloqueos.gd` (cadena de banderas, escenas y spawns reales) y `pruebas/prueba_mapa_accesible.gd` (cámara, sellos, ficha que abre y bloquea, spawns y regreso del Bajío); `prueba_arte` y `prueba_nivel4_accesible` actualizadas.
+- **Pruebas:** `pruebas/prueba_mapa_desbloqueos.gd` (cadena de banderas, escenas y spawns reales) y `pruebas/prueba_mapa_accesible.gd` (cámara, sellos, ficha que abre y bloquea, spawns y regreso del Bajío); `prueba_arte` y `prueba_nivel2_nacozari_accesible` actualizadas.
 - **Desvíos respecto a §3.3:** el mapa se juega con **zoom 2** (regla del equipo) en vez de zoom 1, así que la vista es desplazable y no se ve México entero de una vez; el arte es un PNG generado (más simple que un tilemap) y las «postales» de cada ficha son siluetas provisorias del mismo generador. Pendiente de arte real si el equipo lo pide.
 
-### 0.3.1 Paso 4a hecho: Nivel 2 (Congreso de 1857)
+### 0.3.1 Paso 4a hecho: Nivel 3 (Congreso de 1857)
 
-- **Contenido en runtime:** `escenas/niveles/nivel_02_congreso_1857/nivel_02_congreso_1857.gd` construye el nivel sobre los `PuntosClave` del mapa generado (no se edita la escena a mano).
+- **Contenido en runtime:** `escenas/niveles/nivel_03_congreso_1857/nivel_03_congreso_1857.gd` construye el nivel sobre los `PuntosClave` del mapa generado (no se edita la escena a mano).
 - **Ruta 1 (barricada):** cuatro bloques cierran el paso central; se retiran con `martillo` o `palanca` (`codigo/niveles/barricada_nivel2.gd`). Si no hay herramienta, la mesa del carpintero (`MesaFabricacion` + `datos/recetas/martillo.tres`) arma el martillo con `cabeza_de_hierro` + `mango_de_madera`. Al caer los cuatro, Gómez Farías llega a la mesa.
 - **Ruta 2 (documentos y debate):** 8 documentos en el mapa (5 de la Constitución, 3 anacrónicos) se clasifican en dos columnas (`codigo/niveles/columna_documentos.gd`); el que va mal no se consume. Con los 8 bien clasificados se abre el debate de 3 rondas con el oidor (`DebateEnCurso`: retroceso en la ronda clave y reinicio tras 2 fallos).
 - **Recursos generados:** `herramientas/generar_contenido_nivel2.gd` crea `datos/objetos/nivel2/doc_*.tres`, `datos/dialogos/nivel2/*.tres` y `datos/debates/nivel2_oidor.tres` (reproducible).
 - **Cierre:** hablar con Gómez Farías cuando hay ruta abierta dispara la jura → `win()` → bandera `is_juarez_constitution_done` → regreso al mapa en `AparicionDesdeNivel2`.
-- **Pruebas:** `pruebas/prueba_nivel2_rutas.gd` (estructura, barricada con y sin herramienta, clasificación correcta/incorrecta, cierre y bandera) y `pruebas/prueba_nivel2_accesible.gd` (contenido dentro del mapa y fuera de muros).
+- **Pruebas:** `pruebas/prueba_nivel3_congreso_rutas.gd` (estructura, barricada con y sin herramienta, clasificación correcta/incorrecta, cierre y bandera) y `pruebas/prueba_nivel3_congreso_accesible.gd` (contenido dentro del mapa y fuera de muros).
 - **Pendiente de probar a mano:** el debate usa la caja de diálogo real, que no corre en headless; la prueba lo simula con `simular_debate_ganado()`. Conviene jugarlo una vez en el teléfono.
 
 
-### 0.3.2 Paso 4b hecho: Nivel 3 (Alhóndiga de Granaditas)
+### 0.3.2 Paso 4b hecho: Nivel 4 (Alhóndiga de Granaditas)
 
-- **Contenido en runtime:** `escenas/niveles/nivel_03_alhondiga_granaditas/nivel_03_alhondiga_granaditas.gd` (`NivelAlhondiga1810 extends EventBase`) arma el nivel sobre los `PuntosClave` del mapa generado. Usa el temporizador del evento (`time_limit = 240`), que sólo se detiene al ganar.
+- **Contenido en runtime:** `escenas/niveles/nivel_04_alhondiga_granaditas/nivel_04_alhondiga_granaditas.gd` (`NivelAlhondiga1810 extends EventBase`) arma el nivel sobre los `PuntosClave` del mapa generado. Usa el temporizador del evento (`time_limit = 240`), que sólo se detiene al ganar.
 - **Materiales:** `losa_piedra` (cantera con `palanca`; si no hay, el barretero la entrega), `brea` (tienda) y `tea` que se vuelve `tea_encendida` al usarla en el fogón (hay que seleccionarla en el maletín). Generados por `herramientas/generar_contenido_nivel3.gd` en `datos/objetos/nivel3/` y `datos/dialogos/nivel3/`.
 - **Escolta:** `codigo/niveles/pipila_escolta.gd` recorre una `Curve2D` con `hp = 100`; `codigo/niveles/zona_fuego.gd` le hace daño periódico si no está cubierta. La trinchera (con `pala`) cubre la zona oeste y la `cubeta_agua` frena al `saboteador` (`codigo/niveles/saboteador.gd`) y cubre la este.
 - **Cierre:** al llegar a la puerta, `win()` deja `is_pipila_saved` y regresa en `AparicionDesdeNivel3`.
 - **Derrotas:** darle un objeto incorrecto (`cubeta_agua`, `pala` o `palanca`), dejar que el Pípila caiga o agotar el tiempo; el HUD explica el motivo y a los 3 s vuelve al mapa.
-- **Pruebas:** `pruebas/prueba_nivel3_rutas.gd` (cantera, respaldo del barretero, fogón, entrega incompleta, trinchera, derrotas y victoria con bandera) y `pruebas/prueba_nivel3_accesible.gd` (contenido dentro del mapa, fuera de muros, ruta y cámara).
+- **Pruebas:** `pruebas/prueba_nivel4_alhondiga_rutas.gd` (cantera, respaldo del barretero, fogón, entrega incompleta, trinchera, derrotas y victoria con bandera) y `pruebas/prueba_nivel4_alhondiga_accesible.gd` (contenido dentro del mapa, fuera de muros, ruta y cámara).
 - **Pendientes de arte/ajuste:** el saboteador es un bloque con aviso «Frenar» (sin animación), no camina por un `Path2D`; probar a mano la escolta en el teléfono (el daño de las zonas en 20 s de juego real) y decidir si el Pípila debe esperar o caminar más lento.
 
 ### 0.3.2.1 Revisión de textos (4-dic, PR #9)
 
 - Se corrigieron textos sin fuente o equivocados: el preámbulo de 1857, la cita de Juárez (de sus *Apuntes*, escrita después), el artículo 7.º, la Alhóndiga como «fortín», la losa «para el pecho» y una opinión de Allende inventada. Las fuentes están en `docs/fuentes_historicas.md`.
 - **Regla para lo que sigue:** toda cita entre comillas «…» de un personaje real o de un documento debe ser textual y tener fuente; si no, se cuenta sin comillas.
-- Los documentos anacrónicos del Nivel 2 (cédula de 1760, título de nobleza, sello real) son textos inventados del intruso, a propósito: el juego los presenta como «fuera de época».
+- Los documentos anacrónicos del Nivel 3 (cédula de 1760, título de nobleza, sello real) son textos inventados del intruso, a propósito: el juego los presenta como «fuera de época».
 
 ### 0.3.3 Paso 6 hecho: Nivel 5 (Convergencia) y créditos
 
@@ -151,7 +151,7 @@ En `feature/nivel5-creditos` (PR #10; sale de `feature/mapa-general-mexico`, PR 
 - **Prueba de todo el juego:** `pruebas/prueba_recorrido_juego.gd` (viajes, capa 3, muros, alcance a pie, salidas, apariciones en tierra y fuera de sellos). Correrla después de cambiar cualquier mapa.
 
 **Falta:**
-- **Probar a mano en el teléfono:** el equilibrio del Nivel 5 (intervalos, daño, cargas), el debate del Nivel 2 y la escolta del Nivel 3.
+- **Probar a mano en el teléfono:** el equilibrio del Nivel 5 (intervalos, daño, cargas), el debate del Nivel 3 y la escolta del Nivel 4.
 - **Créditos:**
   - Poner los **nombres reales del equipo** (hoy salen los usuarios de GitHub) en `herramientas/generar_contenido_nivel5.gd` y volver a correrlo.
   - Un botón «Créditos» en el menú principal necesita el arte de botón de su responsable: no se tocó.
@@ -164,15 +164,15 @@ Fuente única de «lo que pasa y qué dice cada personaje»: **`docs/guion_del_j
 
 - **Niveles 4 y 5:** ya coincidían literalmente con el guion; no se tocó nada.
 - **Nivel 1:** textos, rutas y banderas alineados. Quedan 3 líneas cuyo `speaker` difiere de la cabecera de su sección (el guion nombra al personaje que *dispara* el diálogo, no el de cada línea): «Dicen que la campana llamó…» (guion: Hidalgo / juego: Sacristán), «Viajero: pregunta en el pueblo…» (Villa / Hidalgo) y «Mi general, esta plaza no es nuestra…» (Villa / Opositor revolucionario). **Decisión del equipo (5-dic): no cambiarlos**: el hablante por línea del juego es el correcto (la tercera es del opositor, que le habla «al general»).
-- **Nivel 2:**
+- **Nivel 3 (Congreso):**
   - El oidor **presenta en la primera charla** (`oidor_intro`) antes de `oidor_sin_documentos`: antes el primer contacto sólo enseñaba «ordenen los documentos».
   - Conectados los dos diálogos que el guion marcaba como pendientes: `gomez_listo` al caer los cuatro bloques de la barricada y `objeto_incorrecto` al intentar quitar un bloque sin martillo ni palanca.
-- **Nivel 3 (crítico):**
+- **Nivel 4 (Alhóndiga, crítico):**
   - `_on_pipila()` existía pero **no estaba conectado a nada**: el nivel no se podía ganar jugando. Ahora el Pípila es interactuable (`PipilaEscolta.interact()` + señal `hablado`, capa 3 y aviso «Hablar»), lo que además lo cubre `_interactuables_fuera_de_capa`.
   - Primera charla → `pipila_intro`; sin los tres materiales → `pipila_sin_materiales`; con ellos → `pipila_listo` y el Pípila sube la cuesta.
   - Las tres derrotas cuentan ya con su narración antes del mensaje del HUD y del regreso a los 3 s: `derrota_agua`, `derrota_losa` y `derrota_tiempo` (los dos últimos estaban generados y sin usar).
   - La victoria espera a que el narrador cierre (`victoria`) antes de cambiar de escena; antes el diálogo se cerraba solo con la transición.
-- **Pruebas:** las 34 de `pruebas/` en verde, sin errores ni advertencias. Comprobación nueva en `prueba_nivel3_accesible`: el Pípila empieza **fuera de un muro** (si no, el jugador no llega a hablarle y el nivel sigue sin poderse ganar); su posición es `PuntosClave/LugarPipila`, que `prueba_niveles_nuevos_accesibles` ya alcanza a pie. `gdlint` limpio en los archivos tocados; `gdformat` no se aplica a los existentes (regla de 0.4).
+- **Pruebas:** las 34 de `pruebas/` en verde, sin errores ni advertencias. Comprobación nueva en `prueba_nivel4_alhondiga_accesible`: el Pípila empieza **fuera de un muro** (si no, el jugador no llega a hablarle y el nivel sigue sin poderse ganar); su posición es `PuntosClave/LugarPipila`, que `prueba_niveles_nuevos_accesibles` ya alcanza a pie. `gdlint` limpio en los archivos tocados; `gdformat` no se aplica a los existentes (regla de 0.4).
 - **Sin datos históricos nuevos:** los textos conectados ya estaban escritos y revisados, así que `docs/fuentes_historicas.md` no cambia.
 - **Siguiente paso:** sigue el de 0.3.4 — probar a mano en el teléfono el debate del Nivel 2, la escolta del Nivel 3 y el equilibrio del Nivel 5.
 
@@ -289,7 +289,7 @@ Fuentes consultadas el 3-dic-2026 (las URL están al final de cada nivel). Los d
 - INEHRM, «16 de septiembre de 1810» (ya registrada): <http://www.inehrm.gob.mx/es/inehrm/16_de_septiembre_1810_FC>
 - Apoyo: Wikipedia, *Grito de Dolores*.
 
-### 2.2 Nivel 2 — La jura de la Constitución de 1857 (5 de febrero de 1857)
+### 2.2 Nivel 3 — La jura de la Constitución de 1857 (5 de febrero de 1857)
 
 > **Corrección importante al prompt.** El prompt decía que «Benito Juárez jura y promulga la Constitución de 1857». **Es falso:**
 > - El 5 de febrero de 1857 la juraron, en el salón de sesiones del Congreso en Palacio Nacional, el **Congreso Constituyente**, presidido por **Valentín Gómez Farías**, y el **presidente sustituto Ignacio Comonfort**, que la expidió.
@@ -348,7 +348,7 @@ Fuentes consultadas el 3-dic-2026 (las URL están al final de cada nivel). Los d
 - Acta de instalación de la Suprema Corte (1-dic-1857): <https://es.wikisource.org/wiki/Acta_que_refiere_la_instalaci%C3%B3n_de_la_Suprema_Corte_por_el_presidente_don_Benito_Ju%C3%A1rez>
 - CNDH, efeméride del 5 de febrero: <https://www.cndh.org.mx/sites/default/files/documentos/2025-01/FRN_FEB_05-1.pdf> (ojo: trae dos errores, ver 2.4)
 
-### 2.3 Nivel 3 — La toma de la Alhóndiga de Granaditas (28 de septiembre de 1810)
+### 2.3 Nivel 4 — La toma de la Alhóndiga de Granaditas (28 de septiembre de 1810)
 
 **Lo que pasó de verdad**
 - **Cuándo:** 28 de septiembre de 1810. El combate empieza hacia las 8 de la mañana.
@@ -434,10 +434,10 @@ Las rutas `res://` siguen la estructura en español del proyecto (`AGENTS.md`). 
 | Nivel | Estado | Ciudad / recinto | Fecha | Escena (ruta del proyecto) | Estilo del `TileMapLayer` | Tamaño sugerido (tiles de 16) | Coord. en mapa general (px / tile) |
 |---|---|---|---|---|---|---|---|
 | 1 | Guanajuato | Dolores (hoy Dolores Hidalgo): atrio de la parroquia y plaza | 16-sep-1810 | `res://escenas/niveles/nivel_01_plaza_dolores/nivel_01_plaza_dolores.tscn` **(existe)** | Pueblo llano: plaza de tierra y empedrado, adobe encalado, parroquia de cantera rosa, desierto con cactus | 172×96 **(existe)** | (503, 336) / (31, 21) |
-| 2 | Ciudad de México | Salón de sesiones del Congreso, Palacio Nacional | 5-feb-1857 | `res://escenas/niveles/nivel_02_congreso_1857/nivel_02_congreso_1857.tscn` **(a crear)** | Interior neoclásico: duela, alfombra roja, curules de madera, columnas, galerías, dosel | 64×40 (salón) + 30×20 (pasillos y archivo) | (547, 381) / (34, 23) |
-| 2b | Oaxaca | Palacio de Gobierno de Oaxaca (cierre corto) | 1857 | `res://escenas/niveles/nivel_02_congreso_1857/cierre_oaxaca.tscn` **(a crear)**, escena corta | Interior sencillo, despacho del gobernador | 24×14 | (605, 444) / (37, 27) |
-| 3 | Guanajuato | Guanajuato capital: Alhóndiga de Granaditas, Cuesta de Mendizábal | 28-sep-1810 | `res://escenas/niveles/nivel_03_alhondiga_granaditas/nivel_03_alhondiga_granaditas.tscn` **(a crear)** | Ciudad en cañada: calles empinadas en diagonal, cantera verdosa y rojiza, casas de colores, cerros, río | 120×72 | (495, 340) / (30, 21) |
-| 4 | Sonora | Nacozari (hoy Nacozari de García) | 7-nov-1907 | `res://escenas/niveles/nivel_04_nacozari/nivel_04_nacozari_n4.tscn` **(existe, módulo externo)** | Desierto con vía de tren y camino de tierra; tramo lateral (ver `docs/nivel_04_nacozari.md`) | Lo define su autor | (290, 93) / (18, 5) |
+| 2 | Ciudad de México | Salón de sesiones del Congreso, Palacio Nacional | 5-feb-1857 | `res://escenas/niveles/nivel_03_congreso_1857/nivel_03_congreso_1857.tscn` **(a crear)** | Interior neoclásico: duela, alfombra roja, curules de madera, columnas, galerías, dosel | 64×40 (salón) + 30×20 (pasillos y archivo) | (547, 381) / (34, 23) |
+| 2b | Oaxaca | Palacio de Gobierno de Oaxaca (cierre corto) | 1857 | `res://escenas/niveles/nivel_03_congreso_1857/cierre_oaxaca.tscn` **(a crear)**, escena corta | Interior sencillo, despacho del gobernador | 24×14 | (605, 444) / (37, 27) |
+| 3 | Guanajuato | Guanajuato capital: Alhóndiga de Granaditas, Cuesta de Mendizábal | 28-sep-1810 | `res://escenas/niveles/nivel_04_alhondiga_granaditas/nivel_04_alhondiga_granaditas.tscn` **(a crear)** | Ciudad en cañada: calles empinadas en diagonal, cantera verdosa y rojiza, casas de colores, cerros, río | 120×72 | (495, 340) / (30, 21) |
+| 4 | Sonora | Nacozari (hoy Nacozari de García) | 7-nov-1907 | `res://escenas/niveles/nivel_02_nacozari/nivel_02_nacozari_n2.tscn` **(existe, módulo externo)** | Desierto con vía de tren y camino de tierra; tramo lateral (ver `docs/nivel_02_nacozari.md`) | Lo define su autor | (290, 93) / (18, 5) |
 | 5 | Ciudad de México *(inventado)* | Plaza de la Convergencia: zócalo fracturado, de noche | Convergencia | `res://escenas/niveles/nivel_05_convergencia/nivel_05_convergencia.tscn` **(a crear)** | Mosaico de fragmentos de cada época alrededor de una fuente-portal, de noche | 96×64 | Centro del mapa, sobre la CDMX, con aura propia |
 
 **Notas del mapa general (a crear):**
@@ -689,9 +689,9 @@ Es la ruta más corta y enseña poco. El diálogo de cierre de Hidalgo compensa 
 - La campana queda como ambientación del cierre.
 - **Pruebas:** `prueba_nivel1_rutas.gd` se reescribe para las 3 rutas nuevas, y `prueba_nivel1_accesible.gd` agrega a Allende, Aldama y el gallo.
 
-### 6.2 Nivel 2 — Ciudad de México, 5 de febrero de 1857 (jura de la Constitución)
+### 6.2 Nivel 3 — Ciudad de México, 5 de febrero de 1857 (jura de la Constitución)
 
-**Ubicación y mapa.** `escenas/niveles/nivel_02_congreso_1857/nivel_02_congreso_1857.tscn` **(a crear)**. Interior del salón de sesiones del Congreso en Palacio Nacional: 64×40 tiles para el salón y 30×20 para los pasillos y el archivo. Zonas:
+**Ubicación y mapa.** `escenas/niveles/nivel_03_congreso_1857/nivel_03_congreso_1857.tscn` **(a crear)**. Interior del salón de sesiones del Congreso en Palacio Nacional: 64×40 tiles para el salón y 30×20 para los pasillos y el archivo. Zonas:
 ```
  ┌─────────────── GALERÍA (público, de pie) ───────────────┐
  │  curules en semicírculo   ▒▒ BARRICADA ▒▒   curules     │
@@ -779,11 +779,11 @@ Es la ruta más corta y enseña poco. El diálogo de cierre de Hidalgo compensa 
 - `DebateHistorico`, el mismo componente del N1.
 - `MesaFabricacion` con su `RecetaFabricacion`.
 - Escena corta `cierre_oaxaca.tscn`.
-- **Pruebas:** `prueba_nivel2_rutas`, `prueba_nivel2_accesible` y `prueba_herramientas_unicas` (martillo ya obtenido → caja vacía y mesa apagada).
+- **Pruebas:** `prueba_nivel3_congreso_rutas`, `prueba_nivel3_congreso_accesible` y `prueba_herramientas_unicas` (martillo ya obtenido → caja vacía y mesa apagada).
 
-### 6.3 Nivel 3 — Guanajuato, 28 de septiembre de 1810 (la Alhóndiga)
+### 6.3 Nivel 4 — Guanajuato, 28 de septiembre de 1810 (la Alhóndiga)
 
-**Ubicación y mapa.** `escenas/niveles/nivel_03_alhondiga_granaditas/nivel_03_alhondiga_granaditas.tscn` **(a crear)**, de 120×72 tiles, **completamente distinto** del N1. Ciudad en cañada:
+**Ubicación y mapa.** `escenas/niveles/nivel_04_alhondiga_granaditas/nivel_04_alhondiga_granaditas.tscn` **(a crear)**, de 120×72 tiles, **completamente distinto** del N1. Ciudad en cañada:
 - Calles empedradas que suben en diagonal (la **Cuesta de Mendizábal**).
 - Casas de colores apretadas.
 - La **Alhóndiga** arriba: un gran cuadro de **cantera verdosa y rojiza**, con ventanas sólo en lo alto y la **puerta de madera con placas de hierro**.
@@ -867,16 +867,16 @@ Es la ruta más corta y enseña poco. El diálogo de cierre de Hidalgo compensa 
 - `ZonaFuego`: un `Area2D` con un `Timer` de daño periódico.
 - `Saboteador`: patrulla con `Path2D`/`PathFollow2D`.
 - Recetas en `MesaFabricacion` (la tea).
-- **Pruebas:** `prueba_nivel3_rutas` (victoria y las 3 derrotas) y `prueba_nivel3_accesible`.
+- **Pruebas:** `prueba_nivel4_alhondiga_rutas` (victoria y las 3 derrotas) y `prueba_nivel4_alhondiga_accesible`.
 
-### 6.4 Nivel 4 — Nacozari, Sonora, 1907
-`[Módulo en desarrollo externo]` — lo diseña y programa otro integrante. **Ya existe una primera versión** (commit `9ffe4bf`, 3-dic-2026). **Rediseño implementado (9-dic-2026):** pasa de corredor con temporizador a una **persecución a caballo** (12000 px, ~57 s, tren ×1.5, jinete 240 px/s frente a 200 del tren, cajas cada 500 px). La presión de vapor ya **no es un peligro**: baja sola y el jinete **aviva el fogón** para que el tren cruce El Seís; si llega a 0, el fuego alcanza la dinamita. Sin válvulas ni palanca (se quitaron para no contradecir la historia). HUD nuevo (barra de avance al centro, presión fina, objetivo de 3 s) y jinete/caballo reescalados (75/56 px). **Fidelidad histórica revisada el 9-dic-2026:** quién conduce y muere es Jesús García (epílogo), no el jugador. El diseño completo está en `docs/nivel_04_nacozari.md`. El contrato con el resto del juego **ya se cumple**:
-- **Escena:** `res://escenas/niveles/nivel_04_nacozari/nivel_04_nacozari_n4.tscn` **(existe)**, clase `NacozariLevel`, que hereda de `EventBase`.
+### 6.4 Nivel 2 — Nacozari, Sonora, 1907
+`[Módulo en desarrollo externo]` — lo diseña y programa otro integrante. **Ya existe una primera versión** (commit `9ffe4bf`, 3-dic-2026). **Rediseño implementado (9-dic-2026):** pasa de corredor con temporizador a una **persecución a caballo** (12000 px, ~57 s, tren ×1.5, jinete 240 px/s frente a 200 del tren, cajas cada 500 px). La presión de vapor ya **no es un peligro**: baja sola y el jinete **aviva el fogón** para que el tren cruce El Seís; si llega a 0, el fuego alcanza la dinamita. Sin válvulas ni palanca (se quitaron para no contradecir la historia). HUD nuevo (barra de avance al centro, presión fina, objetivo de 3 s) y jinete/caballo reescalados (75/56 px). **Fidelidad histórica revisada el 9-dic-2026:** quién conduce y muere es Jesús García (epílogo), no el jugador. El diseño completo está en `docs/nivel_02_nacozari.md`. El contrato con el resto del juego **ya se cumple**:
+- **Escena:** `res://escenas/niveles/nivel_02_nacozari/nivel_02_nacozari_n2.tscn` **(existe)**, clase `NacozariLevel`, que hereda de `EventBase`.
 - **Entrada:** hoy, `EntradaNivel4` en el mapa general, un arco de prototipo con acceso directo. En el mapa de México irá sobre Sonora, en (290, 93) px, y se desbloqueará con `is_pipila_saved`.
 - **Salida al ganar** (existe):
   - `GameManager.set_flag("is_nacozari_saved", true)`.
   - Regreso con `SceneTransition.change_scene(…, "AparicionDesdeNivel4")`.
-- **Pruebas:** `prueba_nivel4_nacozari` y `prueba_nivel4_accesible` **(existen y pasan)**.
+- **Pruebas:** `prueba_nivel2_nacozari` y `prueba_nivel2_nacozari_accesible` **(existen y pasan)**.
 - **Maletín:** si el nivel llega a usar o crear herramientas persistentes, las registra en `collected_unique_tools` y las agrega a la matriz de la sección 5.
 - **Aliado en el N5:** Jesús García, con la bonificación «ralentiza la propagación de anomalías».
 - **Pendiente de su autor:** verificar los datos históricos con fuentes institucionales (su documento lo indica) y reemplazar el arte provisional.
@@ -954,9 +954,9 @@ Sigue la estructura del proyecto (`AGENTS.md`, `docs/renombrado.md`).
 videojuego-historico/
 ├── escenas/niveles/
 │   ├── nivel_01_plaza_dolores/           (existe)
-│   ├── nivel_02_congreso_1857/           (a crear) + cierre_oaxaca.tscn
-│   ├── nivel_03_alhondiga_granaditas/    (a crear)
-│   ├── nivel_04_nacozari/                (módulo externo)
+│   ├── nivel_03_congreso_1857/           (a crear) + cierre_oaxaca.tscn
+│   ├── nivel_04_alhondiga_granaditas/    (a crear)
+│   ├── nivel_02_nacozari/                (módulo externo)
 │   └── nivel_05_convergencia/            (a crear)
 ├── escenas/mapa_general/                  (existe; se convierte en mapa de México + recuadro del Bajío)
 ├── escenas/interfaz/ficha_lugar/          (a crear) ficha previa al viaje

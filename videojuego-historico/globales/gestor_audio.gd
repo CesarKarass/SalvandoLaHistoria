@@ -6,11 +6,24 @@ const MUSIC_TRACKS := {
 	"menu": preload("res://sonido/musica/musica_menu.mp3"),
 	"mapa": preload("res://sonido/musica/mapa_mexico.ogg"),
 	"nivel_01": preload("res://sonido/musica/nivel_01_dolores.ogg"),
-	"nivel_02": preload("res://sonido/musica/nivel_02_congreso.ogg"),
-	"nivel_03": preload("res://sonido/musica/nivel_03_alhondiga.ogg"),
-	"nivel_04": preload("res://sonido/musica/nivel_04_nacozari.ogg"),
+	"nivel_02": preload("res://sonido/musica/nivel_02_nacozari.ogg"),
+	"nivel_03": preload("res://sonido/musica/nivel_03_congreso.ogg"),
+	"nivel_04": preload("res://sonido/musica/nivel_04_alhondiga.ogg"),
 	"nivel_05": preload("res://sonido/musica/nivel_05_convergencia.ogg"),
 }
+
+## Clave de música según el nombre de la escena (el orden importa).
+const MUSICA_POR_ESCENA: Array[Array] = [
+	["creditos", "nivel_05"],
+	["menu_principal", "menu"],
+	["mapa_general", "mapa"],
+	["mapa_bajio", "mapa"],
+	["nivel_01_plaza_dolores", "nivel_01"],
+	["nivel_02_nacozari", "nivel_02"],
+	["nivel_03_congreso_1857", "nivel_03"],
+	["nivel_04_alhondiga_granaditas", "nivel_04"],
+	["nivel_05_convergencia", "nivel_05"],
+]
 
 const EFFECTS := {
 	"ui_confirmar": preload("res://sonido/efectos/ui_confirmar.wav"),
@@ -149,32 +162,20 @@ func _apply_scene_audio(scene: Node) -> void:
 
 	# El nivel 3 y el 5 son escenarios en llamas; Nacozari usa viento y galope,
 	# no el antiguo loop de trenes, porque el jugador ahora recorre el camino a caballo.
-	if scene_path.contains("nivel_03_alhondiga_granaditas"):
+	if scene_path.contains("nivel_04_alhondiga_granaditas"):
 		play_loop("ambiente_fuego", "ambiente_nivel", -19.0)
-	elif scene_path.contains("nivel_04_nacozari"):
+	elif scene_path.contains("nivel_02_nacozari"):
 		play_loop("viento_desierto", "ambiente_nivel", -20.0)
 	elif scene_path.contains("nivel_05_convergencia"):
 		play_loop("ambiente_fuego", "ambiente_nivel", -21.0)
 
 
 func _music_key_for_scene(scene_path: String) -> String:
-	# El cierre continúa con la música de la Convergencia durante los créditos.
-	if scene_path.contains("creditos"):
-		return "nivel_05"
-	if scene_path.contains("menu_principal"):
-		return "menu"
-	if scene_path.contains("mapa_general") or scene_path.contains("mapa_bajio"):
-		return "mapa"
-	if scene_path.contains("nivel_01_plaza_dolores"):
-		return "nivel_01"
-	if scene_path.contains("nivel_02_congreso_1857"):
-		return "nivel_02"
-	if scene_path.contains("nivel_03_alhondiga_granaditas"):
-		return "nivel_03"
-	if scene_path.contains("nivel_04_nacozari"):
-		return "nivel_04"
-	if scene_path.contains("nivel_05_convergencia"):
-		return "nivel_05"
+	for par: Array in MUSICA_POR_ESCENA:
+		var patron: String = par[0]
+		var clave: String = par[1]
+		if scene_path.contains(patron):
+			return clave
 	return ""
 
 

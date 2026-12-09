@@ -1,12 +1,12 @@
 [gd_scene load_steps=12 format=3]
 
-[ext_resource type="Script" path="res://escenas/niveles/nivel_04_nacozari/nivel_04_nacozari_n4.gd" id="1_level"]
+[ext_resource type="Script" path="res://escenas/niveles/nivel_02_nacozari/nivel_02_nacozari_n2.gd" id="1_level"]
 [ext_resource type="Script" path="res://codigo/niveles/nacozari/corredor_lateral.gd" id="2_runner"]
 [ext_resource type="PackedScene" path="res://escenas/interfaz/nacozari/hud_nacozari_n4.tscn" id="3_hud"]
 [ext_resource type="PackedScene" path="res://escenas/interfaz/menus/menu_pausa.tscn" id="4_pause"]
 [ext_resource type="PackedScene" path="res://escenas/interfaz/controles_tactiles/controles_tactiles.tscn" id="5_touch"]
-[ext_resource type="PackedScene" path="res://escenas/niveles/nivel_04_nacozari/locomotora.tscn" id="6_loco"]
-[ext_resource type="PackedScene" path="res://escenas/niveles/nivel_04_nacozari/vagon_dinamita.tscn" id="7_vagon"]
+[ext_resource type="PackedScene" path="res://escenas/niveles/nivel_02_nacozari/locomotora.tscn" id="6_loco"]
+[ext_resource type="PackedScene" path="res://escenas/niveles/nivel_02_nacozari/vagon_dinamita.tscn" id="7_vagon"]
 [ext_resource type="Texture2D" path="res://arte/accest_n4/railtrack_v1.png" id="8_riel"]
 [ext_resource type="Texture2D" path="res://arte/decoracion/Oak_Tree.png" id="10_arbol"]
 

@@ -234,7 +234,33 @@ Después: «¡Victoria! Hidalgo está a salvo.» → mapa general.
 
 ---
 
-## Nivel 2 — Congreso Constituyente, Ciudad de México, 1857
+## Nivel 2 — Nacozari, Sonora, 7 de noviembre de 1907
+
+**Qué pasa.** Side-scroller: el tren de dinamita avanza por la vía superior y el
+estudiante galopa por el terraplén inferior montado a caballo. La locomotora
+pierde presión sola; hay que avivar el fogón (E) y saltar (ESPACIO) las cajas
+del camino. No hay temporizador: el reloj es la presión. Se gana cuando el tren
+cruza «El Seís» y se activa `is_nacozari_saved`.
+
+**Controles.** A/D para galopar · ESPACIO para saltar · E para avivar el fogón
+· Esc para pausar.
+
+**Victoria** — «¡NACOZARI SE SALVÓ!»
+
+- L: «Jesús García y José Romero sacaron el tren del pueblo.»
+- L: «La caldera estalló antes de llegar a terreno plano y Jesús murió.»
+- L: «Tú solo alcanzaste a verlo desde el camino.»
+
+**Derrota** — «¡EL FUEGO ALCANZÓ LA DINAMITA!»
+
+- L: «La locomotora perdió presión y se detuvo.»
+- L: «La dinamita del vagón estalló dentro del pueblo.»
+
+Botones: REINTENTAR / VOLVER AL MAPA.
+
+Botones: REINTENTAR / VOLVER AL MAPA.
+
+## Nivel 3 — Congreso Constituyente, Ciudad de México, 1857
 
 **Qué pasa.** El estudiante llega al Congreso el día en que debe jurarse la Constitución de 1857. Un oidor de la Real Audiencia —un juez del virreinato, fuera de su tiempo— ha levantado una barricada de mobiliario frente a la mesa de la presidencia y exige «obedecer a Su Majestad». Hay dos maneras de abrir el paso:
 
@@ -316,7 +342,7 @@ Diálogos que el guion pedía conectar y ya quedaron conectados (5-dic-2026): `g
 
 ---
 
-## Nivel 3 — Alhóndiga de Granaditas, Guanajuato, 28 de septiembre de 1810
+## Nivel 4 — Alhóndiga de Granaditas, Guanajuato, 28 de septiembre de 1810
 
 **Qué pasa.** Los insurgentes están a las puertas de la Alhóndiga y el Pípila se ofrece a quemar la puerta con una tea, pero necesita cubrirse la espalda. Un saboteador anacrónico (casco y extintor) apaga los fuegos y bloquea el paso. El jugador debe reunir tres materiales —**losa de piedra**, **brea** y **tea encendida**— y entregárselos al Pípila; después lo escolta por la cuesta cubriendo dos zonas de fuego: con la **trinchera** (pala) la del oeste y frenando al **saboteador** (cubeta) la del este. Si el Pípila sube con las dos zonas cubiertas, gana; si recibe demasiado daño o se le entrega un objeto incorrecto, pierde. Bandera de victoria: `is_pipila_saved`. Aquí sí hay cuenta atrás (240 s).
 
@@ -403,33 +429,6 @@ Mensajes de sistema: «Necesitas una palanca; o pídele ayuda al barretero», «
 Este nivel no tiene opciones de diálogo: todo se resuelve con objetos y acciones.
 
 ---
-
-## Nivel 4 — Nacozari, Sonora, 7 de noviembre de 1907
-
-**Qué pasa.** Side-scroller: el tren de dinamita avanza por la vía superior y el
-estudiante galopa por el terraplén inferior montado a caballo. La caldera sube
-sola; hay que disparar (E) a la válvula iluminada para aliviar presión, saltar
-(ESPACIO) y romper (I) los barriles del camino. No hay temporizador: el reloj es
-la presión. Se gana al cruzar «El Seis» con la caldera por debajo de 100 y se
-activa `is_nacozari_saved`.
-
-**Controles.** A/D para galopar · ESPACIO para saltar · E para disparar a la
-válvula iluminada · I para romper el barril más cercano · Esc para pausar.
-
-**Victoria** — «¡NACOZARI ESTÁ A SALVO!»
-
-- L: «El tren cruzó el límite del pueblo.»
-- L: «José Romero pudo saltar antes de la explosión.»
-
-**Derrota en la zona urbana** — «¡LA CALDERA REVENTÓ!»
-
-- L: «La presión llegó al límite dentro de la zona urbana.»
-
-**Derrota antes de El Seis** — «¡NO SE ALCANZÓ EL SEIS!»
-
-- L: «El tren salió del caserío, pero la presión no bajó a tiempo.»
-
-Botones: REINTENTAR / VOLVER AL MAPA.
 
 ## Nivel 5 — La Plaza de la Convergencia (cierre)
 
@@ -556,9 +555,9 @@ Al resolver las tres, la fuente-portal abre el regreso y el juego pasa a la pant
 | Bandera | Se pone en | Desbloquea |
 |---|---|---|
 | `is_hidalgo_saved` | Victoria del Nivel 1 | Nivel 2 en el mapa; aliado Hidalgo en el N5 |
-| `is_juarez_constitution_done` | Victoria del Nivel 2 | Nivel 3 en el mapa; aliado Juárez |
-| `is_pipila_saved` | Victoria del Nivel 3 | Nivel 4 en el mapa; aliado Pípila |
-| `is_nacozari_saved` | Victoria del Nivel 4 | Nivel 5 en el mapa; aliado Jesús García |
+| `is_juarez_constitution_done` | Victoria del Nivel 3 | Nivel 4 en el mapa; aliado Juárez |
+| `is_pipila_saved` | Victoria del Nivel 4 | Nivel 5 en el mapa; aliado Pípila |
+| `is_nacozari_saved` | Victoria del Nivel 2 | Nivel 3 en el mapa; aliado Jesús García |
 | `juego_terminado` | Victoria del Nivel 5 | Créditos |
 | `pista_fecha`, `pista_conspiracion`, `pista_domingo` | Nivel 1 (Allende, Aldama, Sacristán) | Abren el debate con Villa |
 | `met_hidalgo`, `consejo_bolsa`, `consejo_mapa`, `consejo_discurso` | Diálogo de consejo (solo pruebas) | — |

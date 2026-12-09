@@ -9,9 +9,9 @@ const TAMANO_MAPA := Vector2(960.0, 544.0)
 const RUTA_FICHAS := "res://datos/mapa/fichas"
 const ARCHIVOS_FICHAS: Array[String] = [
 	"01_dolores_1810.tres",
-	"02_congreso_1857.tres",
-	"03_alhondiga_1810.tres",
-	"04_nacozari_1907.tres",
+	"02_nacozari_1907.tres",
+	"03_congreso_1857.tres",
+	"04_alhondiga_1810.tres",
 	"05_convergencia.tres",
 	"06_region_bajio.tres",
 ]

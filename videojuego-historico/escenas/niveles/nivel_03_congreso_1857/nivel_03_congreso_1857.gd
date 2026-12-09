@@ -15,7 +15,7 @@ extends EventBase
 const CAPA_INTERACCION := 4
 const BANDERA_VICTORIA := "is_juarez_constitution_done"
 const MAPA_GENERAL := "res://escenas/mapa_general/mapa_general.tscn"
-const APARICION_REGRESO := "AparicionDesdeNivel2"
+const APARICION_REGRESO := "AparicionDesdeNivel3"
 
 const ESCENA_PICKUP := "res://escenas/objetos/objeto_recogible.tscn"
 const ESCENA_BARRICADA := "res://escenas/objetos/barricada_nivel2.tscn"

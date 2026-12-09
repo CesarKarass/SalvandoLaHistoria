@@ -3,7 +3,7 @@ extends Node2D
 ## el jinete, el tren y las válvulas estén dentro del mundo de 7200 px y que la
 ## cámara siga al jinete con zoom entero 2.
 
-const LEVEL_PATH: String = "res://escenas/niveles/nivel_04_nacozari/nivel_04_nacozari_n4.tscn"
+const LEVEL_PATH: String = "res://escenas/niveles/nivel_02_nacozari/nivel_02_nacozari_n2.tscn"
 const MAP_PATH: String = "res://escenas/mapa_general/mapa_general.tscn"
 const LIMITES := Rect2(0, 0, 12000, 270)
 
@@ -27,9 +27,9 @@ func _run() -> void:
 	var map_root: Node2D = (load(MAP_PATH) as PackedScene).instantiate() as Node2D
 	add_child(map_root)
 	await _wait_frames()
-	var marcador := map_root.find_child("Marcador_nivel_4", true, false) as MarcadorNivel
+	var marcador := map_root.find_child("Marcador_nivel_2", true, false) as MarcadorNivel
 	var return_marker := map_root.get_node_or_null(
-		"PuntosDeAparicion/AparicionDesdeNivel4"
+		"PuntosDeAparicion/AparicionDesdeNivel2"
 	) as Marker2D
 	results.append("marcador_nacozari=" + str(marcador != null and marcador.ficha != null
 			and marcador.ficha.escena == LEVEL_PATH))

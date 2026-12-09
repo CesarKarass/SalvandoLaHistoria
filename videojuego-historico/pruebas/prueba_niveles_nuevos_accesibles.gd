@@ -15,9 +15,9 @@ const CAPA_MUROS := 2
 const TAMANO_NIVEL_1 := Vector2i(172, 96)
 
 const NIVELES: Dictionary = {
-	"nivel2": "res://escenas/niveles/nivel_02_congreso_1857/nivel_02_congreso_1857.tscn",
+	"nivel2": "res://escenas/niveles/nivel_03_congreso_1857/nivel_03_congreso_1857.tscn",
 	"nivel3":
-	"res://escenas/niveles/nivel_03_alhondiga_granaditas/nivel_03_alhondiga_granaditas.tscn",
+	"res://escenas/niveles/nivel_04_alhondiga_granaditas/nivel_04_alhondiga_granaditas.tscn",
 	"nivel5": "res://escenas/niveles/nivel_05_convergencia/nivel_05_convergencia.tscn",
 }
 ## Niveles que usan el temporizador del evento a propósito (Nivel 3: 240 s,

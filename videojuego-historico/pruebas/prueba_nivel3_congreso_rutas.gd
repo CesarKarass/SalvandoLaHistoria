@@ -6,9 +6,9 @@ extends Node2D
 ##   Ruta 2 — 8 documentos clasificados en las columnas (el que va mal no se
 ##            consume) y simulación del debate ganado.
 ## Cierre: `win()` deja `is_juarez_constitution_done`.
-## Ejecuta: godot --headless --path <proyecto> res://pruebas/prueba_nivel2_rutas.tscn
+## Ejecuta: godot --headless --path <proyecto> res://pruebas/prueba_nivel3_congreso_rutas.tscn
 
-const ESCENA := "res://escenas/niveles/nivel_02_congreso_1857/nivel_02_congreso_1857.tscn"
+const ESCENA := "res://escenas/niveles/nivel_03_congreso_1857/nivel_03_congreso_1857.tscn"
 const MARTILLO := "res://datos/objetos/martillo.tres"
 const RUTA_DOCS := "res://datos/objetos/nivel2/"
 

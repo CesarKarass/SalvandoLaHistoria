@@ -19,7 +19,7 @@ const CAPA_INTERACCION := 4
 const ARTE_HIDALGO := "res://arte/personajes/npc/hidalgo.png"
 const BANDERA_VICTORIA := "is_pipila_saved"
 const MAPA_GENERAL := "res://escenas/mapa_general/mapa_general.tscn"
-const APARICION_REGRESO := "AparicionDesdeNivel3"
+const APARICION_REGRESO := "AparicionDesdeNivel4"
 
 const ESCENA_PICKUP := "res://escenas/objetos/objeto_recogible.tscn"
 const RUTA_OBJETOS := "res://datos/objetos/nivel3/"

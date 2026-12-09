@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3]
 
-[ext_resource type="Script" path="res://pruebas/prueba_nivel3_accesible.gd" id="1_prueba"]
+[ext_resource type="Script" path="res://pruebas/prueba_nivel4_alhondiga_accesible.gd" id="1_prueba"]
 
 [node name="PruebaNivel3Accesible" type="Node2D"]
 script = ExtResource("1_prueba")

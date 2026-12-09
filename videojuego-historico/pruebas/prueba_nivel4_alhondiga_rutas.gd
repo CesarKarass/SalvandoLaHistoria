@@ -7,10 +7,10 @@ extends Node2D
 ##   - Sin los 3 materiales el Pípila no sube; con ellos sí.
 ##   - Un objeto incorrecto (cubeta) provoca derrota.
 ##   - Si el Pípila cae, derrota; si llega, victoria y bandera.
-## Ejecuta: godot --headless --path <proyecto> res://pruebas/prueba_nivel3_rutas.tscn
+## Ejecuta: godot --headless --path <proyecto> res://pruebas/prueba_nivel4_alhondiga_rutas.tscn
 
 const ESCENA := (
-	"res://escenas/niveles/nivel_03_alhondiga_granaditas/" + "nivel_03_alhondiga_granaditas.tscn"
+	"res://escenas/niveles/nivel_04_alhondiga_granaditas/" + "nivel_04_alhondiga_granaditas.tscn"
 )
 const RUTA_MATERIALES := "res://datos/objetos/nivel3/"
 

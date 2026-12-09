@@ -32,11 +32,11 @@ Desde la terminal, con el Flatpak:
 flatpak run org.godotengine.Godot --path videojuego-historico
 ```
 
-## Nivel 4: Nacozari (prototipo)
+## Nivel 2: Nacozari (persecución a caballo)
 
-El Nivel 4 se puede iniciar desde el arco provisional **«Nacozari · Nivel 4»** del mapa general. También se puede ejecutar directamente abriendo `res://escenas/niveles/nivel_04_nacozari/nivel_04_nacozari_n4.tscn` en Godot. La mecánica y los controles están descritos en [`docs/nivel_04_nacozari.md`](docs/nivel_04_nacozari.md).
+El Nivel 2 se puede iniciar desde la ficha **«Nacozari de 1907»** del mapa general. También se puede ejecutar directamente abriendo `res://escenas/niveles/nivel_02_nacozari/nivel_02_nacozari_n2.tscn` en Godot. La mecánica y los controles están descritos en [`docs/nivel_02_nacozari.md`](docs/nivel_02_nacozari.md).
 
-Controles: A/D o flechas para correr, Espacio para saltar, E para disparar a la válvula activa e I para destruir obstáculos. En pantalla táctil se muestran controles dedicados. El arte de este nivel es provisional y se dibuja mediante GDScript.
+Controles: A/D o flechas para galopar, Espacio para saltar las cajas y E para avivar el fogón (la presión baja sola; si llega a cero, el fuego alcanza la dinamita). En pantalla táctil: joystick, **Salta** y **Palear**.
 
 ## Cómo correr las pruebas
 

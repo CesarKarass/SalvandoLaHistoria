@@ -41,19 +41,20 @@ func _run() -> void:
 	results.append("n5_cerrado=" + str(not Desbloqueos.esta_desbloqueada(fichas.get("nivel_5"))))
 	results.append("n2_con_motivo=" + str(not Desbloqueos.motivo(fichas.get("nivel_2")).is_empty()))
 
-	# Tras el Nivel 1 se abre Nacozari: es el Nivel 2 del recorrido.
+	# Tras el Nivel 1 se abre Nacozari, que es el Nivel 2 del recorrido.
 	GameManager.set_flag("is_hidalgo_saved")
-	results.append("n4_nacozari_abierto=" + str(Desbloqueos.esta_desbloqueada(fichas.get("nivel_4"))))
-	results.append("n2_sigue_cerrado=" + str(not Desbloqueos.esta_desbloqueada(fichas.get("nivel_2"))))
+	results.append("n2_nacozari_abierto=" + str(Desbloqueos.esta_desbloqueada(fichas.get("nivel_2"))))
+	results.append("n4_sigue_cerrado=" + str(not Desbloqueos.esta_desbloqueada(fichas.get("nivel_4"))))
 	results.append("n3_sigue_cerrado=" + str(not Desbloqueos.esta_desbloqueada(fichas.get("nivel_3"))))
 
-	# Al salvar Nacozari se abre el Congreso de 1857.
+	# Al salvar Nacozari se abre el Congreso de 1857 (ficha nivel_4).
 	GameManager.set_flag("is_nacozari_saved")
-	results.append("n2_abierto=" + str(Desbloqueos.esta_desbloqueada(fichas.get("nivel_2"))))
+	results.append("n4_congreso_abierto=" + str(Desbloqueos.esta_desbloqueada(fichas.get("nivel_4"))))
 	results.append("n3_sigue_cerrado=" + str(not Desbloqueos.esta_desbloqueada(fichas.get("nivel_3"))))
 
+	# Al terminar el Congreso se abre la Alhóndiga (ficha nivel_3).
 	GameManager.set_flag("is_juarez_constitution_done")
-	results.append("n3_abierto=" + str(Desbloqueos.esta_desbloqueada(fichas.get("nivel_3"))))
+	results.append("n3_alhondiga_abierto=" + str(Desbloqueos.esta_desbloqueada(fichas.get("nivel_3"))))
 	results.append("n5_sigue_cerrado=" + str(not Desbloqueos.esta_desbloqueada(fichas.get("nivel_5"))))
 
 	GameManager.set_flag("is_pipila_saved")

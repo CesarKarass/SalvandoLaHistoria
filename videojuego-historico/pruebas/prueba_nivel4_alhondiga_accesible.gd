@@ -1,11 +1,11 @@
 extends Node2D
 ## Comprueba que el contenido del Nivel 3 (Alhóndiga) cae dentro del mapa,
 ## no dentro de un muro, y que la ruta del Pípila empieza y termina en el mapa.
-## Ejecuta: godot --headless --path <proyecto> res://pruebas/prueba_nivel3_accesible.tscn
+## Ejecuta: godot --headless --path <proyecto> res://pruebas/prueba_nivel4_alhondiga_accesible.tscn
 
 const ESCENA := (
-	"res://escenas/niveles/nivel_03_alhondiga_granaditas/"
-	+ "nivel_03_alhondiga_granaditas.tscn"
+	"res://escenas/niveles/nivel_04_alhondiga_granaditas/"
+	+ "nivel_04_alhondiga_granaditas.tscn"
 )
 const LIMITES := Rect2(0, 0, 2944, 1792)
 

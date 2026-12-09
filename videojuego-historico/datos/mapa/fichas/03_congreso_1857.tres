@@ -5,12 +5,12 @@
 
 [resource]
 script = ExtResource("1_ficha")
-nivel_id = "nivel_2"
+nivel_id = "nivel_3"
 nombre = "Congreso de 1857"
 fecha = "Ciudad de México · 5 de febrero de 1857"
 contexto = "Tras la caída de Santa Anna, el Congreso Constituyente debate en Palacio Nacional una constitución liberal: separa la Iglesia del Estado, prohíbe los fueros y reconoce la libertad de enseñanza."
 imagen = ExtResource("2_img")
-escena = "res://escenas/niveles/nivel_02_congreso_1857/nivel_02_congreso_1857.tscn"
+escena = "res://escenas/niveles/nivel_03_congreso_1857/nivel_03_congreso_1857.tscn"
 spawn_id = "AparicionInicial"
 accion = "Viajar"
 requisito = "is_nacozari_saved"

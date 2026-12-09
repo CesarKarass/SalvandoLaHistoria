@@ -5,12 +5,12 @@
 
 [resource]
 script = ExtResource("1_ficha")
-nivel_id = "nivel_3"
+nivel_id = "nivel_4"
 nombre = "Alhóndiga de Granaditas"
 fecha = "Guanajuato · 28 de septiembre de 1810"
 contexto = "Las tropas insurgentes toman la Alhóndiga de Granaditas. El «Pipila», con una losa a la espalda, prende fuego a la puerta y abre paso al ejército de Hidalgo."
 imagen = ExtResource("2_img")
-escena = "res://escenas/niveles/nivel_03_alhondiga_granaditas/nivel_03_alhondiga_granaditas.tscn"
+escena = "res://escenas/niveles/nivel_04_alhondiga_granaditas/nivel_04_alhondiga_granaditas.tscn"
 spawn_id = "AparicionInicial"
 accion = "Viajar"
 requisito = "is_juarez_constitution_done"

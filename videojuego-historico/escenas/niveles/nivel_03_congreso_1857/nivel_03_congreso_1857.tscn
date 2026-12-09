@@ -1,6 +1,6 @@
 [gd_scene format=4]
 
-[ext_resource type="Script" path="res://escenas/niveles/nivel_02_congreso_1857/nivel_02_congreso_1857.gd" id="1_3ppnh"]
+[ext_resource type="Script" path="res://escenas/niveles/nivel_03_congreso_1857/nivel_03_congreso_1857.gd" id="1_3ppnh"]
 [ext_resource type="TileSet" path="res://arte/tilesets/tileset_niveles.tres" id="2_imxqk"]
 [ext_resource type="PackedScene" path="res://escenas/personajes/jugador/jugador.tscn" id="3_v5blt"]
 [ext_resource type="Script" path="res://codigo/personajes/jugador.gd" id="4_ld5fy"]

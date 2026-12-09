@@ -81,13 +81,13 @@ position = Vector2(500, 430)
 [node name="AparicionDesdeNivel1" type="Marker2D" parent="PuntosDeAparicion" unique_id=626209135]
 position = Vector2(500, 400)
 
-[node name="AparicionDesdeNivel2" type="Marker2D" parent="PuntosDeAparicion" unique_id=872420142]
+[node name="AparicionDesdeNivel3" type="Marker2D" parent="PuntosDeAparicion" unique_id=872420142]
 position = Vector2(547, 415)
 
-[node name="AparicionDesdeNivel3" type="Marker2D" parent="PuntosDeAparicion" unique_id=1737669353]
+[node name="AparicionDesdeNivel4" type="Marker2D" parent="PuntosDeAparicion" unique_id=1737669353]
 position = Vector2(500, 400)
 
-[node name="AparicionDesdeNivel4" type="Marker2D" parent="PuntosDeAparicion" unique_id=136616034]
+[node name="AparicionDesdeNivel2" type="Marker2D" parent="PuntosDeAparicion" unique_id=136616034]
 position = Vector2(290, 120)
 
 [node name="AparicionDesdeNivel5" type="Marker2D" parent="PuntosDeAparicion" unique_id=329171542]

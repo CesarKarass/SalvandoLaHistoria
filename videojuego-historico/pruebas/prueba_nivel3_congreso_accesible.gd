@@ -1,9 +1,9 @@
 extends Node2D
 ## Comprueba que el contenido del Nivel 2 (documentos, columnas, mesa,
 ## personajes y bloques) cae dentro del mapa y no dentro de un muro.
-## Ejecuta: godot --headless --path <proyecto> res://pruebas/prueba_nivel2_accesible.tscn
+## Ejecuta: godot --headless --path <proyecto> res://pruebas/prueba_nivel3_congreso_accesible.tscn
 
-const ESCENA := "res://escenas/niveles/nivel_02_congreso_1857/nivel_02_congreso_1857.tscn"
+const ESCENA := "res://escenas/niveles/nivel_03_congreso_1857/nivel_03_congreso_1857.tscn"
 const LIMITES := Rect2(0, 0, 2816, 1664)
 
 var _resultados: PackedStringArray = []

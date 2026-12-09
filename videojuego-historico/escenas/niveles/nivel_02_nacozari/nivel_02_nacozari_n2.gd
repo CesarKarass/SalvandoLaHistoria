@@ -8,9 +8,9 @@ extends EventBase
 ## si el tren cruza El Seís, Nacozari se salvó (como en la historia real, quien
 ## condujo la locomotora fue Jesús García).
 
-const SCENE_PATH: String = "res://escenas/niveles/nivel_04_nacozari/nivel_04_nacozari_n4.tscn"
+const SCENE_PATH: String = "res://escenas/niveles/nivel_02_nacozari/nivel_02_nacozari_n2.tscn"
 const OVERWORLD_PATH: String = "res://escenas/mapa_general/mapa_general.tscn"
-const SPAWN_REGRESO: String = "AparicionDesdeNivel4"
+const SPAWN_REGRESO: String = "AparicionDesdeNivel2"
 
 const MUNDO_ANCHO: float = 12000.0
 const META_X: float = 11400.0

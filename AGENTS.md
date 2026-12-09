@@ -10,8 +10,8 @@ No crear un `CLAUDE.md` ni otro archivo de reglas aparte: este es el único. Reg
 | Carpeta | Qué guarda |
 |---|---|
 | `escenas/niveles/nivel_01_plaza_dolores/` | Nivel 1 (escena y su script) |
-| `escenas/niveles/nivel_02_congreso_1857/`, `nivel_03_alhondiga_granaditas/`, `nivel_05_convergencia/` | Niveles 2, 3 y 5: mapas generados con `herramientas/construir_mapas_niveles.gd` (no editar la escena a mano); el contenido de cada uno lo arma su script en runtime |
-| `escenas/niveles/nivel_04_nacozari/` | Nivel 4 |
+| `escenas/niveles/nivel_03_congreso_1857/`, `nivel_04_alhondiga_granaditas/`, `nivel_05_convergencia/` | Niveles 3, 4 y 5: mapas generados con `herramientas/construir_mapas_niveles.gd` (no editar la escena a mano); el contenido de cada uno lo arma su script en runtime |
+| `escenas/niveles/nivel_02_nacozari/` | Nivel 2 (persecución a caballo; arte propio, no lo genera el constructor) |
 | `escenas/mapa_general/` | Mapa general (overworld) y su terreno |
 | `escenas/personajes/{jugador,npc}/` | Escenas del jugador y del NPC base |
 | `escenas/objetos/` | Objeto recogible |

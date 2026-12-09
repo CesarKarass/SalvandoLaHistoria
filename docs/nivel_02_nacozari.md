@@ -1,10 +1,8 @@
-# Nivel 4 — La locomotora en llamas (Nacozari, 7 de noviembre de 1907)
+# Nivel 2 — La locomotora en llamas (Nacozari, 7 de noviembre de 1907)
 
-> **Ojo con el número:** por el reordenamiento del recorrido (8-dic-2026) este
-> nivel es el **segundo** que juega el jugador (N1 Dolores → **N2 Nacozari** →
-> N3 Congreso → N4 Alhóndiga → N5 Convergencia). La carpeta y el `nivel_id`
-> siguen diciendo `nivel_04_nacozari` para no romper escenas, pruebas ni
-> guardados.
+> **Recorrido:** N1 Dolores → **N2 Nacozari** → N3 Congreso → N4 Alhóndiga →
+> N5 Convergencia. Desde el 9-dic-2026 la carpeta, la escena, el `nivel_id` y
+> la música dicen `nivel_02`; las banderas de guardado no cambiaron.
 
 **Persecución lateral a caballo.** El estudiante sale **detrás del tren** en el
 patio de la estación y galopa a su lado **avivando el fogón**: la locomotora
@@ -90,10 +88,10 @@ Detalle y fechas de consulta en `docs/fuentes_historicas.md`.
 
 ## Archivos
 
-- Escena: `escenas/niveles/nivel_04_nacozari/nivel_04_nacozari_n4.tscn`
-- Lógica: `escenas/niveles/nivel_04_nacozari/nivel_04_nacozari_n4.gd` (`NacozariLevel extends EventBase`)
+- Escena: `escenas/niveles/nivel_02_nacozari/nivel_02_nacozari_n2.tscn`
+- Lógica: `escenas/niveles/nivel_02_nacozari/nivel_02_nacozari_n2.gd` (`NacozariLevel extends EventBase`)
 - Jinete: `codigo/niveles/nacozari/corredor_lateral.gd` (`SideRunner`)
-- Tren: `escenas/niveles/nivel_04_nacozari/locomotora.tscn` + `vagon_dinamita.tscn`
+- Tren: `escenas/niveles/nivel_02_nacozari/locomotora.tscn` + `vagon_dinamita.tscn`
 - HUD: `escenas/interfaz/nacozari/hud_nacozari_n4.tscn` + `codigo/interfaz/nacozari/hud_nacozari_n4.gd`
 - Cajas: `codigo/niveles/nacozari/obstaculo_lateral.gd`
 
@@ -113,7 +111,7 @@ Detalle y fechas de consulta en `docs/fuentes_historicas.md`.
 
 ## Pruebas
 
-- `pruebas/prueba_nivel4_nacozari.gd`: jinete montado, presión que baja, palear,
+- `pruebas/prueba_nivel2_nacozari.gd`: jinete montado, presión que baja, palear,
   cajas, frenado sin presión, derrota a presión 0 y victoria al cruzar El Seís.
-- `pruebas/prueba_nivel4_accesible.gd`: entrada desde el mapa, jinete/tren/cajas
+- `pruebas/prueba_nivel2_nacozari_accesible.gd`: entrada desde el mapa, jinete/tren/cajas
   dentro del mundo y cámara con zoom entero 2.

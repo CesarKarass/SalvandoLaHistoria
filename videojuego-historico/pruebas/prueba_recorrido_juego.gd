@@ -17,9 +17,9 @@ const BAJIO := "res://escenas/mapa_general/mapa_bajio.tscn"
 const ARTE_MAPA := "res://arte/mapa/mapa_mexico.png"
 const NIVELES: Array[String] = [
 	"res://escenas/niveles/nivel_01_plaza_dolores/nivel_01_plaza_dolores.tscn",
-	"res://escenas/niveles/nivel_02_congreso_1857/nivel_02_congreso_1857.tscn",
-	"res://escenas/niveles/nivel_03_alhondiga_granaditas/nivel_03_alhondiga_granaditas.tscn",
-	"res://escenas/niveles/nivel_04_nacozari/nivel_04_nacozari_n4.tscn",
+	"res://escenas/niveles/nivel_03_congreso_1857/nivel_03_congreso_1857.tscn",
+	"res://escenas/niveles/nivel_04_alhondiga_granaditas/nivel_04_alhondiga_granaditas.tscn",
+	"res://escenas/niveles/nivel_02_nacozari/nivel_02_nacozari_n2.tscn",
 	"res://escenas/niveles/nivel_05_convergencia/nivel_05_convergencia.tscn",
 ]
 ## Regresos al mapa que hacen los scripts de nivel con change_scene().
@@ -34,8 +34,8 @@ const REGRESOS: Array[String] = [
 const CAPA_INTERACCION := 4
 ## Niveles cuyo arte provisional ya se dibuja (herramientas/generar_arte_provisional.gd).
 const CON_ARTE: Array[String] = [
-	"nivel_02_congreso_1857",
-	"nivel_03_alhondiga_granaditas",
+	"nivel_03_congreso_1857",
+	"nivel_04_alhondiga_granaditas",
 	"nivel_05_convergencia",
 ]
 const CAPA_MUROS := 2

@@ -99,7 +99,7 @@ Para no repetir el trabajo, `herramientas/convertir_edificios_pintados.gd` (Edit
 
 | Qué | Script | Para cambiarlo |
 |---|---|---|
-| Nivel 4 (Nacozari): paisaje, camino, tren, obstáculos, proyectiles, jinete y HUD | `codigo/niveles/nacozari/*.gd`, `escenas/niveles/nivel_04_nacozari/nivel_04_nacozari_n4.gd`, `codigo/interfaz/nacozari/hud_nacozari_n4.gd` (Cesar Karass) | Ya usa `Sprite2D`/`AnimatedSprite2D` con los packs de `arte/accest_n4` y `arte/` |
+| Nivel 4 (Nacozari): paisaje, camino, tren, obstáculos, proyectiles, jinete y HUD | `codigo/niveles/nacozari/*.gd`, `escenas/niveles/nivel_02_nacozari/nivel_02_nacozari_n2.gd`, `codigo/interfaz/nacozari/hud_nacozari_n4.gd` (Cesar Karass) | Ya usa `Sprite2D`/`AnimatedSprite2D` con los packs de `arte/accest_n4` y `arte/` |
 | Zonas de fuego del Nivel 3 (el área translúcida; la fogata ya es PNG) | `codigo/niveles/zona_fuego.gd` | Es un indicador de juego; se puede dejar |
 | Botones táctiles, joystick y botones del menú | `codigo/interfaz/boton_tactil.gd`, `joystick_flotante.gd`, `boton_menu.gd` | `boton_menu.gd` usa el arte del menú; los táctiles se dibujan con círculos |
 | Cuadrícula del maletín | `codigo/maletin/cuadricula_maletin.gd` | Celdas dibujadas; los objetos usan su `icon` |

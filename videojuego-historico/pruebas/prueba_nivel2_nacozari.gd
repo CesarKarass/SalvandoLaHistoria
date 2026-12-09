@@ -4,7 +4,7 @@ extends Node
 ## llega a cero y victoria cuando el tren cruza El Seís.
 
 const LEVEL_SCENE: PackedScene = preload(
-	"res://escenas/niveles/nivel_04_nacozari/nivel_04_nacozari_n4.tscn"
+	"res://escenas/niveles/nivel_02_nacozari/nivel_02_nacozari_n2.tscn"
 )
 
 

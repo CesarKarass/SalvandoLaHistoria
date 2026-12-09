@@ -20,13 +20,13 @@ func _initialize() -> void:
 	var resultados: Array[String] = ["tileset=%s" % ("OK" if err == OK else str(err))]
 	resultados.append(
 		_guardar(
-			_nivel_2(), "res://escenas/niveles/nivel_02_congreso_1857/nivel_02_congreso_1857.tscn"
+			_nivel_2(), "res://escenas/niveles/nivel_03_congreso_1857/nivel_03_congreso_1857.tscn"
 		)
 	)
 	resultados.append(
 		_guardar(
 			_nivel_3(),
-			"res://escenas/niveles/nivel_03_alhondiga_granaditas/nivel_03_alhondiga_granaditas.tscn"
+			"res://escenas/niveles/nivel_04_alhondiga_granaditas/nivel_04_alhondiga_granaditas.tscn"
 		)
 	)
 	resultados.append(
@@ -46,7 +46,7 @@ func _nivel_2() -> Node2D:
 	const ALTO := 104
 	_nueva_escena(
 		"Nivel02Congreso1857",
-		"res://escenas/niveles/nivel_02_congreso_1857/nivel_02_congreso_1857.gd",
+		"res://escenas/niveles/nivel_03_congreso_1857/nivel_03_congreso_1857.gd",
 		ANCHO,
 		ALTO,
 		Vector2i(88, 96),
@@ -291,7 +291,7 @@ func _nivel_3() -> Node2D:
 	const ALTO := 112
 	_nueva_escena(
 		"Nivel03AlhondigaGranaditas",
-		"res://escenas/niveles/nivel_03_alhondiga_granaditas/nivel_03_alhondiga_granaditas.gd",
+		"res://escenas/niveles/nivel_04_alhondiga_granaditas/nivel_04_alhondiga_granaditas.gd",
 		ANCHO,
 		ALTO,
 		Vector2i(33, 106),

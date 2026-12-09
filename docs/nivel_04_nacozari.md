@@ -29,9 +29,9 @@ que la locomotora.
 
 | Tema | Decisión |
 |---|---|
-| Recorrido | **7200 px** de mundo, ~**47 s** a velocidad media |
-| Velocidad del jinete | **150 px/s** (galope) |
-| Velocidad del tren | **122 px/s** (sale antes, se deja alcanzar) |
+| Recorrido | **12000 px** de mundo, ~**47 s** a velocidad media |
+| Velocidad del jinete | **240 px/s** (galope) |
+| Velocidad del tren | **200 px/s** (sale antes, se deja alcanzar) |
 | Tamaño del tren | **×1.5** del actual (`scale` 0.5 → **0.75**): el vagón pasa de 64 a **96 px** de alto en pantalla |
 | Ruedas | giran siempre; la locomotora lleva el émbolo animado |
 | Válvulas | **3** (vagón 2, vagón 1 y locomotora), una iluminada a la vez |

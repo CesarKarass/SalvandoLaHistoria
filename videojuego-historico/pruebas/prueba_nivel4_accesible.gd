@@ -5,7 +5,7 @@ extends Node2D
 
 const LEVEL_PATH: String = "res://escenas/niveles/nivel_04_nacozari/nivel_04_nacozari_n4.tscn"
 const MAP_PATH: String = "res://escenas/mapa_general/mapa_general.tscn"
-const LIMITES := Rect2(0, 0, 7200, 270)
+const LIMITES := Rect2(0, 0, 12000, 270)
 
 
 func _ready() -> void:

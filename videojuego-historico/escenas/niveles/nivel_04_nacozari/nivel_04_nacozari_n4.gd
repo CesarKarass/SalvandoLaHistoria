@@ -11,34 +11,36 @@ const SCENE_PATH: String = "res://escenas/niveles/nivel_04_nacozari/nivel_04_nac
 const OVERWORLD_PATH: String = "res://escenas/mapa_general/mapa_general.tscn"
 const SPAWN_REGRESO: String = "AparicionDesdeNivel4"
 
-const MUNDO_ANCHO: float = 7200.0
-const META_X: float = 6600.0
+const MUNDO_ANCHO: float = 12000.0
+const META_X: float = 11400.0
 const TREN_INICIO_X: float = 520.0
-const TREN_VELOCIDAD: float = 122.0
-const JINETE_VELOCIDAD: float = 150.0
+const TREN_VELOCIDAD: float = 200.0
+const JINETE_VELOCIDAD: float = 240.0
 const URBAN_START: float = 34.0
 const URBAN_END: float = 74.0
 const NUM_VALVULAS: int = 3
-const VALVE_ALIVIO: float = 18.0
+const VALVE_ALIVIO: float = 22.0
 const VALVE_ALCANCE: float = 230.0
 const VALVE_CALOR: float = 3.2
 const VALVE_REPOSO: float = 2.4
 const CAJA_DANO: float = 8.0
 const CAJA_ALCANCE: float = 60.0
-const ALTURA_TREN: float = 152.0
+const ALTURA_TREN: float = 176.0
 const ALTURA_RIELES: float = 176.0
 const VALVULA_OFFSETS: Array[Vector2] = [
 	Vector2(-192.0, 0.0), Vector2(-96.0, 0.0), Vector2(0.0, 0.0)
 ]
 const CAJAS_X: Array[float] = [
-	1250.0, 1720.0, 2200.0, 2680.0, 3150.0, 3630.0, 4100.0, 4580.0, 5060.0,
-	5530.0, 6010.0, 6480.0
+	1600.0, 2100.0, 2600.0, 3100.0, 3600.0, 4100.0, 4600.0, 5100.0, 5600.0,
+	6100.0, 6600.0, 7100.0, 7600.0, 8100.0, 8600.0, 9100.0, 9600.0, 10100.0,
+	10600.0, 11100.0
 ]
 const ARBOL_SEPARACION: float = 150.0
+const PALANCA_DISTANCIA: float = 520.0
 
 @export_group("Presión")
 @export var presion_inicial: float = 20.0
-@export var presion_por_segundo: float = 1.5
+@export var presion_por_segundo: float = 2.4
 
 ## `BoilerPressure` 0..100.
 var presion: float = 0.0
@@ -54,6 +56,7 @@ var _calor: float = 0.0
 var _reposo: float = 0.0
 var _vivo: bool = false
 var _palanca_usada: bool = false
+var _aviso_palanca: bool = false
 
 @onready var _hud_nacozari: HUDNacozari = $HUDNacozari
 @onready var _runner: SideRunner = $PlayerSideRunner
@@ -74,8 +77,8 @@ func _ready() -> void:
 	_hud_nacozari.set_presion(presion)
 	_hud_nacozari.set_ruta(0.0, 0.0)
 	_hud_nacozari.set_objetivo(
-		"Persigue el tren y dispara la válvula iluminada. "
-		+ "Salta las cajas y llega a la palanca antes que el tren."
+		"Persigue al tren y dispara la válvula iluminada; salta las cajas. "
+		+ "Llega a la palanca y acciónala cuando la locomotora esté cerca."
 	)
 	_hud_nacozari.reintentar_solicitado.connect(_reintentar)
 	_hud_nacozari.volver_solicitado.connect(_volver_al_mapa)
@@ -126,9 +129,24 @@ func _manejar_interaccion() -> void:
 	if not Input.is_action_just_pressed("interact"):
 		return
 	if _distancia_a_palanca() <= CAJA_ALCANCE:
+		# La palanca sólo cede cuando la locomotora está cerca: si se acciona
+		# antes, el cambio no engancha y hay que esperar al tren.
+		if META_X - tren_x > PALANCA_DISTANCIA:
+			_avisar_palanca()
+			return
 		_palanca.interact()
 	else:
 		_disparar_valvula()
+
+
+func _avisar_palanca() -> void:
+	if _aviso_palanca:
+		return
+	_aviso_palanca = true
+	_hud_nacozari.set_objetivo(
+		"Espera a que el tren se acerque: la palanca no engrana todavía."
+	)
+	get_tree().create_timer(4.0).timeout.connect(_objetivo_normal)
 
 
 func _distancia_a_palanca() -> float:
@@ -158,7 +176,7 @@ func _crear_arboles() -> void:
 		var arbol := Sprite2D.new()
 		arbol.texture = textura
 		arbol.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		arbol.position = Vector2(x, 22.0)
+		arbol.position = Vector2(x, 6.0)
 		capa.add_child(arbol)
 		x += ARBOL_SEPARACION
 
@@ -219,6 +237,14 @@ func _on_caja_choco() -> void:
 		return
 	presion = minf(100.0, presion + CAJA_DANO)
 	_hud_nacozari.set_presion(presion)
+
+
+func _objetivo_normal() -> void:
+	_aviso_palanca = false
+	_hud_nacozari.set_objetivo(
+		"Persigue al tren y dispara la válvula iluminada; salta las cajas. "
+		+ "Llega a la palanca y acciónala cuando la locomotora esté cerca."
+	)
 
 
 func _on_pausa() -> void:

@@ -42,7 +42,7 @@ func _run() -> void:
 	results.append("jinete_animado=" + str(jinete != null and jinete.sprite_frames != null))
 	results.append("valvulas_tres=" + str(valvulas == 3))
 	results.append("hud_nacozari=" + str(hud != null))
-	results.append("palanca_al_final=" + str(palanca != null and palanca.global_position.x > 6500.0))
+	results.append("palanca_al_final=" + str(palanca != null and palanca.global_position.x > 8900.0))
 	results.append("tren_detras_del_jinete=" + str(tren != null
 			and tren.global_position.x > runner.global_position.x))
 	results.append("presion_inicial=" + str(level.presion >= level.presion_inicial
@@ -89,6 +89,7 @@ func _run() -> void:
 	var level3 := LEVEL_SCENE.instantiate() as NacozariLevel
 	add_child(level3)
 	await _esperar_frames(2)
+	level3.tren_x = level3.META_X - 100.0
 	var palanca3 := level3.get_node_or_null("Palanca") as PalancaDesvio
 	if palanca3 != null:
 		palanca3.interact()

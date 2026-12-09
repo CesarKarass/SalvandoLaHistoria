@@ -113,16 +113,16 @@ func _build_carrera() -> void:
 	salta.offset_bottom = -20.0
 	add_child(salta)
 
-	var dispara := _make_button("Dispara", "interact")
-	dispara.anchor_left = 1.0
-	dispara.anchor_top = 1.0
-	dispara.anchor_right = 1.0
-	dispara.anchor_bottom = 1.0
-	dispara.offset_left = -142.0
-	dispara.offset_top = -140.0
-	dispara.offset_right = -22.0
-	dispara.offset_bottom = -20.0
-	add_child(dispara)
+	var palear := _make_button("Palear", "interact")
+	palear.anchor_left = 1.0
+	palear.anchor_top = 1.0
+	palear.anchor_right = 1.0
+	palear.anchor_bottom = 1.0
+	palear.offset_left = -142.0
+	palear.offset_top = -140.0
+	palear.offset_right = -22.0
+	palear.offset_bottom = -20.0
+	add_child(palear)
 
 ## La pausa la da el HUD del nivel; aquí no se duplica.
 

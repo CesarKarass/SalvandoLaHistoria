@@ -46,6 +46,7 @@ func _ready() -> void:
 	_volver.pressed.connect(func() -> void: volver_solicitado.emit())
 	_pausa.pressed.connect(func() -> void: pausa_solicitada.emit())
 	_resultado.visible = false
+	_tramo_desvio.visible = false
 	_fondo.color = COL_FONDO
 	_relleno.color = COL_BORDE
 	_fondo.size = Vector2(ANCHO_PISTA, 14.0)
@@ -121,8 +122,9 @@ func set_presion(valor: float) -> void:
 	var v: float = clampf(valor, 0.0, 100.0)
 	_presion_barra.value = v
 	_presion_texto.text = "PRESIÓN %03d/100" % roundi(v)
-	_presion_barra.modulate = COL_ALERTA if v >= 70.0 else Color.WHITE
-	_presion_texto.add_theme_color_override("font_color", COL_ALERTA if v >= 70.0 else COL_TEXTO)
+	var baja: bool = v <= 40.0
+	_presion_barra.modulate = COL_ALERTA if baja else Color.WHITE
+	_presion_texto.add_theme_color_override("font_color", COL_ALERTA if baja else COL_TEXTO)
 
 
 ## Avance del jinete y del tren, en porcentaje 0..100.

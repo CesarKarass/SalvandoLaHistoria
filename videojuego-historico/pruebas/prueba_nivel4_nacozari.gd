@@ -1,7 +1,7 @@
 extends Node
-## Prueba funcional del Nivel 4 (persecución a caballo): jinete a caballo,
-## presión, válvulas, cajas, derrota por presión, derrota por dejar pasar el
-## tren y victoria al accionar la palanca.
+## Prueba funcional del Nivel 4 (persecución a caballo): jinete montado, presión
+## de vapor que baja sola, palear que la sube, cajas que la bajan, derrota si
+## llega a cero y victoria cuando el tren cruza El Seís.
 
 const LEVEL_SCENE: PackedScene = preload(
 	"res://escenas/niveles/nivel_04_nacozari/nivel_04_nacozari_n4.tscn"
@@ -26,76 +26,87 @@ func _run() -> void:
 	await _esperar_frames(3)
 
 	var runner := level.get_node_or_null("PlayerSideRunner") as SideRunner
-	var caballo := runner.get_node_or_null("Caballo") as AnimatedSprite2D if runner != null else null
+	var caballo := (
+		runner.get_node_or_null("Caballo") as AnimatedSprite2D if runner != null else null
+	)
 	var jinete := runner.get_node_or_null("Jinete") as AnimatedSprite2D if runner != null else null
 	var hud := level.get_node_or_null("HUDNacozari") as HUDNacozari
-	var palanca := level.get_node_or_null("Palanca") as PalancaDesvio
 	var tren := level.get_node_or_null("Tren") as Node2D
-	var valvulas: int = 0
-	for nombre: String in ["Valvula1", "Valvula2", "Valvula3"]:
-		if level.get_node_or_null(nombre) != null:
-			valvulas += 1
 
-	results.append("jinete_a_caballo=" + str(runner != null and caballo != null
-			and jinete != null and caballo.sprite_frames != null
-			and caballo.sprite_frames.has_animation("walk")))
+	results.append(
+		(
+			"jinete_a_caballo="
+			+ str(
+				(
+					runner != null
+					and caballo != null
+					and jinete != null
+					and caballo.sprite_frames != null
+					and caballo.sprite_frames.has_animation("walk")
+				)
+			)
+		)
+	)
 	results.append("jinete_animado=" + str(jinete != null and jinete.sprite_frames != null))
-	results.append("valvulas_tres=" + str(valvulas == 3))
 	results.append("hud_nacozari=" + str(hud != null))
-	results.append("palanca_al_final=" + str(palanca != null and palanca.global_position.x > 8900.0))
-	results.append("tren_detras_del_jinete=" + str(tren != null
-			and tren.global_position.x > runner.global_position.x))
-	results.append("presion_inicial=" + str(level.presion >= level.presion_inicial
-			and level.presion <= level.presion_inicial + 5.0))
+	results.append("sin_valvulas=" + str(level.get_node_or_null("Valvula1") == null))
+	results.append("sin_palanca=" + str(level.get_node_or_null("Palanca") == null))
+	results.append(
+		(
+			"tren_delante_del_jinete="
+			+ str(tren != null and tren.global_position.x > runner.global_position.x)
+		)
+	)
+	results.append("presion_inicial=" + str(absf(level.presion - level.presion_inicial) <= 5.0))
 
+	# La presión baja sola mientras el tren avanza.
 	var antes: float = level.presion
 	level._process(1.0)
-	results.append("presion_sube=" + str(level.presion > antes))
+	results.append("presion_baja=" + str(level.presion < antes))
 	results.append("tren_avanza=" + str(tren != null and tren.global_position.x > 520.0))
 
-	# Válvula: hay que estar cerca (≤ 230 px).
-	level._activar_valvula(0)
-	var valvula := level.get_node("Valvula1") as Area2D
-	runner.global_position = valvula.global_position + Vector2(-120, 100)
+	# Palear la sube.
 	antes = level.presion
-	level._disparar_valvula()
-	results.append("valvula_alivia=" + str(level.presion < antes))
+	level._palear()
+	results.append("palear_sube_presion=" + str(level.presion > antes))
 
-	# Caja: sube la presión.
+	# Chocar una caja la baja.
 	antes = level.presion
 	level._on_caja_choco()
-	results.append("caja_sube_presion=" + str(level.presion > antes))
+	results.append("caja_baja_presion=" + str(level.presion < antes))
 
-	# Derrota por presión.
+	# Sin presión el tren se frena.
 	level.presion = 100.0
+	var x_alta: float = level.tren_x
+	level._process(1.0)
+	var avance_alto: float = level.tren_x - x_alta
+	level.presion = 20.0
+	var x_baja: float = level.tren_x
+	level._process(1.0)
+	var avance_bajo: float = level.tren_x - x_baja
+	results.append("sin_presion_frena=" + str(avance_bajo < avance_alto))
+
+	# Derrota si la presión llega a cero.
+	level.presion = 0.0
 	level._process(0.01)
-	results.append("derrota_por_presion=" + str(not level.is_active))
+	results.append("derrota_sin_presion=" + str(not level.is_active))
 	level.queue_free()
 	await _esperar_frames(2)
 
-	# Derrota por dejar pasar el tren.
+	# Victoria: el tren cruza El Seís.
 	GameManager.set_flag("is_nacozari_saved", false)
 	var level2 := LEVEL_SCENE.instantiate() as NacozariLevel
 	add_child(level2)
 	await _esperar_frames(2)
-	level2.tren_x = level2.META_X
-	level2._process(0.01)
-	results.append("derrota_por_tren=" + str(not level2.is_active))
-	level2.queue_free()
-	await _esperar_frames(2)
-
-	# Victoria: accionar la palanca antes de que el tren pase.
-	GameManager.set_flag("is_nacozari_saved", false)
-	var level3 := LEVEL_SCENE.instantiate() as NacozariLevel
-	add_child(level3)
-	await _esperar_frames(2)
-	level3.tren_x = level3.META_X - 100.0
-	var palanca3 := level3.get_node_or_null("Palanca") as PalancaDesvio
-	if palanca3 != null:
-		palanca3.interact()
-	await _esperar_frames(1)
-	results.append("victoria_con_palanca=" + str(not level3.is_active
-			and bool(GameManager.get_flag("is_nacozari_saved"))))
+	level2.presion = 100.0
+	level2.tren_x = level2.META_X - 5.0
+	level2._process(1.0)
+	results.append(
+		(
+			"victoria_al_cruzar="
+			+ str(not level2.is_active and bool(GameManager.get_flag("is_nacozari_saved")))
+		)
+	)
 
 	var fallos: int = 0
 	for linea: String in results:

@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://escenas/niveles/nivel_04_nacozari/nivel_04_nacozari_n4.gd" id="1_level"]
 [ext_resource type="Script" path="res://codigo/niveles/nacozari/corredor_lateral.gd" id="2_runner"]
@@ -8,9 +8,7 @@
 [ext_resource type="PackedScene" path="res://escenas/niveles/nivel_04_nacozari/locomotora.tscn" id="6_loco"]
 [ext_resource type="PackedScene" path="res://escenas/niveles/nivel_04_nacozari/vagon_dinamita.tscn" id="7_vagon"]
 [ext_resource type="Texture2D" path="res://arte/accest_n4/railtrack_v1.png" id="8_riel"]
-[ext_resource type="Texture2D" path="res://arte/efectos/destello_espadas.png" id="9_luz"]
 [ext_resource type="Texture2D" path="res://arte/decoracion/Oak_Tree.png" id="10_arbol"]
-[ext_resource type="Script" path="res://codigo/niveles/nacozari/palanca_desvio.gd" id="11_palanca"]
 
 [sub_resource type="RectangleShape2D" id="RectRunner"]
 size = Vector2(30, 50)
@@ -84,30 +82,6 @@ position = Vector2(-192, 0)
 [node name="Vagon2" parent="Tren" instance=ExtResource("7_vagon")]
 position = Vector2(-384, 0)
 
-[node name="Valvula1" type="Area2D" parent="."]
-position = Vector2(328, 128)
-
-[node name="Luz" type="Sprite2D" parent="Valvula1"]
-texture = ExtResource("9_luz")
-texture_filter = 1
-modulate = Color(1, 0.9, 0.3, 1)
-
-[node name="Valvula2" type="Area2D" parent="."]
-position = Vector2(424, 128)
-
-[node name="Luz" type="Sprite2D" parent="Valvula2"]
-visible = false
-texture = ExtResource("9_luz")
-texture_filter = 1
-
-[node name="Valvula3" type="Area2D" parent="."]
-position = Vector2(520, 128)
-
-[node name="Luz" type="Sprite2D" parent="Valvula3"]
-visible = false
-texture = ExtResource("9_luz")
-texture_filter = 1
-
 [node name="PlayerSideRunner" type="CharacterBody2D" parent="."]
 z_index = 5
 position = Vector2(80, 238)
@@ -128,14 +102,6 @@ scale = Vector2(2.35, 2.35)
 texture_filter = 1
 
 [node name="Obstaculos" type="Node2D" parent="."]
-
-[node name="Palanca" type="Area2D" parent="."]
-position = Vector2(11400, 238)
-script = ExtResource("11_palanca")
-
-[node name="Sprite2D" type="Sprite2D" parent="Palanca"]
-position = Vector2(0, -20)
-texture_filter = 1
 
 [node name="SueloFisico" type="StaticBody2D" parent="."]
 position = Vector2(6000, 255)

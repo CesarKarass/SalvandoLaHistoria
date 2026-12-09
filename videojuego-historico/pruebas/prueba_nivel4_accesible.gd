@@ -45,7 +45,6 @@ func _run() -> void:
 	var runner := level.get_node_or_null("PlayerSideRunner") as SideRunner
 	var cam := level.get_node_or_null("Camera2D") as Camera2D
 	var tren := level.get_node_or_null("Tren") as Node2D
-	var palanca := level.get_node_or_null("Palanca") as PalancaDesvio
 
 	results.append("spawn=" + str(spawn != null and _dentro(spawn.global_position)))
 	results.append("jinete=" + str(runner != null and runner is CharacterBody2D
@@ -54,14 +53,9 @@ func _run() -> void:
 	results.append("runner_en_mundo=" + str(runner != null and _dentro(runner.global_position)))
 	results.append("zoom_entero=" + str(cam != null and cam.zoom == Vector2(2, 2)))
 	results.append("tren_en_mundo=" + str(tren != null and _dentro(tren.global_position)))
-	results.append("palanca_en_mundo=" + str(palanca != null and _dentro(palanca.global_position)))
 
-	var valvulas_dentro: bool = true
-	for nombre: String in ["Valvula1", "Valvula2", "Valvula3"]:
-		var valvula := level.get_node_or_null(nombre) as Area2D
-		if valvula == null or not _dentro(valvula.global_position):
-			valvulas_dentro = false
-	results.append("valvulas_en_mundo=" + str(valvulas_dentro))
+	var obstaculos := level.get_node_or_null("Obstaculos") as Node2D
+	results.append("cajas_en_mundo=" + str(obstaculos != null and obstaculos.get_child_count() >= 15))
 
 	# La cámara sigue al jinete.
 	if runner != null and cam != null:

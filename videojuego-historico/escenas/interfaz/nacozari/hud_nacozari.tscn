@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://b7l463el0huso"]
+
+[ext_resource type="Script" path="res://codigo/interfaz/nacozari/hud_nacozari.gd" id="1_hud"]
+
+[node name="HUDNacozari" type="CanvasLayer" unique_id=472743441]
+layer = 25
+script = ExtResource("1_hud")
+
+[node name="Resultado" type="Control" parent="." unique_id=37629638]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Fondo" type="ColorRect" parent="Resultado" unique_id=333893215]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.04, 0.03, 0.02, 0.82)
+
+[node name="Panel" type="PanelContainer" parent="Resultado" unique_id=1504782845]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -290.0
+offset_top = -140.0
+offset_right = 290.0
+offset_bottom = 140.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Contenido" type="VBoxContainer" parent="Resultado/Panel" unique_id=855804726]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Titulo" type="Label" parent="Resultado/Panel/Contenido" unique_id=1925488685]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "¡NACOZARI ESTÁ A SALVO!"
+horizontal_alignment = 1
+
+[node name="Cuerpo" type="Label" parent="Resultado/Panel/Contenido" unique_id=1495746994]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "El tren cruzó el límite del pueblo."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Botones" type="HBoxContainer" parent="Resultado/Panel/Contenido" unique_id=7771910]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Reintentar" type="Button" parent="Resultado/Panel/Contenido/Botones" unique_id=858200349]
+custom_minimum_size = Vector2(170, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "REINTENTAR"
+
+[node name="Volver" type="Button" parent="Resultado/Panel/Contenido/Botones" unique_id=999313673]
+custom_minimum_size = Vector2(190, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "VOLVER AL MAPA"

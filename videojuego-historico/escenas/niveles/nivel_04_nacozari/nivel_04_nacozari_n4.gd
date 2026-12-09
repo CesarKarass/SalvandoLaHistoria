@@ -2,215 +2,180 @@ class_name NacozariLevel
 extends EventBase
 ## Nivel 4 — La locomotora en llamas (Nacozari, Sonora · 7 de noviembre de 1907).
 ##
-## Nivel cenital: el tren avanza solo por una `Path2D`; el jugador acciona la
-## palanca (`SwitchTrack`), rompe los barriles de la vía alterna y vigila la
-## presión de la caldera (`BoilerTemp`). No hay temporizador: el reloj es la
-## presión. Si el tren cruza «El Seis» con presión < 100, se gana.
-##
-## El arte viene de `arte/accest_n4` (pack Pixel Train de Kooky, CC-BY) y de
-## `arte/` del proyecto; no se genera ningún sprite por código.
+## Side-scroller: el tren avanza de izquierda a derecha por la vía superior y
+## el estudiante galopa por el terraplén inferior montado a caballo. La caldera
+## sube sola; hay que disparar (E) a la válvula iluminada para aliviar presión,
+## saltar (ESPACIO) y romper (I) los barriles del camino. No hay temporizador:
+## el reloj es la presión. Se gana al cruzar «El Seis» con presión < 100.
 
 const SCENE_PATH: String = "res://escenas/niveles/nivel_04_nacozari/nivel_04_nacozari_n4.tscn"
 const OVERWORLD_PATH: String = "res://escenas/mapa_general/mapa_general.tscn"
 const SPAWN_REGRESO: String = "AparicionDesdeNivel4"
 
-@export_group("Presión de caldera")
-@export var presion_inicial: float = 15.0
-@export var presion_por_segundo: float = 1.1
-@export var alivio_por_valvula: float = 22.0
+const ROUTE_DURATION: float = 55.0
+const URBAN_START: float = 34.0
+const URBAN_END: float = 74.0
+const NUM_VALVULAS: int = 3
+const VALVE_ALIVIO: float = 18.0
+const VALVE_CALOR: float = 3.2
+const VALVE_REPOSO: float = 2.4
+const OBSTACULO_DANO: float = 8.0
+const OBSTACULO_INTERVALO: float = 2.1
+const PARALLAX_VELOCIDAD: float = 34.0
 
-@export_group("Rutas del tren")
-@export var puntos_principal: PackedVector2Array = PackedVector2Array([
-	Vector2(400, 200), Vector2(700, 200),
-])
-@export var puntos_desvio: PackedVector2Array = PackedVector2Array([
-	Vector2(400, 280), Vector2(700, 280),
-])
-@export var limites_mapa: Rect2 = Rect2(0, 0, 800, 600)
+@export_group("Presión")
+@export var presion_inicial: float = 20.0
+@export var presion_por_segundo: float = 1.5
 
-@onready var _tren: TrenNacozari = $Tren
-@onready var _via_principal: Path2D = $ViaPrincipal
-@onready var _via_desvio: Path2D = $ViaDesvio
-@onready var _palanca: PalancaDesvio = $PalancaDesvio
-@onready var _salida: Area2D = $SalidaElSeis
 @onready var _hud_nacozari: HUDNacozari = $HUDNacozari
+@onready var _runner: SideRunner = $PlayerSideRunner
+@onready var _obstaculos: Node2D = $Obstaculos
+@onready var _spawner: Timer = $ObstaculoTimer
 @onready var _menu_pausa: PauseMenu = $MenuPausa
-@onready var _capa_suelo: TileMapLayer = $Mapa/CapaSuelo
-@onready var _flecha: Sprite2D = $FlechaObjetivo
+@onready var _parallax: ParallaxBackground = $ParallaxBackground
+@onready var _valvulas: Array[Area2D] = [$Valvula1, $Valvula2, $Valvula3]
 
-## `BoilerTemp` del plan: 0..100. A 100 la caldera explota.
-var boiler_temp: float = 0.0
-var iniciado: bool = false
-var desvio_accionado: bool = false
+## `BoilerPressure` 0..100.
+var presion: float = 0.0
+## Avance de ruta 0..100 (Estación de Patio → El Seis).
+var progreso: float = 0.0
 
-var _jugador: Node2D
-var _obstaculos: Array[ObstaculoVia] = []
-var _valvulas: Array[ValvulaPresion] = []
-var _objetivo_nodo: Node2D
-var _tiempo_flecha: float = 0.0
+var _activa: int = 0
+var _calor: float = 0.0
+var _reposo: float = 0.0
+var _vivo: bool = false
 
 
 func _ready() -> void:
 	super._ready()
-	_via_principal.curve = _crear_curva(puntos_principal)
-	_via_desvio.curve = _crear_curva(puntos_desvio)
-	_tren.ruta_inicial = _via_principal
-	_tren.current_path = _via_principal
-	_tren.reiniciar()
-	boiler_temp = presion_inicial
-	_jugador = get_tree().get_first_node_in_group("player") as Node2D
-	if _jugador != null:
-		_jugador.set("can_move", false)
-	_configurar_camara()
-	_recoger_interactuables()
-	_conectar()
-	_hud_nacozari.set_presion(boiler_temp)
+	presion = presion_inicial
+	_hud_nacozari.set_presion(presion)
 	_hud_nacozari.set_ruta(0.0)
-	_objetivo_nodo = _palanca
 	_hud_nacozari.set_objetivo(
-		"PASO 1 · Toca la campana de la palanca y pulsa E para desviar el tren.")
-	iniciar_recorrido()
+		"Dispara a la válvula iluminada con E · Salta con ESPACIO · Rompe barriles con I")
+	_runner.valve_shot_requested.connect(_disparar_valvula)
+	_runner.obstacle_shot_requested.connect(_disparar_obstaculo)
+	_hud_nacozari.reintentar_solicitado.connect(_reintentar)
+	_hud_nacozari.volver_solicitado.connect(_volver_al_mapa)
+	_hud_nacozari.pausa_solicitada.connect(_on_pausa)
+	_spawner.timeout.connect(_spawn_obstaculo)
+	_spawner.wait_time = OBSTACULO_INTERVALO
+	_spawner.start()
+	_activar_valvula(0)
+	_vivo = true
 
 
 func _process(delta: float) -> void:
 	super._process(delta)
-	if not iniciado or not is_active or get_tree().paused:
+	if not _vivo or not is_active or get_tree().paused:
 		return
-	boiler_temp = minf(100.0, boiler_temp + presion_por_segundo * delta)
-	_hud_nacozari.set_presion(boiler_temp)
-	_hud_nacozari.set_ruta(_tren.progreso * 100.0)
-	_tiempo_flecha += delta
-	_actualizar_flecha()
-	if boiler_temp >= 100.0:
-		_explotar_caldera()
+	progreso = minf(100.0, progreso + (100.0 * delta) / ROUTE_DURATION)
+	presion = minf(100.0, presion + presion_por_segundo * delta)
+	_hud_nacozari.set_presion(presion)
+	_hud_nacozari.set_ruta(progreso)
+	_parallax.scroll_offset.x += PARALLAX_VELOCIDAD * delta
+	_actualizar_valvulas(delta)
+	if presion >= 100.0 and progreso >= URBAN_START and progreso < URBAN_END:
+		lose()
 		return
-	_comprobar_obstaculos()
-	if _tren.progreso >= 0.999:
-		comprobar_salida()
+	if progreso >= 100.0:
+		if presion < 100.0:
+			win()
+		else:
+			lose()
 
 
-func _crear_curva(puntos: PackedVector2Array) -> Curve2D:
-	var curva := Curve2D.new()
-	for punto: Vector2 in puntos:
-		curva.add_point(punto)
-	return curva
+func _activar_valvula(indice: int) -> void:
+	_activa = clampi(indice, 0, NUM_VALVULAS - 1)
+	_calor = 0.0
+	_reposo = 0.0
+	for i: int in _valvulas.size():
+		var luz := _valvulas[i].get_node_or_null("Luz") as Sprite2D
+		if luz != null:
+			luz.visible = i == _activa
 
 
-func _configurar_camara() -> void:
-	if _jugador == null:
+func _actualizar_valvulas(delta: float) -> void:
+	if _activa >= 0:
+		_calor += delta
+		var luz := _valvulas[_activa].get_node_or_null("Luz") as Sprite2D
+		if luz != null:
+			var t: float = clampf(_calor / VALVE_CALOR, 0.0, 1.0)
+			luz.modulate = Color(1.0, 1.0 - 0.6 * t, 0.3 - 0.3 * t)
+			luz.scale = Vector2.ONE * (1.0 + 0.12 * sin(_calor * 9.0))
+		if _calor >= VALVE_CALOR:
+			# La válvula se sobrecalienta y pasa a la siguiente.
+			_activar_valvula((_activa + 1) % NUM_VALVULAS)
+	else:
+		_reposo += delta
+		if _reposo >= VALVE_REPOSO:
+			_activar_valvula((_activa + 1) % NUM_VALVULAS)
+
+
+func _disparar_valvula() -> void:
+	if not _vivo or not is_active or _activa < 0:
 		return
-	var cam := _jugador.get_node_or_null("Camera2D") as Camera2D
-	if cam == null:
+	presion = maxf(0.0, presion - VALVE_ALIVIO)
+	_hud_nacozari.set_presion(presion)
+	AudioManager.play_sfx("ui_confirmar", -2.0)
+	_activa = -1
+	_calor = 0.0
+	_reposo = 0.0
+	for valvula: Area2D in _valvulas:
+		var luz := valvula.get_node_or_null("Luz") as Sprite2D
+		if luz != null:
+			luz.visible = false
+
+
+func _disparar_obstaculo() -> void:
+	var mejor: ObstaculoLateral = null
+	for hijo: Node in _obstaculos.get_children():
+		if not hijo is ObstaculoLateral:
+			continue
+		var obstaculo := hijo as ObstaculoLateral
+		if obstaculo.global_position.x < _runner.global_position.x - 10.0:
+			continue
+		if mejor == null or obstaculo.global_position.x < mejor.global_position.x:
+			mejor = obstaculo
+	if mejor != null:
+		mejor.recibir_disparo()
+
+
+func _spawn_obstaculo() -> void:
+	if not _vivo or not is_active:
 		return
-	cam.zoom = Vector2(2, 2)
-	cam.limit_left = int(limites_mapa.position.x)
-	cam.limit_top = int(limites_mapa.position.y)
-	cam.limit_right = int(limites_mapa.end.x)
-	cam.limit_bottom = int(limites_mapa.end.y)
-	cam.position_smoothing_enabled = false
+	var obstaculo := ObstaculoLateral.new()
+	obstaculo.name = "Barril"
+	obstaculo.position = Vector2(540, 238)
+	obstaculo.velocidad = 95.0
+	var sprite := Sprite2D.new()
+	sprite.texture = load("res://arte/objetos/barril.png")
+	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	sprite.position = Vector2(0, -10)
+	obstaculo.add_child(sprite)
+	var forma := CollisionShape2D.new()
+	var rect := RectangleShape2D.new()
+	rect.size = Vector2(30, 16)
+	forma.shape = rect
+	forma.position = Vector2(0, -5)
+	obstaculo.add_child(forma)
+	obstaculo.choco.connect(_on_obstaculo_choco)
+	_obstaculos.add_child(obstaculo)
 
 
-func _recoger_interactuables() -> void:
-	_obstaculos.clear()
-	_valvulas.clear()
-	for hijo: Node in $Obstaculos.get_children():
-		if hijo is ObstaculoVia:
-			var obstaculo := hijo as ObstaculoVia
-			_obstaculos.append(obstaculo)
-			obstaculo.destruido.connect(_on_obstaculo_destruido)
-	for hijo: Node in $Valvulas.get_children():
-		if hijo is ValvulaPresion:
-			var valvula := hijo as ValvulaPresion
-			_valvulas.append(valvula)
-			valvula.abierta.connect(_on_valvula_abierta.bind(valvula))
-
-
-func _conectar() -> void:
-	_hud_nacozari.reintentar_solicitado.connect(_reintentar)
-	_hud_nacozari.volver_solicitado.connect(_volver_al_mapa)
-	_hud_nacozari.pausa_solicitada.connect(_on_pausa)
-	_palanca.accionada.connect(_on_palanca_accionada)
-	_salida.area_entered.connect(_on_salida_area_entered)
-	_tren.cruzo_la_salida.connect(comprobar_salida)
-
-
-## Arranca el recorrido: el tren se mueve y la caldera empieza a subir.
-func iniciar_recorrido() -> void:
-	if iniciado or not is_active:
+func _on_obstaculo_choco() -> void:
+	if not is_active:
 		return
-	iniciado = true
-	if _jugador != null:
-		_jugador.set("can_move", true)
-	_tren.arrancar()
-	AudioManager.play_sfx("silbato_tren", -8.0)
+	presion = minf(100.0, presion + OBSTACULO_DANO)
+	_hud_nacozari.set_presion(presion)
 
 
 func _on_pausa() -> void:
 	_menu_pausa.toggle()
 
 
-## SwitchTrack: cambia `Train.CurrentPath` a la vía de desvío.
-func _on_palanca_accionada() -> void:
-	if not iniciado or desvio_accionado:
-		return
-	desvio_accionado = true
-	_tren.desviar(_via_desvio)
-	AudioManager.play_sfx("ui_confirmar", -3.0)
-	_objetivo_nodo = _siguiente_obstaculo()
-	_hud_nacozari.set_objetivo(
-		"PASO 2 · Rompe los barriles de la vía alterna con E (quedan %d)."
-		% _obstaculos_desvio())
-
-
-func _on_valvula_abierta(valvula: ValvulaPresion) -> void:
-	if not is_active:
-		return
-	boiler_temp = maxf(0.0, boiler_temp - alivio_por_valvula)
-	_hud_nacozari.set_presion(boiler_temp)
-
-
-func _on_salida_area_entered(area: Area2D) -> void:
-	if area != null and area.is_in_group("tren_nacozari"):
-		comprobar_salida()
-
-
-func _comprobar_obstaculos() -> void:
-	var ruta_tren: String = "desvio" if _tren.current_path == _via_desvio else "principal"
-	var x_tren: float = _tren.global_position.x
-	for obstaculo: ObstaculoVia in _obstaculos:
-		if obstaculo == null or not is_instance_valid(obstaculo):
-			continue
-		if obstaculo.bloquea(ruta_tren, x_tren):
-			_on_choque(obstaculo)
-			return
-
-
-func _on_choque(obstaculo: ObstaculoVia) -> void:
-	if not is_active:
-		return
-	_tren.detener()
-	lose()
-
-
-## Exit_Trigger: el tren cruzó «El Seis» con la caldera por debajo de 100.
-func comprobar_salida() -> void:
-	if not is_active:
-		return
-	if boiler_temp < 100.0:
-		win()
-	else:
-		lose()
-
-
-func _explotar_caldera() -> void:
-	_tren.explotar()
-	lose()
-
-
 func _on_win() -> void:
-	_tren.detener()
-	if _flecha != null:
-		_flecha.visible = false
+	_vivo = false
 	GameManager.set_flag("is_nacozari_saved", true)
 	_hud_nacozari.mostrar_resultado(
 		"¡NACOZARI ESTÁ A SALVO!",
@@ -219,10 +184,8 @@ func _on_win() -> void:
 
 
 func _on_lose() -> void:
-	_tren.detener()
-	if _flecha != null:
-		_flecha.visible = false
-	var en_zona_urbana: bool = _tren.progreso >= 0.34 and _tren.progreso < 0.74
+	_vivo = false
+	var en_zona_urbana: bool = progreso >= URBAN_START and progreso < URBAN_END
 	if en_zona_urbana:
 		_hud_nacozari.mostrar_resultado(
 			"¡LA CALDERA REVENTÓ!",
@@ -231,7 +194,7 @@ func _on_lose() -> void:
 	else:
 		_hud_nacozari.mostrar_resultado(
 			"¡NO SE ALCANZÓ EL SEIS!",
-			"El tren salió del caserío, pero la presión no se estabilizó antes de El Seis.",
+			"El tren salió del caserío, pero la presión no bajó a tiempo.",
 			false)
 
 
@@ -241,42 +204,3 @@ func _reintentar() -> void:
 
 func _volver_al_mapa() -> void:
 	SceneTransition.change_scene(OVERWORLD_PATH, SPAWN_REGRESO)
-
-
-func _obstaculos_desvio() -> int:
-	var restantes: int = 0
-	for obstaculo: ObstaculoVia in _obstaculos:
-		if is_instance_valid(obstaculo) and obstaculo.ruta == "desvio" and not obstaculo.esta_destruido():
-			restantes += 1
-	return restantes
-
-
-func _siguiente_obstaculo() -> Node2D:
-	for obstaculo: ObstaculoVia in _obstaculos:
-		if is_instance_valid(obstaculo) and obstaculo.ruta == "desvio" and not obstaculo.esta_destruido():
-			return obstaculo
-	return _salida
-
-
-## Flecha guía que señala el siguiente objetivo (palanca → barriles → salida).
-func _actualizar_flecha() -> void:
-	if _flecha == null:
-		return
-	if _objetivo_nodo == null or not is_instance_valid(_objetivo_nodo) or not is_active:
-		_flecha.visible = false
-		return
-	_flecha.visible = true
-	_flecha.global_position = (
-		_objetivo_nodo.global_position + Vector2(0, -46.0 + sin(_tiempo_flecha * 4.0) * 4.0)
-	)
-
-
-func _on_obstaculo_destruido() -> void:
-	var restantes: int = _obstaculos_desvio()
-	_objetivo_nodo = _siguiente_obstaculo()
-	if restantes == 0:
-		_hud_nacozari.set_objetivo(
-			"PASO 3 · Vía libre. El tren va a El Seis; si la caldera sube, abre un farol con E.")
-	else:
-		_hud_nacozari.set_objetivo(
-			"PASO 2 · Rompe los barriles de la vía alterna con E (quedan %d)." % restantes)

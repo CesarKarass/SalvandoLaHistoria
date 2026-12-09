@@ -406,24 +406,15 @@ Este nivel no tiene opciones de diálogo: todo se resuelve con objetos y accione
 
 ## Nivel 4 — Nacozari, Sonora, 7 de noviembre de 1907
 
-**Qué pasa.** El jugador llega al patio de Nacozari con el tren de dinamita ya ardiendo. La caldera sube sola; debe accionar la palanca de desvío, romper los obstáculos de la vía alterna y llevar el tren hasta El Seis con la presión por debajo de 100. **No hay temporizador**: la presión de la caldera es el reloj. Bandera de victoria: `is_nacozari_saved`.
+**Qué pasa.** Side-scroller: el tren de dinamita avanza por la vía superior y el
+estudiante galopa por el terraplén inferior montado a caballo. La caldera sube
+sola; hay que disparar (E) a la válvula iluminada para aliviar presión, saltar
+(ESPACIO) y romper (I) los barriles del camino. No hay temporizador: el reloj es
+la presión. Se gana al cruzar «El Seis» con la caldera por debajo de 100 y se
+activa `is_nacozari_saved`.
 
-**Controles.** WASD/flechas para moverse · E para interactuar (palanca, obstáculos y válvulas) · I maletín · Esc pausa. El HUD muestra la presión (`n / 100`) y los tres tramos: PATIO · ZONA URBANA · EL SEIS.
-
-**Personajes (nuevos en este nivel).**
-
-**Jesús García** — en el patio, junto al tren.
-
-- L: «¡Viajero! El vagón de dinamita se ha incendiado y la caldera sube sola.»
-- L: «Si la presión llega a 100, el pueblo vuela. Abre las válvulas con E para soltar vapor.»
-- L: «La palanca cambia el tren a la vía alterna; rompe las cajas con E antes de que llegue.»
-- L: «Cuando cruce El Seis con la caldera por debajo de 100, Nacozari estará a salvo.»
-
-**Fogonero Romero** — en el patio, al oeste del jugador.
-
-- L: «Soy Romero, el fogonero. La vía principal está bloqueada.»
-- L: «Acciona la palanca con E para desviar el tren y despeja la vía alterna.»
-- L: «Cada válvula que abras baja la presión. No dejes que llegue a 100.»
+**Controles.** A/D para galopar · ESPACIO para saltar · E para disparar a la
+válvula iluminada · I para romper el barril más cercano · Esc para pausar.
 
 **Victoria** — «¡NACOZARI ESTÁ A SALVO!»
 
@@ -436,11 +427,9 @@ Este nivel no tiene opciones de diálogo: todo se resuelve con objetos y accione
 
 **Derrota antes de El Seis** — «¡NO SE ALCANZÓ EL SEIS!»
 
-- L: «El tren salió del caserío, pero la presión no se estabilizó antes de El Seis.»
+- L: «El tren salió del caserío, pero la presión no bajó a tiempo.»
 
-Botones de derrota: REINTENTAR / VOLVER AL MAPA.
-
-**Espacio para la animación explicativa.** La escena trae el nodo `ExplicacionNivel` con un `AnimationPlayer` y un `Sprite2D` vacíos para montar ahí la animación de «cómo ganar el nivel» sin tocar la lógica.
+Botones: REINTENTAR / VOLVER AL MAPA.
 
 ## Nivel 5 — La Plaza de la Convergencia (cierre)
 

@@ -113,4 +113,5 @@ scale = Vector2(0.5, 0.5)
 [node name="Animacion" type="AnimatedSprite2D" parent="."]
 position = Vector2(0, -32)
 sprite_frames = SubResource("Frames")
+autoplay = &"base"
 texture_filter = 1

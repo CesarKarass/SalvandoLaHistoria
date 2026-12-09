@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://kyshda1bhecr"]
+
+[ext_resource type="Script" path="res://codigo/niveles/nacozari/obstaculo_nacozari.gd" id="1_obstacle"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_obstacle"]
+size = Vector2(26, 26)
+
+[node name="ObstaculoNacozari" type="Area2D" unique_id=451378055]
+script = ExtResource("1_obstacle")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1373757319]
+position = Vector2(0, -13)
+shape = SubResource("RectangleShape2D_obstacle")

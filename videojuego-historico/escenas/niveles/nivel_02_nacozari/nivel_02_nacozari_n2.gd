@@ -50,6 +50,8 @@ const CAJAS_X: Array[float] = [
 	11100.0
 ]
 const ARBOL_SEPARACION: float = 150.0
+## Recorte del arbol grande dentro de la hoja "Maple Tree.png".
+const ARBOL_REGION := Rect2(96.0, 1.0, 32.0, 46.0)
 
 const OBJETIVO: String = (
 	"Mantén la presión: aviva el fogón cuando baje. "
@@ -185,15 +187,18 @@ func _crear_arboles() -> void:
 	# Hilera de árboles sobre el talud, detrás de la vía (hija de Colinas para
 	# quedar por delante del color de fondo y por detrás del tren).
 	var capa := $Colinas as ColorRect
-	var textura: Texture2D = load("res://arte/decoracion/Oak_Tree.png") as Texture2D
-	if textura == null:
+	var hoja: Texture2D = load("res://arte/decoracion/Maple Tree.png") as Texture2D
+	if hoja == null:
 		return
+	var textura := AtlasTexture.new()
+	textura.atlas = hoja
+	textura.region = ARBOL_REGION
 	var x: float = 20.0
 	while x < MUNDO_ANCHO:
 		var arbol := Sprite2D.new()
 		arbol.texture = textura
 		arbol.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		arbol.position = Vector2(x, 6.0)
+		arbol.position = Vector2(x, -22.0)
 		capa.add_child(arbol)
 		x += ARBOL_SEPARACION
 

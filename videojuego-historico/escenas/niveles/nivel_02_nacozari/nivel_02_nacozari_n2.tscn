@@ -8,7 +8,6 @@
 [ext_resource type="PackedScene" path="res://escenas/niveles/nivel_02_nacozari/locomotora.tscn" id="6_loco"]
 [ext_resource type="PackedScene" path="res://escenas/niveles/nivel_02_nacozari/vagon_dinamita.tscn" id="7_vagon"]
 [ext_resource type="Texture2D" path="res://arte/accest_n4/railtrack_v1.png" id="8_riel"]
-[ext_resource type="Texture2D" path="res://arte/decoracion/Oak_Tree.png" id="10_arbol"]
 
 [sub_resource type="RectangleShape2D" id="RectRunner"]
 size = Vector2(30, 50)

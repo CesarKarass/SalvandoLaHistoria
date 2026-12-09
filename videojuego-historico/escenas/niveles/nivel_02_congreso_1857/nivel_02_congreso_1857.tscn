@@ -9,7 +9,6 @@
 [ext_resource type="Texture2D" path="res://arte/decoracion/pila_de_madera.png" id="7_0xns6"]
 [ext_resource type="Texture2D" path="res://arte/decoracion/cajas_y_barriles.png" id="8_2r04x"]
 [ext_resource type="Texture2D" path="res://arte/decoracion/fuente.png" id="9_1xr7m"]
-[ext_resource type="Texture2D" path="res://arte/decoracion/arbol.png" id="10_wstot"]
 [ext_resource type="Texture2D" path="res://arte/objetos/farola.png" id="11_m5aeh"]
 [ext_resource type="PackedScene" path="res://escenas/objetos/objeto_recogible.tscn" id="12_yu5f6"]
 [ext_resource type="Script" path="res://codigo/objetos/objeto_recogible.gd" id="13_hd3ly"]
@@ -3865,110 +3864,6 @@ texture = SubResource("AtlasTexture_xwymk")
 position = Vector2(0, -4)
 shape = SubResource("RectangleShape2D_c0g03")
 
-[node name="ArbolJardin0" type="StaticBody2D" parent="CapaObjetos/Palacio/PatioPrincipal" unique_id=1265724314]
-position = Vector2(2088, 784)
-collision_layer = 2
-collision_mask = 0
-
-[node name="Sprite2D" type="Sprite2D" parent="CapaObjetos/Palacio/PatioPrincipal/ArbolJardin0" unique_id=551823637]
-texture = ExtResource("10_wstot")
-offset = Vector2(0, -64)
-
-[node name="Colision" type="CollisionShape2D" parent="CapaObjetos/Palacio/PatioPrincipal/ArbolJardin0" unique_id=1002658059]
-position = Vector2(0, -6)
-shape = SubResource("RectangleShape2D_2xtcp")
-
-[node name="ArbolJardin1" type="StaticBody2D" parent="CapaObjetos/Palacio/PatioPrincipal" unique_id=1070482386]
-position = Vector2(2248, 784)
-collision_layer = 2
-collision_mask = 0
-
-[node name="Sprite2D" type="Sprite2D" parent="CapaObjetos/Palacio/PatioPrincipal/ArbolJardin1" unique_id=2080328758]
-texture = ExtResource("10_wstot")
-offset = Vector2(0, -64)
-
-[node name="Colision" type="CollisionShape2D" parent="CapaObjetos/Palacio/PatioPrincipal/ArbolJardin1" unique_id=914093311]
-position = Vector2(0, -6)
-shape = SubResource("RectangleShape2D_okexi")
-
-[node name="ArbolJardin2" type="StaticBody2D" parent="CapaObjetos/Palacio/PatioPrincipal" unique_id=1518285848]
-position = Vector2(2408, 784)
-collision_layer = 2
-collision_mask = 0
-
-[node name="Sprite2D" type="Sprite2D" parent="CapaObjetos/Palacio/PatioPrincipal/ArbolJardin2" unique_id=1267922801]
-texture = ExtResource("10_wstot")
-offset = Vector2(0, -64)
-
-[node name="Colision" type="CollisionShape2D" parent="CapaObjetos/Palacio/PatioPrincipal/ArbolJardin2" unique_id=1264705586]
-position = Vector2(0, -6)
-shape = SubResource("RectangleShape2D_ng81o")
-
-[node name="ArbolJardin3" type="StaticBody2D" parent="CapaObjetos/Palacio/PatioPrincipal" unique_id=463899891]
-position = Vector2(2568, 784)
-collision_layer = 2
-collision_mask = 0
-
-[node name="Sprite2D" type="Sprite2D" parent="CapaObjetos/Palacio/PatioPrincipal/ArbolJardin3" unique_id=148106516]
-texture = ExtResource("10_wstot")
-offset = Vector2(0, -64)
-
-[node name="Colision" type="CollisionShape2D" parent="CapaObjetos/Palacio/PatioPrincipal/ArbolJardin3" unique_id=258168874]
-position = Vector2(0, -6)
-shape = SubResource("RectangleShape2D_b7i3r")
-
-[node name="ArbolJardin4" type="StaticBody2D" parent="CapaObjetos/Palacio/PatioPrincipal" unique_id=1952064237]
-position = Vector2(2088, 1104)
-collision_layer = 2
-collision_mask = 0
-
-[node name="Sprite2D" type="Sprite2D" parent="CapaObjetos/Palacio/PatioPrincipal/ArbolJardin4" unique_id=649383781]
-texture = ExtResource("10_wstot")
-offset = Vector2(0, -64)
-
-[node name="Colision" type="CollisionShape2D" parent="CapaObjetos/Palacio/PatioPrincipal/ArbolJardin4" unique_id=215702339]
-position = Vector2(0, -6)
-shape = SubResource("RectangleShape2D_30y64")
-
-[node name="ArbolJardin5" type="StaticBody2D" parent="CapaObjetos/Palacio/PatioPrincipal" unique_id=788600159]
-position = Vector2(2248, 1104)
-collision_layer = 2
-collision_mask = 0
-
-[node name="Sprite2D" type="Sprite2D" parent="CapaObjetos/Palacio/PatioPrincipal/ArbolJardin5" unique_id=1064520600]
-texture = ExtResource("10_wstot")
-offset = Vector2(0, -64)
-
-[node name="Colision" type="CollisionShape2D" parent="CapaObjetos/Palacio/PatioPrincipal/ArbolJardin5" unique_id=1589522482]
-position = Vector2(0, -6)
-shape = SubResource("RectangleShape2D_2u8wd")
-
-[node name="ArbolJardin6" type="StaticBody2D" parent="CapaObjetos/Palacio/PatioPrincipal" unique_id=1404439262]
-position = Vector2(2408, 1104)
-collision_layer = 2
-collision_mask = 0
-
-[node name="Sprite2D" type="Sprite2D" parent="CapaObjetos/Palacio/PatioPrincipal/ArbolJardin6" unique_id=923917533]
-texture = ExtResource("10_wstot")
-offset = Vector2(0, -64)
-
-[node name="Colision" type="CollisionShape2D" parent="CapaObjetos/Palacio/PatioPrincipal/ArbolJardin6" unique_id=1816826986]
-position = Vector2(0, -6)
-shape = SubResource("RectangleShape2D_1ly2j")
-
-[node name="ArbolJardin7" type="StaticBody2D" parent="CapaObjetos/Palacio/PatioPrincipal" unique_id=1976260326]
-position = Vector2(2568, 1104)
-collision_layer = 2
-collision_mask = 0
-
-[node name="Sprite2D" type="Sprite2D" parent="CapaObjetos/Palacio/PatioPrincipal/ArbolJardin7" unique_id=1364498454]
-texture = ExtResource("10_wstot")
-offset = Vector2(0, -64)
-
-[node name="Colision" type="CollisionShape2D" parent="CapaObjetos/Palacio/PatioPrincipal/ArbolJardin7" unique_id=1108969052]
-position = Vector2(0, -6)
-shape = SubResource("RectangleShape2D_7usb8")
-
 [node name="PlazaDeLaConstitucion" type="Node2D" parent="CapaObjetos/Palacio" unique_id=887733404]
 
 [node name="Farola0" type="StaticBody2D" parent="CapaObjetos/Palacio/PlazaDeLaConstitucion" unique_id=783937999]
@@ -3984,19 +3879,6 @@ offset = Vector2(0, -31.5)
 position = Vector2(0, -4)
 shape = SubResource("RectangleShape2D_38wtm")
 
-[node name="ArbolPlaza0" type="StaticBody2D" parent="CapaObjetos/Palacio/PlazaDeLaConstitucion" unique_id=1194972969]
-position = Vector2(200, 1600)
-collision_layer = 2
-collision_mask = 0
-
-[node name="Sprite2D" type="Sprite2D" parent="CapaObjetos/Palacio/PlazaDeLaConstitucion/ArbolPlaza0" unique_id=1195913016]
-texture = ExtResource("10_wstot")
-offset = Vector2(0, -64)
-
-[node name="Colision" type="CollisionShape2D" parent="CapaObjetos/Palacio/PlazaDeLaConstitucion/ArbolPlaza0" unique_id=1516767250]
-position = Vector2(0, -6)
-shape = SubResource("RectangleShape2D_01e6r")
-
 [node name="Farola1" type="StaticBody2D" parent="CapaObjetos/Palacio/PlazaDeLaConstitucion" unique_id=838924547]
 position = Vector2(424, 1408)
 collision_layer = 2
@@ -4009,19 +3891,6 @@ offset = Vector2(0, -31.5)
 [node name="Colision" type="CollisionShape2D" parent="CapaObjetos/Palacio/PlazaDeLaConstitucion/Farola1" unique_id=1278999793]
 position = Vector2(0, -4)
 shape = SubResource("RectangleShape2D_36ntu")
-
-[node name="ArbolPlaza1" type="StaticBody2D" parent="CapaObjetos/Palacio/PlazaDeLaConstitucion" unique_id=1883251982]
-position = Vector2(488, 1600)
-collision_layer = 2
-collision_mask = 0
-
-[node name="Sprite2D" type="Sprite2D" parent="CapaObjetos/Palacio/PlazaDeLaConstitucion/ArbolPlaza1" unique_id=1907151212]
-texture = ExtResource("10_wstot")
-offset = Vector2(0, -64)
-
-[node name="Colision" type="CollisionShape2D" parent="CapaObjetos/Palacio/PlazaDeLaConstitucion/ArbolPlaza1" unique_id=1807826956]
-position = Vector2(0, -6)
-shape = SubResource("RectangleShape2D_nupnp")
 
 [node name="Farola2" type="StaticBody2D" parent="CapaObjetos/Palacio/PlazaDeLaConstitucion" unique_id=1388405239]
 position = Vector2(712, 1408)
@@ -4036,19 +3905,6 @@ offset = Vector2(0, -31.5)
 position = Vector2(0, -4)
 shape = SubResource("RectangleShape2D_iu3r2")
 
-[node name="ArbolPlaza2" type="StaticBody2D" parent="CapaObjetos/Palacio/PlazaDeLaConstitucion" unique_id=1589036400]
-position = Vector2(776, 1600)
-collision_layer = 2
-collision_mask = 0
-
-[node name="Sprite2D" type="Sprite2D" parent="CapaObjetos/Palacio/PlazaDeLaConstitucion/ArbolPlaza2" unique_id=1340201515]
-texture = ExtResource("10_wstot")
-offset = Vector2(0, -64)
-
-[node name="Colision" type="CollisionShape2D" parent="CapaObjetos/Palacio/PlazaDeLaConstitucion/ArbolPlaza2" unique_id=1020593568]
-position = Vector2(0, -6)
-shape = SubResource("RectangleShape2D_1uvpe")
-
 [node name="Farola3" type="StaticBody2D" parent="CapaObjetos/Palacio/PlazaDeLaConstitucion" unique_id=207767862]
 position = Vector2(1000, 1408)
 collision_layer = 2
@@ -4061,19 +3917,6 @@ offset = Vector2(0, -31.5)
 [node name="Colision" type="CollisionShape2D" parent="CapaObjetos/Palacio/PlazaDeLaConstitucion/Farola3" unique_id=1908756983]
 position = Vector2(0, -4)
 shape = SubResource("RectangleShape2D_xnt4a")
-
-[node name="ArbolPlaza3" type="StaticBody2D" parent="CapaObjetos/Palacio/PlazaDeLaConstitucion" unique_id=1555632047]
-position = Vector2(1064, 1600)
-collision_layer = 2
-collision_mask = 0
-
-[node name="Sprite2D" type="Sprite2D" parent="CapaObjetos/Palacio/PlazaDeLaConstitucion/ArbolPlaza3" unique_id=1227301827]
-texture = ExtResource("10_wstot")
-offset = Vector2(0, -64)
-
-[node name="Colision" type="CollisionShape2D" parent="CapaObjetos/Palacio/PlazaDeLaConstitucion/ArbolPlaza3" unique_id=994373762]
-position = Vector2(0, -6)
-shape = SubResource("RectangleShape2D_wlmia")
 
 [node name="Farola4" type="StaticBody2D" parent="CapaObjetos/Palacio/PlazaDeLaConstitucion" unique_id=934446897]
 position = Vector2(1288, 1408)
@@ -4101,19 +3944,6 @@ offset = Vector2(0, -31.5)
 position = Vector2(0, -4)
 shape = SubResource("RectangleShape2D_2cxgc")
 
-[node name="ArbolPlaza5" type="StaticBody2D" parent="CapaObjetos/Palacio/PlazaDeLaConstitucion" unique_id=1420522644]
-position = Vector2(1640, 1600)
-collision_layer = 2
-collision_mask = 0
-
-[node name="Sprite2D" type="Sprite2D" parent="CapaObjetos/Palacio/PlazaDeLaConstitucion/ArbolPlaza5" unique_id=1890927050]
-texture = ExtResource("10_wstot")
-offset = Vector2(0, -64)
-
-[node name="Colision" type="CollisionShape2D" parent="CapaObjetos/Palacio/PlazaDeLaConstitucion/ArbolPlaza5" unique_id=756415966]
-position = Vector2(0, -6)
-shape = SubResource("RectangleShape2D_mf8i1")
-
 [node name="Farola6" type="StaticBody2D" parent="CapaObjetos/Palacio/PlazaDeLaConstitucion" unique_id=2082205511]
 position = Vector2(1864, 1408)
 collision_layer = 2
@@ -4126,19 +3956,6 @@ offset = Vector2(0, -31.5)
 [node name="Colision" type="CollisionShape2D" parent="CapaObjetos/Palacio/PlazaDeLaConstitucion/Farola6" unique_id=1068045590]
 position = Vector2(0, -4)
 shape = SubResource("RectangleShape2D_2xsc4")
-
-[node name="ArbolPlaza6" type="StaticBody2D" parent="CapaObjetos/Palacio/PlazaDeLaConstitucion" unique_id=1130087444]
-position = Vector2(1928, 1600)
-collision_layer = 2
-collision_mask = 0
-
-[node name="Sprite2D" type="Sprite2D" parent="CapaObjetos/Palacio/PlazaDeLaConstitucion/ArbolPlaza6" unique_id=2088195434]
-texture = ExtResource("10_wstot")
-offset = Vector2(0, -64)
-
-[node name="Colision" type="CollisionShape2D" parent="CapaObjetos/Palacio/PlazaDeLaConstitucion/ArbolPlaza6" unique_id=740333828]
-position = Vector2(0, -6)
-shape = SubResource("RectangleShape2D_rbhkx")
 
 [node name="Farola7" type="StaticBody2D" parent="CapaObjetos/Palacio/PlazaDeLaConstitucion" unique_id=324215114]
 position = Vector2(2152, 1408)
@@ -4153,19 +3970,6 @@ offset = Vector2(0, -31.5)
 position = Vector2(0, -4)
 shape = SubResource("RectangleShape2D_mjv5j")
 
-[node name="ArbolPlaza7" type="StaticBody2D" parent="CapaObjetos/Palacio/PlazaDeLaConstitucion" unique_id=355179349]
-position = Vector2(2216, 1600)
-collision_layer = 2
-collision_mask = 0
-
-[node name="Sprite2D" type="Sprite2D" parent="CapaObjetos/Palacio/PlazaDeLaConstitucion/ArbolPlaza7" unique_id=678905008]
-texture = ExtResource("10_wstot")
-offset = Vector2(0, -64)
-
-[node name="Colision" type="CollisionShape2D" parent="CapaObjetos/Palacio/PlazaDeLaConstitucion/ArbolPlaza7" unique_id=364237545]
-position = Vector2(0, -6)
-shape = SubResource("RectangleShape2D_kejm5")
-
 [node name="Farola8" type="StaticBody2D" parent="CapaObjetos/Palacio/PlazaDeLaConstitucion" unique_id=170166818]
 position = Vector2(2440, 1408)
 collision_layer = 2
@@ -4179,19 +3983,6 @@ offset = Vector2(0, -31.5)
 position = Vector2(0, -4)
 shape = SubResource("RectangleShape2D_nyn12")
 
-[node name="ArbolPlaza8" type="StaticBody2D" parent="CapaObjetos/Palacio/PlazaDeLaConstitucion" unique_id=413219330]
-position = Vector2(2504, 1600)
-collision_layer = 2
-collision_mask = 0
-
-[node name="Sprite2D" type="Sprite2D" parent="CapaObjetos/Palacio/PlazaDeLaConstitucion/ArbolPlaza8" unique_id=744878213]
-texture = ExtResource("10_wstot")
-offset = Vector2(0, -64)
-
-[node name="Colision" type="CollisionShape2D" parent="CapaObjetos/Palacio/PlazaDeLaConstitucion/ArbolPlaza8" unique_id=1093190632]
-position = Vector2(0, -6)
-shape = SubResource("RectangleShape2D_0j3dm")
-
 [node name="Farola9" type="StaticBody2D" parent="CapaObjetos/Palacio/PlazaDeLaConstitucion" unique_id=1746222423]
 position = Vector2(2728, 1408)
 collision_layer = 2
@@ -4204,19 +3995,6 @@ offset = Vector2(0, -31.5)
 [node name="Colision" type="CollisionShape2D" parent="CapaObjetos/Palacio/PlazaDeLaConstitucion/Farola9" unique_id=1221770790]
 position = Vector2(0, -4)
 shape = SubResource("RectangleShape2D_5pdky")
-
-[node name="ArbolPlaza9" type="StaticBody2D" parent="CapaObjetos/Palacio/PlazaDeLaConstitucion" unique_id=1683095541]
-position = Vector2(2792, 1600)
-collision_layer = 2
-collision_mask = 0
-
-[node name="Sprite2D" type="Sprite2D" parent="CapaObjetos/Palacio/PlazaDeLaConstitucion/ArbolPlaza9" unique_id=1317493594]
-texture = ExtResource("10_wstot")
-offset = Vector2(0, -64)
-
-[node name="Colision" type="CollisionShape2D" parent="CapaObjetos/Palacio/PlazaDeLaConstitucion/ArbolPlaza9" unique_id=2068966943]
-position = Vector2(0, -6)
-shape = SubResource("RectangleShape2D_uh5xu")
 
 [node name="PuertaPrincipal" type="Node2D" parent="CapaObjetos/Palacio/PlazaDeLaConstitucion" unique_id=193679047]
 position = Vector2(1288, 1344)

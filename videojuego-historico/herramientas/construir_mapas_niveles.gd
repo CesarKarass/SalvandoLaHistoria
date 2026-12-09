@@ -267,10 +267,6 @@ func _patio(padre: Node2D) -> void:
 				patio, "Columna%02d" % n, RPG, COLUMNA, 1, _px(Vector2i(x, y)), Vector2(12, 8)
 			)
 			n += 1
-	# Jardín del ala este.
-	for i in 8:
-		var c := Vector2i(130 + (i % 4) * 10, 48 + (i / 4) * 20)
-		_objeto_arte(patio, "ArbolJardin%d" % i, ARTE_ARBOL, _px(c), Vector2(20, 12))
 
 
 func _plaza_del_palacio(padre: Node2D) -> void:
@@ -280,10 +276,6 @@ func _plaza_del_palacio(padre: Node2D) -> void:
 		if absi(x - 88) < 8:
 			continue
 		_objeto_arte(plaza, "Farola%d" % i, ARTE_FAROLA, _px(Vector2i(x, 87)), Vector2(10, 8))
-		if absi(x + 4 - 88) > 12:
-			_objeto_arte(
-				plaza, "ArbolPlaza%d" % i, ARTE_ARBOL, _px(Vector2i(x + 4, 99)), Vector2(20, 12)
-			)
 	_objeto_k(plaza, "PuertaPrincipal", RPG, PUERTA_DOBLE, 2, _px(Vector2i(80, 83)))
 	_objeto_k(plaza, "PuertaPrincipal2", RPG, PUERTA_DOBLE, 2, _px(Vector2i(95, 83)))
 
@@ -404,8 +396,6 @@ func _cerros(padre: Node2D) -> void:
 		_reservar(Rect2i(c - Vector2i(2, 2), Vector2i(5, 5)))
 		if i % 3 == 0:
 			_objeto_arte(cerros, "RocaCuarto%d" % n, ARTE_ROCAS, _px(c), Vector2(36, 14))
-		elif i % 3 == 1:
-			_objeto_arte(cerros, "ArbolCuarto%d" % n, ARTE_ARBOL, _px(c), Vector2(20, 12))
 		else:
 			_objeto_k(cerros, "PinoCuarto%d" % n, RPG, ARBOL_PINO, 1, _px(c), Vector2(10, 8))
 		n += 1
@@ -416,8 +406,6 @@ func _cerros(padre: Node2D) -> void:
 		_reservar(Rect2i(c - Vector2i(2, 2), Vector2i(5, 5)))
 		if i % 3 == 0:
 			_objeto_arte(cerros, "RocaSanMiguel%d" % n, ARTE_ROCAS, _px(c), Vector2(36, 14))
-		elif i % 3 == 1:
-			_objeto_arte(cerros, "ArbolSanMiguel%d" % n, ARTE_ARBOL, _px(c), Vector2(20, 12))
 		else:
 			_objeto_k(cerros, "PinoSanMiguel%d" % n, RPG, ARBOL_PINO, 1, _px(c), Vector2(10, 8))
 		n += 1

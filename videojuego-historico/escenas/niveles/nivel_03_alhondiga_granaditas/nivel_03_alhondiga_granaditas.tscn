@@ -6,7 +6,6 @@
 [ext_resource type="Script" path="res://codigo/personajes/jugador.gd" id="4_8d4ej"]
 [ext_resource type="Texture2D" path="res://arte/terceros/kenney_roguelike_rpg/roguelike_rpg.png" id="5_ojcnl"]
 [ext_resource type="Texture2D" path="res://arte/decoracion/rocas.png" id="6_elh1g"]
-[ext_resource type="Texture2D" path="res://arte/decoracion/arbol.png" id="7_ehdji"]
 [ext_resource type="Texture2D" path="res://arte/objetos/costal.png" id="8_q4xb8"]
 [ext_resource type="Texture2D" path="res://arte/decoracion/fuente.png" id="9_5mcjt"]
 [ext_resource type="Script" path="res://codigo/niveles/entrada_evento.gd" id="10_5tpjb"]
@@ -566,19 +565,6 @@ offset = Vector2(0, -32)
 position = Vector2(0, -7)
 shape = SubResource("RectangleShape2D_3g4d4")
 
-[node name="ArbolCuarto1" type="StaticBody2D" parent="CapaObjetos/Ciudad/Cerros" unique_id=1866190580]
-position = Vector2(856, 352)
-collision_layer = 2
-collision_mask = 0
-
-[node name="Sprite2D" type="Sprite2D" parent="CapaObjetos/Ciudad/Cerros/ArbolCuarto1" unique_id=20253148]
-texture = ExtResource("7_ehdji")
-offset = Vector2(0, -64)
-
-[node name="Colision" type="CollisionShape2D" parent="CapaObjetos/Ciudad/Cerros/ArbolCuarto1" unique_id=344936539]
-position = Vector2(0, -6)
-shape = SubResource("RectangleShape2D_dcd8n")
-
 [node name="PinoCuarto2" type="StaticBody2D" parent="CapaObjetos/Ciudad/Cerros" unique_id=1682076699]
 position = Vector2(744, 368)
 collision_layer = 2
@@ -626,19 +612,6 @@ texture = SubResource("AtlasTexture_4tgnh")
 position = Vector2(0, -4)
 shape = SubResource("RectangleShape2D_girk1")
 
-[node name="ArbolCuarto5" type="StaticBody2D" parent="CapaObjetos/Ciudad/Cerros" unique_id=523745272]
-position = Vector2(568, 416)
-collision_layer = 2
-collision_mask = 0
-
-[node name="Sprite2D" type="Sprite2D" parent="CapaObjetos/Ciudad/Cerros/ArbolCuarto5" unique_id=564548528]
-texture = ExtResource("7_ehdji")
-offset = Vector2(0, -64)
-
-[node name="Colision" type="CollisionShape2D" parent="CapaObjetos/Ciudad/Cerros/ArbolCuarto5" unique_id=1289107437]
-position = Vector2(0, -6)
-shape = SubResource("RectangleShape2D_v34ui")
-
 [node name="PinoCuarto6" type="StaticBody2D" parent="CapaObjetos/Ciudad/Cerros" unique_id=588629360]
 position = Vector2(88, 432)
 collision_layer = 2
@@ -669,19 +642,6 @@ offset = Vector2(0, -32)
 position = Vector2(0, -7)
 shape = SubResource("RectangleShape2D_gmcqh")
 
-[node name="ArbolCuarto8" type="StaticBody2D" parent="CapaObjetos/Ciudad/Cerros" unique_id=1906343039]
-position = Vector2(392, 432)
-collision_layer = 2
-collision_mask = 0
-
-[node name="Sprite2D" type="Sprite2D" parent="CapaObjetos/Ciudad/Cerros/ArbolCuarto8" unique_id=730531564]
-texture = ExtResource("7_ehdji")
-offset = Vector2(0, -64)
-
-[node name="Colision" type="CollisionShape2D" parent="CapaObjetos/Ciudad/Cerros/ArbolCuarto8" unique_id=1857365381]
-position = Vector2(0, -6)
-shape = SubResource("RectangleShape2D_jw8v5")
-
 [node name="PinoCuarto9" type="StaticBody2D" parent="CapaObjetos/Ciudad/Cerros" unique_id=770196863]
 position = Vector2(568, 80)
 collision_layer = 2
@@ -711,19 +671,6 @@ offset = Vector2(0, -32)
 [node name="Colision" type="CollisionShape2D" parent="CapaObjetos/Ciudad/Cerros/RocaCuarto10" unique_id=285062308]
 position = Vector2(0, -7)
 shape = SubResource("RectangleShape2D_nk32o")
-
-[node name="ArbolCuarto11" type="StaticBody2D" parent="CapaObjetos/Ciudad/Cerros" unique_id=1180900023]
-position = Vector2(488, 320)
-collision_layer = 2
-collision_mask = 0
-
-[node name="Sprite2D" type="Sprite2D" parent="CapaObjetos/Ciudad/Cerros/ArbolCuarto11" unique_id=840928196]
-texture = ExtResource("7_ehdji")
-offset = Vector2(0, -64)
-
-[node name="Colision" type="CollisionShape2D" parent="CapaObjetos/Ciudad/Cerros/ArbolCuarto11" unique_id=1909984400]
-position = Vector2(0, -6)
-shape = SubResource("RectangleShape2D_574w3")
 
 [node name="RocaCuarto12" type="StaticBody2D" parent="CapaObjetos/Ciudad/Cerros" unique_id=1120445518]
 position = Vector2(56, 544)
@@ -768,19 +715,6 @@ offset = Vector2(0, -32)
 position = Vector2(0, -7)
 shape = SubResource("RectangleShape2D_h87fp")
 
-[node name="ArbolCuarto15" type="StaticBody2D" parent="CapaObjetos/Ciudad/Cerros" unique_id=4832603]
-position = Vector2(680, 80)
-collision_layer = 2
-collision_mask = 0
-
-[node name="Sprite2D" type="Sprite2D" parent="CapaObjetos/Ciudad/Cerros/ArbolCuarto15" unique_id=1779611894]
-texture = ExtResource("7_ehdji")
-offset = Vector2(0, -64)
-
-[node name="Colision" type="CollisionShape2D" parent="CapaObjetos/Ciudad/Cerros/ArbolCuarto15" unique_id=1739833327]
-position = Vector2(0, -6)
-shape = SubResource("RectangleShape2D_7wlck")
-
 [node name="RocaCuarto16" type="StaticBody2D" parent="CapaObjetos/Ciudad/Cerros" unique_id=817207623]
 position = Vector2(88, 208)
 collision_layer = 2
@@ -793,19 +727,6 @@ offset = Vector2(0, -32)
 [node name="Colision" type="CollisionShape2D" parent="CapaObjetos/Ciudad/Cerros/RocaCuarto16" unique_id=981611478]
 position = Vector2(0, -7)
 shape = SubResource("RectangleShape2D_oo6ui")
-
-[node name="ArbolCuarto17" type="StaticBody2D" parent="CapaObjetos/Ciudad/Cerros" unique_id=96836897]
-position = Vector2(664, 384)
-collision_layer = 2
-collision_mask = 0
-
-[node name="Sprite2D" type="Sprite2D" parent="CapaObjetos/Ciudad/Cerros/ArbolCuarto17" unique_id=1339995214]
-texture = ExtResource("7_ehdji")
-offset = Vector2(0, -64)
-
-[node name="Colision" type="CollisionShape2D" parent="CapaObjetos/Ciudad/Cerros/ArbolCuarto17" unique_id=1247629616]
-position = Vector2(0, -6)
-shape = SubResource("RectangleShape2D_s0msa")
 
 [node name="PinoCuarto18" type="StaticBody2D" parent="CapaObjetos/Ciudad/Cerros" unique_id=2066600634]
 position = Vector2(56, 304)
@@ -850,19 +771,6 @@ offset = Vector2(0, -32)
 position = Vector2(0, -7)
 shape = SubResource("RectangleShape2D_5wf5v")
 
-[node name="ArbolCuarto21" type="StaticBody2D" parent="CapaObjetos/Ciudad/Cerros" unique_id=1200786181]
-position = Vector2(408, 240)
-collision_layer = 2
-collision_mask = 0
-
-[node name="Sprite2D" type="Sprite2D" parent="CapaObjetos/Ciudad/Cerros/ArbolCuarto21" unique_id=785018370]
-texture = ExtResource("7_ehdji")
-offset = Vector2(0, -64)
-
-[node name="Colision" type="CollisionShape2D" parent="CapaObjetos/Ciudad/Cerros/ArbolCuarto21" unique_id=2138305195]
-position = Vector2(0, -6)
-shape = SubResource("RectangleShape2D_y7shj")
-
 [node name="RocaSanMiguel22" type="StaticBody2D" parent="CapaObjetos/Ciudad/Cerros" unique_id=2107664016]
 position = Vector2(2856, 560)
 collision_layer = 2
@@ -875,19 +783,6 @@ offset = Vector2(0, -32)
 [node name="Colision" type="CollisionShape2D" parent="CapaObjetos/Ciudad/Cerros/RocaSanMiguel22" unique_id=1422080712]
 position = Vector2(0, -7)
 shape = SubResource("RectangleShape2D_5vbi6")
-
-[node name="ArbolSanMiguel23" type="StaticBody2D" parent="CapaObjetos/Ciudad/Cerros" unique_id=1063378821]
-position = Vector2(2472, 64)
-collision_layer = 2
-collision_mask = 0
-
-[node name="Sprite2D" type="Sprite2D" parent="CapaObjetos/Ciudad/Cerros/ArbolSanMiguel23" unique_id=1044498693]
-texture = ExtResource("7_ehdji")
-offset = Vector2(0, -64)
-
-[node name="Colision" type="CollisionShape2D" parent="CapaObjetos/Ciudad/Cerros/ArbolSanMiguel23" unique_id=40511386]
-position = Vector2(0, -6)
-shape = SubResource("RectangleShape2D_bynxy")
 
 [node name="PinoSanMiguel24" type="StaticBody2D" parent="CapaObjetos/Ciudad/Cerros" unique_id=21312457]
 position = Vector2(2488, 160)
@@ -905,19 +800,6 @@ texture = SubResource("AtlasTexture_4tgnh")
 [node name="Colision" type="CollisionShape2D" parent="CapaObjetos/Ciudad/Cerros/PinoSanMiguel24" unique_id=1049174675]
 position = Vector2(0, -4)
 shape = SubResource("RectangleShape2D_mkqt8")
-
-[node name="ArbolSanMiguel25" type="StaticBody2D" parent="CapaObjetos/Ciudad/Cerros" unique_id=270154633]
-position = Vector2(2744, 192)
-collision_layer = 2
-collision_mask = 0
-
-[node name="Sprite2D" type="Sprite2D" parent="CapaObjetos/Ciudad/Cerros/ArbolSanMiguel25" unique_id=1672629336]
-texture = ExtResource("7_ehdji")
-offset = Vector2(0, -64)
-
-[node name="Colision" type="CollisionShape2D" parent="CapaObjetos/Ciudad/Cerros/ArbolSanMiguel25" unique_id=1318627469]
-position = Vector2(0, -6)
-shape = SubResource("RectangleShape2D_87gwk")
 
 [node name="PinoSanMiguel26" type="StaticBody2D" parent="CapaObjetos/Ciudad/Cerros" unique_id=203894548]
 position = Vector2(2568, 288)
@@ -966,19 +848,6 @@ texture = SubResource("AtlasTexture_4tgnh")
 position = Vector2(0, -4)
 shape = SubResource("RectangleShape2D_3hsuw")
 
-[node name="ArbolSanMiguel29" type="StaticBody2D" parent="CapaObjetos/Ciudad/Cerros" unique_id=1371750976]
-position = Vector2(2744, 480)
-collision_layer = 2
-collision_mask = 0
-
-[node name="Sprite2D" type="Sprite2D" parent="CapaObjetos/Ciudad/Cerros/ArbolSanMiguel29" unique_id=978054631]
-texture = ExtResource("7_ehdji")
-offset = Vector2(0, -64)
-
-[node name="Colision" type="CollisionShape2D" parent="CapaObjetos/Ciudad/Cerros/ArbolSanMiguel29" unique_id=1729074132]
-position = Vector2(0, -6)
-shape = SubResource("RectangleShape2D_cicd7")
-
 [node name="PinoSanMiguel30" type="StaticBody2D" parent="CapaObjetos/Ciudad/Cerros" unique_id=2123874485]
 position = Vector2(2600, 192)
 collision_layer = 2
@@ -1009,19 +878,6 @@ offset = Vector2(0, -32)
 position = Vector2(0, -7)
 shape = SubResource("RectangleShape2D_jppxb")
 
-[node name="ArbolSanMiguel32" type="StaticBody2D" parent="CapaObjetos/Ciudad/Cerros" unique_id=152806081]
-position = Vector2(2824, 96)
-collision_layer = 2
-collision_mask = 0
-
-[node name="Sprite2D" type="Sprite2D" parent="CapaObjetos/Ciudad/Cerros/ArbolSanMiguel32" unique_id=1942882470]
-texture = ExtResource("7_ehdji")
-offset = Vector2(0, -64)
-
-[node name="Colision" type="CollisionShape2D" parent="CapaObjetos/Ciudad/Cerros/ArbolSanMiguel32" unique_id=32916012]
-position = Vector2(0, -6)
-shape = SubResource("RectangleShape2D_w3iyo")
-
 [node name="RocaSanMiguel33" type="StaticBody2D" parent="CapaObjetos/Ciudad/Cerros" unique_id=806065821]
 position = Vector2(2760, 576)
 collision_layer = 2
@@ -1034,19 +890,6 @@ offset = Vector2(0, -32)
 [node name="Colision" type="CollisionShape2D" parent="CapaObjetos/Ciudad/Cerros/RocaSanMiguel33" unique_id=1839864973]
 position = Vector2(0, -7)
 shape = SubResource("RectangleShape2D_y4xl3")
-
-[node name="ArbolSanMiguel34" type="StaticBody2D" parent="CapaObjetos/Ciudad/Cerros" unique_id=1251328197]
-position = Vector2(2888, 352)
-collision_layer = 2
-collision_mask = 0
-
-[node name="Sprite2D" type="Sprite2D" parent="CapaObjetos/Ciudad/Cerros/ArbolSanMiguel34" unique_id=722351839]
-texture = ExtResource("7_ehdji")
-offset = Vector2(0, -64)
-
-[node name="Colision" type="CollisionShape2D" parent="CapaObjetos/Ciudad/Cerros/ArbolSanMiguel34" unique_id=2013599035]
-position = Vector2(0, -6)
-shape = SubResource("RectangleShape2D_ekf1x")
 
 [node name="PinoSanMiguel35" type="StaticBody2D" parent="CapaObjetos/Ciudad/Cerros" unique_id=217366871]
 position = Vector2(2664, 496)
@@ -1064,19 +907,6 @@ texture = SubResource("AtlasTexture_4tgnh")
 [node name="Colision" type="CollisionShape2D" parent="CapaObjetos/Ciudad/Cerros/PinoSanMiguel35" unique_id=829314607]
 position = Vector2(0, -4)
 shape = SubResource("RectangleShape2D_bj8tn")
-
-[node name="ArbolSanMiguel36" type="StaticBody2D" parent="CapaObjetos/Ciudad/Cerros" unique_id=548346224]
-position = Vector2(2616, 592)
-collision_layer = 2
-collision_mask = 0
-
-[node name="Sprite2D" type="Sprite2D" parent="CapaObjetos/Ciudad/Cerros/ArbolSanMiguel36" unique_id=350988784]
-texture = ExtResource("7_ehdji")
-offset = Vector2(0, -64)
-
-[node name="Colision" type="CollisionShape2D" parent="CapaObjetos/Ciudad/Cerros/ArbolSanMiguel36" unique_id=900926176]
-position = Vector2(0, -6)
-shape = SubResource("RectangleShape2D_pi3qt")
 
 [node name="PinoSanMiguel37" type="StaticBody2D" parent="CapaObjetos/Ciudad/Cerros" unique_id=827085651]
 position = Vector2(2520, 432)

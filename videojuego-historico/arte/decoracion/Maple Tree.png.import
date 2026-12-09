@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cycjtx54yn8rb"
-path="res://.godot/imported/helecho.png-fb5e5bcbb0c36c396366e18a0ad05f27.ctex"
+uid="uid://7pdx0t5n8yko"
+path="res://.godot/imported/Maple Tree.png-d8541606b75f73566a12d26ae5781f6c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://arte/decoracion/helecho.png"
-dest_files=["res://.godot/imported/helecho.png-fb5e5bcbb0c36c396366e18a0ad05f27.ctex"]
+source_file="res://arte/decoracion/Maple Tree.png"
+dest_files=["res://.godot/imported/Maple Tree.png-d8541606b75f73566a12d26ae5781f6c.ctex"]
 
 [params]
 

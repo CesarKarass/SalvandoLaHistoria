@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dn680nkii40r7"
-path="res://.godot/imported/Oak_Tree.png-4bd54221c472dcf1bc4e050b230baa6c.ctex"
+uid="uid://re003vw7sdik"
+path="res://.godot/imported/Bridge_Wood.png-6cffe2bd6662a63db370b262f87a39ec.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://arte/decoracion/Oak_Tree.png"
-dest_files=["res://.godot/imported/Oak_Tree.png-4bd54221c472dcf1bc4e050b230baa6c.ctex"]
+source_file="res://arte/edificios/pixelorama/Bridge_Wood.png"
+dest_files=["res://.godot/imported/Bridge_Wood.png-6cffe2bd6662a63db370b262f87a39ec.ctex"]
 
 [params]
 

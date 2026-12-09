@@ -16,10 +16,10 @@ const SHOT_COOLDOWN: float = 0.28
 ## Velocidad de galope en píxeles de mundo por segundo.
 @export var run_speed: float = 120.0
 
+var _shot_cooldown: float = 0.0
+
 @onready var _caballo: AnimatedSprite2D = $Caballo
 @onready var _jinete: AnimatedSprite2D = $Jinete
-
-var _shot_cooldown: float = 0.0
 
 
 func _ready() -> void:
@@ -36,11 +36,25 @@ func _cargar_animaciones() -> void:
 	caballo.add_animation("idle")
 	caballo.set_animation_loop("idle", true)
 	caballo.set_animation_speed("idle", 6.0)
-	_añadir_tira(caballo, "idle", "res://arte/accest_n4/caballo/Horse Animation-Right/horse_right_idle.png", 32, 32, 7)
+	_agregar_tira(
+		caballo,
+		"idle",
+		"res://arte/accest_n4/caballo/caballo_derecha/caballo_derecha_idle.png",
+		32,
+		32,
+		7
+	)
 	caballo.add_animation("walk")
 	caballo.set_animation_loop("walk", true)
 	caballo.set_animation_speed("walk", 10.0)
-	_añadir_tira(caballo, "walk", "res://arte/accest_n4/caballo/Horse Animation-Right/horse_right_walk.png", 32, 32, 8)
+	_agregar_tira(
+		caballo,
+		"walk",
+		"res://arte/accest_n4/caballo/caballo_derecha/caballo_derecha_walk.png",
+		32,
+		32,
+		8
+	)
 	_caballo.sprite_frames = caballo
 	_caballo.play("idle")
 
@@ -50,14 +64,18 @@ func _cargar_animaciones() -> void:
 	jinete.add_animation("walk")
 	jinete.set_animation_loop("walk", true)
 	jinete.set_animation_speed("walk", 10.0)
-	_añadir_tira(jinete, "walk", "res://arte/personajes/jugador/jugador_caminar_derecha.png", 64, 64, 8)
+	_agregar_tira(
+		jinete, "walk", "res://arte/personajes/jugador/jugador_caminar_derecha.png", 64, 64, 8
+	)
 	_jinete.sprite_frames = jinete
 	_jinete.play("walk")
 	_jinete.stop()
 	_jinete.frame = 0
 
 
-func _añadir_tira(frames: SpriteFrames, anim: String, ruta: String, ancho: int, alto: int, cuadros: int) -> void:
+func _agregar_tira(
+	frames: SpriteFrames, anim: String, ruta: String, ancho: int, alto: int, cuadros: int
+) -> void:
 	if not ResourceLoader.exists(ruta):
 		return
 	var textura := load(ruta) as Texture2D

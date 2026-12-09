@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://1g4nfl6tlly2"
-path="res://.godot/imported/Horse_left_idle.png-395bfce5f8c4ee6e8cfe0c335126b5c8.ctex"
+uid="uid://chwmmx18e4wvt"
+path="res://.godot/imported/caballo_derecha_walk.png-5dcc264238b0dc608aa8228471e1d60b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://arte/accest_n4/caballo/Horse Animation-Left/Horse_left_idle.png"
-dest_files=["res://.godot/imported/Horse_left_idle.png-395bfce5f8c4ee6e8cfe0c335126b5c8.ctex"]
+source_file="res://arte/accest_n4/caballo/caballo_derecha/caballo_derecha_walk.png"
+dest_files=["res://.godot/imported/caballo_derecha_walk.png-5dcc264238b0dc608aa8228471e1d60b.ctex"]
 
 [params]
 

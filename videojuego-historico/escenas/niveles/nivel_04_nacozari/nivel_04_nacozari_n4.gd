@@ -27,14 +27,6 @@ const PARALLAX_VELOCIDAD: float = 34.0
 @export var presion_inicial: float = 20.0
 @export var presion_por_segundo: float = 1.5
 
-@onready var _hud_nacozari: HUDNacozari = $HUDNacozari
-@onready var _runner: SideRunner = $PlayerSideRunner
-@onready var _obstaculos: Node2D = $Obstaculos
-@onready var _spawner: Timer = $ObstaculoTimer
-@onready var _menu_pausa: PauseMenu = $MenuPausa
-@onready var _parallax: ParallaxBackground = $ParallaxBackground
-@onready var _valvulas: Array[Area2D] = [$Valvula1, $Valvula2, $Valvula3]
-
 ## `BoilerPressure` 0..100.
 var presion: float = 0.0
 ## Avance de ruta 0..100 (Estación de Patio → El Seis).
@@ -45,6 +37,14 @@ var _calor: float = 0.0
 var _reposo: float = 0.0
 var _vivo: bool = false
 
+@onready var _hud_nacozari: HUDNacozari = $HUDNacozari
+@onready var _runner: SideRunner = $PlayerSideRunner
+@onready var _obstaculos: Node2D = $Obstaculos
+@onready var _spawner: Timer = $ObstaculoTimer
+@onready var _menu_pausa: PauseMenu = $MenuPausa
+@onready var _parallax: ParallaxBackground = $ParallaxBackground
+@onready var _valvulas: Array[Area2D] = [$Valvula1, $Valvula2, $Valvula3]
+
 
 func _ready() -> void:
 	super._ready()
@@ -52,7 +52,8 @@ func _ready() -> void:
 	_hud_nacozari.set_presion(presion)
 	_hud_nacozari.set_ruta(0.0)
 	_hud_nacozari.set_objetivo(
-		"Dispara a la válvula iluminada con E · Salta con ESPACIO · Rompe barriles con I")
+		"Dispara a la válvula iluminada con E · Salta con ESPACIO · Rompe barriles con I"
+	)
 	_runner.valve_shot_requested.connect(_disparar_valvula)
 	_runner.obstacle_shot_requested.connect(_disparar_obstaculo)
 	_hud_nacozari.reintentar_solicitado.connect(_reintentar)
@@ -180,7 +181,8 @@ func _on_win() -> void:
 	_hud_nacozari.mostrar_resultado(
 		"¡NACOZARI ESTÁ A SALVO!",
 		"El tren cruzó el límite del pueblo.\nJosé Romero pudo saltar antes de la explosión.",
-		true)
+		true
+	)
 
 
 func _on_lose() -> void:
@@ -190,12 +192,14 @@ func _on_lose() -> void:
 		_hud_nacozari.mostrar_resultado(
 			"¡LA CALDERA REVENTÓ!",
 			"La presión llegó al límite dentro de la zona urbana.\nVuelve a intentarlo.",
-			false)
+			false
+		)
 	else:
 		_hud_nacozari.mostrar_resultado(
 			"¡NO SE ALCANZÓ EL SEIS!",
 			"El tren salió del caserío, pero la presión no bajó a tiempo.",
-			false)
+			false
+		)
 
 
 func _reintentar() -> void:

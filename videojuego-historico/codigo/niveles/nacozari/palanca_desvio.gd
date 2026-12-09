@@ -5,10 +5,10 @@ extends Area2D
 
 signal accionada
 
+const RUTA_PACK := "res://arte/objetos/campana_con_cuerda.png"
+
 ## Cuadro del sprite: 0 = vía principal, 1 = desvío.
 @export var cuadro_desvio: int = 1
-
-const RUTA_PACK := "res://arte/objetos/campana_con_cuerda.png"
 
 var _usada: bool = false
 var _sprite: Sprite2D
@@ -59,6 +59,5 @@ func _poner_cuadro(cuadro: int) -> void:
 		# Campana con cuerda: el sprite completo, sin cuadros.
 		_sprite.texture = _textura
 		return
-	else:
-		atlas.region = Rect2(float(cuadro) * 16.0, 0.0, 16.0, 24.0)
+	atlas.region = Rect2(float(cuadro) * 16.0, 0.0, 16.0, 24.0)
 	_sprite.texture = atlas

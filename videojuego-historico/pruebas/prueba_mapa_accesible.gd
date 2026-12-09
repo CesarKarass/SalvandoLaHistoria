@@ -65,7 +65,8 @@ func _probar_mapa(ruta: String, esperados: int, es_inset: bool) -> Array[String]
 			results.append("ficha_se_abre=" + str(ficha_ui.visible))
 			results.append("ficha_bloqueada_no_viaja=" + str(boton != null and boton.disabled))
 			ficha_ui.ocultar()
-			GameManager.set_flag("is_hidalgo_saved")
+			# El Congreso es el tercer destino: lo abre haber salvado Nacozari.
+			GameManager.set_flag("is_nacozari_saved")
 			marcador.ficha_tocada.emit(marcador.ficha, marcador)
 			results.append("ficha_abierta_viaja=" + str(boton != null and not boton.disabled))
 			ficha_ui.ocultar()

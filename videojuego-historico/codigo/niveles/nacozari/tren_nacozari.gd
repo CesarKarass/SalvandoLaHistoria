@@ -16,14 +16,14 @@ signal choco_con_obstaculo(obstaculo: Node)
 ## Ruta inicial; el nivel la asigna en `_ready`.
 @export var ruta_inicial: Path2D
 
-@onready var _locomotora: Node2D = $Locomotora
-@onready var _vagon: Node2D = $Vagon
-
 ## Ruta por la que viaja ahora mismo (principal o desvío).
 var current_path: Path2D
 ## Fracción de recorrido 0..1 dentro de la ruta actual.
 var progreso: float = 0.0
 var en_marcha: bool = false
+
+@onready var _locomotora: Node2D = $Locomotora
+@onready var _vagon: Node2D = $Vagon
 
 
 func _ready() -> void:

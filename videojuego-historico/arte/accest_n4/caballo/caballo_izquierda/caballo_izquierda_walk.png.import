@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b5dod23ssb5cj"
-path="res://.godot/imported/Horse_left_walk.png-3e64f583988706b68e26a7f82aae29bc.ctex"
+path="res://.godot/imported/caballo_izquierda_walk.png-69c1ce2975d377e96b382e11e3302aec.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://arte/accest_n4/caballo/Horse Animation-Left/Horse_left_walk.png"
-dest_files=["res://.godot/imported/Horse_left_walk.png-3e64f583988706b68e26a7f82aae29bc.ctex"]
+source_file="res://arte/accest_n4/caballo/caballo_izquierda/caballo_izquierda_walk.png"
+dest_files=["res://.godot/imported/caballo_izquierda_walk.png-69c1ce2975d377e96b382e11e3302aec.ctex"]
 
 [params]
 

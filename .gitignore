@@ -21,7 +21,3 @@ __pycache__/
 
 # Imágenes que genera herramientas/vista_previa_escena.py.
 videojuego-historico/herramientas/vistas_previas/
-
-# Arte opcional del Nivel 4 hecho a mano (Pixelorama). El pack del tren
-# (arte/accest_n4) es CC-BY y sí se versiona, con su crédito.
-videojuego-historico/arte/accest_n4/nivel4/*.png.import
